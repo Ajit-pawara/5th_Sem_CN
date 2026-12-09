@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 3 — Network Layer | Computer Networks</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #e2e8f0; line-height: 1.7; min-height: 100vh;
+  }
+  .container { max-width: 1000px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  .header {
+    text-align: center; padding: 48px 0 32px;
+    border-bottom: 1px solid #334155; margin-bottom: 40px;
+  }
+  .header h1 {
+    font-size: 32px; font-weight: 800;
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .header p { color: #94a3b8; margin-top: 8px; }
+  .header .badge {
+    display: inline-block; background: #1e40af; color: #93c5fd;
+    padding: 4px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-top: 12px;
+  }
+
+  .section {
+    background: #1e293b; border: 1px solid #334155;
+    border-radius: 16px; padding: 32px; margin-bottom: 28px;
+    transition: box-shadow 0.2s;
+  }
+  .section:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+  .section h2 {
+    font-size: 22px; font-weight: 700; color: #60a5fa;
+    margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+  }
+  .section h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; background: #1e40af; border-radius: 8px;
+    font-size: 14px; color: #fff; flex-shrink: 0;
+  }
+  .section h3 {
+    font-size: 17px; font-weight: 600; color: #c7d2fe;
+    margin: 20px 0 10px;
+  }
+  .section h4 { font-size: 15px; font-weight: 600; color: #a5b4fc; margin: 14px 0 6px; }
+  .section p { color: #cbd5e1; margin-bottom: 10px; }
+  .section ul, .section ol { color: #cbd5e1; margin: 8px 0 12px 20px; }
+  .section li { margin: 4px 0; }
+
+  table {
+    width: 100%; border-collapse: collapse; margin: 14px 0;
+    border-radius: 10px; overflow: hidden; font-size: 14px;
+  }
+  th { background: #1e40af; color: #bfdbfe; font-weight: 600; padding: 10px 14px; text-align: left; }
+  td { padding: 9px 14px; border-bottom: 1px solid #334155; color: #cbd5e1; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #1a2a42; }
+  tr:nth-child(even) td { background: #1a2538; }
+
+  .example {
+    background: linear-gradient(135deg, #0f2e1a, #0a1f12);
+    border-left: 4px solid #22c55e; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .example strong { color: #86efac; }
+  .highlight {
+    background: linear-gradient(135deg, #2e1f0a, #1f1508);
+    border-left: 4px solid #f59e0b; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .highlight strong { color: #fcd34d; }
+  .hack {
+    background: linear-gradient(135deg, #2a0f0f, #1a0808);
+    border-left: 4px solid #ef4444; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .hack strong { color: #fca5a5; }
+  .hack a { color: #f87171; text-decoration: underline; }
+  .video-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #312e81; color: #a5b4fc; padding: 6px 14px;
+    border-radius: 8px; font-size: 13px; font-weight: 600;
+    text-decoration: none; margin: 4px 4px 4px 0; transition: background 0.2s;
+  }
+  .video-link:hover { background: #4338ca; color: #e0e7ff; }
+  .video-link.hindi { background: #7c3aed; color: #ddd6fe; }
+  .video-link.hindi:hover { background: #6d28d9; }
+
+  .qa {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-left: 4px solid #818cf8; padding: 14px 18px;
+    border-radius: 0 10px 10px 0; margin: 10px 0;
+  }
+  .qa strong { color: #a5b4fc; }
+  .qa .q { color: #fbbf24; font-weight: 600; }
+  .qa .a { color: #86efac; }
+
+  .summary-box {
+    background: linear-gradient(135deg, #1e1b4b, #172554);
+    border: 1px solid #4338ca; padding: 16px 20px;
+    border-radius: 10px; margin: 14px 0;
+  }
+  .summary-box strong { color: #a5b4fc; }
+  .summary-box ul { margin: 6px 0 0 16px; }
+  .summary-box li { color: #c7d2fe; }
+
+  .trick-box {
+    background: linear-gradient(135deg, #2e0a4b, #1a0830);
+    border: 1px solid #a855f7; padding: 16px 20px;
+    border-radius: 10px; margin: 14px 0;
+  }
+  .trick-box strong { color: #d8b4fe; }
+  .trick-box ul { margin: 6px 0 0 16px; }
+  .trick-box li { color: #e9d5ff; }
+
+  .diagram { text-align: center; margin: 16px 0; }
+  .diagram img, .diagram svg { max-width: 100%; height: auto; border-radius: 10px; }
+  .diagram img { border: 1px solid #334155; box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
+  .diagram .caption { color: #94a3b8; font-size: 13px; margin-top: 8px; font-style: italic; }
+  .img-row { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin: 16px 0; }
+  .img-row .diagram { flex: 1; min-width: 250px; }
+
+  @media (max-width: 600px) {
+    .container { padding: 16px; }
+    .section { padding: 20px; }
+    table { font-size: 12px; }
+    th, td { padding: 6px 8px; }
+    .diagram img, .diagram svg { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>Unit 3: Network Layer</h1>
+    <p>Network Layer Design Issues · Routing Algorithms (Dijkstra, Flooding) · Distance Vector (Bellman-Ford) · Link State (OSPF) · Broadcast &amp; Multicast Routing · Congestion Control · Choke Packets · Load Shedding · Jitter Control</p>
+    <span class="badge">&#x1F4DA; IT3501 Computer Networks — B.Tech IT, Semester 5 (Hours: 07, CO: CO2)</span>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 1: Network Layer Design Issues -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">1</span> Network Layer Design Issues</h2>
+
+    <p>The Network Layer (Layer 3 of OSI) is responsible for <strong>routing packets</strong> from source to destination across multiple networks. It handles logical addressing (IP), path determination, and packet forwarding.</p>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/c/cf/IP_datagram_encapsulation.svg" alt="IP datagram encapsulation showing how data is wrapped at the network layer" loading="lazy">
+      <div class="caption">Fig 1: IP Datagram Encapsulation at the Network Layer (Source: Wikimedia Commons)</div>
+    </div>
+
+    <h3>Key Design Issues</h3>
+
+    <h4>1. Store-and-Forward Packet Switching</h4>
+    <p>In a store-and-forward network, each intermediate node (router) <strong>receives the complete packet</strong> before forwarding it to the next hop. The router stores the packet in memory, checks for errors, and then forwards it.</p>
+    <ul>
+      <li><strong>Advantage:</strong> Error checking before forwarding, supports different link speeds</li>
+      <li><strong>Disadvantage:</strong> Adds latency (each hop must fully receive before sending)</li>
+    </ul>
+
+    <h4>2. Services Provided to the Transport Layer</h4>
+    <p>The network layer provides three types of services to the transport layer above it:</p>
+    <table>
+      <tr><th>Service</th><th>Description</th><th>Example</th></tr>
+      <tr><td><strong>Connectionless (Datagram)</strong></td><td>Each packet is routed independently; no setup needed</td><td>IP, UDP over IP</td></tr>
+      <tr><td><strong>Connection-Oriented (VC)</strong></td><td>A path is set up before data flows; all packets follow same route</td><td>MPLS, X.25, Frame Relay</td></tr>
+      <tr><td><strong>Quality of Service (QoS)</strong></td><td>Guaranteed bandwidth, delay, jitter limits</td><td>RSVP, DiffServ</td></tr>
+    </table>
+
+    <h4>3. Virtual Circuits vs Datagrams</h4>
+    <table>
+      <tr><th>Feature</th><th>Virtual Circuit (VC)</th><th>Datagram</th></tr>
+      <tr><td><strong>Setup</strong></td><td>Connection established first (call setup)</td><td>No setup — send immediately</td></tr>
+      <tr><td><strong>Routing</strong></td><td>Fixed path for all packets (same route)</td><td>Each packet routed independently</td></tr>
+      <tr><td><strong>Router State</strong></td><td>Maintains per-circuit state in VC tables</td><td>Stateless (no per-flow state)</td></tr>
+      <tr><td><strong>Ordering</strong></td><td>Packets arrive in order</td><td>Packets may arrive out of order</td></tr>
+      <tr><td><strong>Fault Tolerance</strong></td><td>Link failure breaks VC (must re-establish)</td><td>Packets find alternate routes automatically</td></tr>
+      <tr><td><strong>Overhead</strong></td><td>Setup overhead, smaller headers per packet</td><td>No setup, larger headers (full addresses)</td></tr>
+      <tr><td><strong>Analogy</strong></td><td>Phone call (dedicated conversation)</td><td>Postcards (each sent independently)</td></tr>
+    </table>
+
+    <div class="example">
+      <strong>Everyday Example:</strong> A Virtual Circuit is like calling a friend — you dial (setup), talk (data), hang up (teardown). Datagram is like sending many postcards to the same friend — each postcard takes its own route, might arrive out of order, but no call setup needed.
+    </div>
+
+    <div class="hack">
+      <strong>Hacker's View — VC Table Poisoning:</strong> In MPLS networks, if an attacker compromises a router, they can modify the VC/label table. This causes traffic to be <strong>misrouted</strong> through the attacker's network for eavesdropping. Tools like <strong>FRR (Free Range Routing)</strong> can be used to inject bogus routes in test environments. Also, <strong>MPLS sniffing</strong> is possible if labels are not encrypted.
+    </div>
+
+    <div class="qa">
+      <strong>Q1.</strong> <span class="q">What is store-and-forward switching? Why does it add delay?</span><br>
+      <span class="a">Each router fully receives a packet before forwarding. Delay = packet transmission time at each hop because the router must buffer the entire packet.</span>
+    </div>
+    <div class="qa">
+      <strong>Q2.</strong> <span class="q">Virtual Circuit vs Datagram — which is more fault-tolerant? Why?</span><br>
+      <span class="a">Datagram is more fault-tolerant. If a router fails, a datagram network can reroute each packet individually. In a VC network, the entire circuit must be re-established.</span>
+    </div>
+
+    <h4>Other Design Issues</h4>
+    <ul>
+      <li><strong>Fragmentation and Reassembly:</strong> When a packet is larger than the MTU of the next link, the network layer must fragment it. The receiver reassembles. IPv4 does this at intermediate routers; IPv6 requires end-to-end path MTU discovery</li>
+      <li><strong>Error Handling:</strong> Network layer uses checksums (IP header checksum) to detect header corruption. ICMP reports errors back to the source</li>
+      <li><strong>Quality of Service (QoS):</strong> Differentiated Services (DiffServ) and Integrated Services (IntServ) provide priority handling for real-time traffic</li>
+      <li><strong>Security:</strong> IPsec provides encryption and authentication at the network layer, protecting all upper-layer protocols</li>
+    </ul>
+
+    <a class="video-link" href="https://youtu.be/5Cb6T-PyBFg" target="_blank">&#9654; Network Layer Intro (Neso Academy)</a>
+    <a class="video-link hindi" href="https://youtu.be/JRM5eQe0SPY" target="_blank">&#9654; Network Layer in Hindi (Gate Smashers)</a>
+    <a class="video-link" href="https://youtu.be/6o2BzXhVg_0" target="_blank">&#9654; Virtual Circuit vs Datagram (PowerCert)</a>
+    <a class="video-link" href="https://youtu.be/AzUqSJx2UyE" target="_blank">&#9654; IP Fragmentation Explained</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> Network layer handles routing via store-and-forward. Two service models: Virtual Circuits (connection-oriented, stateful) vs Datagrams (connectionless, stateless). Internet uses datagrams (IP) for resilience.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 2: Routing Algorithms — Optimality, Dijkstra, Flooding -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">2</span> Routing Algorithms — Optimality Principle, Shortest Path (Dijkstra), Flooding</h2>
+
+    <p>Routing algorithms determine the <strong>best path</strong> for data packets from source to destination. They can be static (fixed tables) or dynamic (adapt to network changes).</p>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/96/NetworkTopologies.png" alt="Network topologies used as basis for routing algorithm illustration" loading="lazy">
+      <div class="caption">Fig 2: Network Topologies — the substrate on which routing algorithms operate (Source: Wikimedia Commons)</div>
+    </div>
+
+    <h3>Optimality Principle</h3>
+    <p>If router J is on the optimal path from router I to router K, then the optimal path from J to K also lies along the same route. This means <strong>optimal paths are built from optimal sub-paths</strong> — the foundation of dynamic programming in routing.</p>
+
+    <h3>Shortest Path Routing — Dijkstra's Algorithm</h3>
+    <p>Dijkstra's algorithm finds the <strong>shortest path</strong> from a source node to all other nodes in a graph. It uses a greedy approach:</p>
+    <ol>
+      <li>Mark source with distance 0, all others with distance &infin;</li>
+      <li>Select the unvisited node with smallest distance</li>
+      <li>Update distances to its neighbors if shorter path found</li>
+      <li>Mark node as visited, repeat until all visited</li>
+    </ol>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Dijkstra_Animation.gif" alt="Dijkstra's algorithm animation showing shortest path computation step by step" loading="lazy">
+      <div class="caption">Fig 3: Dijkstra's Algorithm Animation — Green = visited, Red = current node (Source: Wikimedia Commons)</div>
+    </div>
+
+    <div class="highlight">
+      <strong>Dijkstra Example:</strong> For a graph with nodes A-E where A→B(4), A→C(2), B→C(1), B→D(5), C→D(8), C→E(10), D→E(2), the shortest A→E path is A→C→B→D→E (cost = 2+1+5+2 = 10) or A→C→D→E (2+8+2=12). Dijkstra computes all shortest paths from A.
+    </div>
+
+    <h3>Flooding</h3>
+    <p>Every incoming packet is sent out on <strong>every outgoing line</strong> except the one it arrived on. Simple, highly robust, but wasteful.</p>
+    <table>
+      <tr><th>Feature</th><th>Value</th></tr>
+      <tr><td><strong>Use case</strong></td><td>Military networks, broadcasting, routing protocol updates</td></tr>
+      <tr><td><strong>Advantage</strong></td><td>Always finds shortest path, extremely reliable (no routing table needed)</td></tr>
+      <tr><td><strong>Disadvantage</strong></td><td>Huge bandwidth waste — duplicate packets flood the network</td></tr>
+      <tr><td><strong>Optimization</strong></td><td>Use <strong>hop count limit (TTL)</strong> and <strong>sequence numbers</strong> to prevent infinite loops</td></tr>
+    </table>
+
+    <div class="example">
+      <strong>Everyday Example:</strong> Water flooding in irrigation — water flows through every channel (path) available. It will eventually reach all fields but wastes water. Similarly, flooding in networks guarantees delivery but wastes bandwidth.
+    </div>
+
+    <div class="hack">
+      <strong>Hacker's View — DDoS Amplification via Flooding:</strong> Attackers abuse flooding protocols like <strong>DNS amplification</strong> or <strong>Smurf attack</strong>. They send a small request with a spoofed source IP (victim's) to many hosts. Each host responds to the victim, flooding their network. For example, a 60-byte DNS query to an open resolver can generate a 4000-byte response — <strong>~66x amplification</strong>!
+    </div>
+
+    <div class="qa">
+      <strong>Q3.</strong> <span class="q">What is the Optimality Principle in routing?</span><br>
+      <span class="a">If router J is on the optimal path from I to K, then the optimal path from J to K is the same sub-path. Optimal paths contain optimal sub-paths.</span>
+    </div>
+    <div class="qa">
+      <strong>Q4.</strong> <span class="q">Why is flooding considered reliable but inefficient?</span><br>
+      <span class="a">Reliable because it tries every path — if any path works, data gets through. Inefficient because it duplicates packets on every link, wasting bandwidth exponentially.</span>
+    </div>
+
+    <h3>Comparison: Static vs Dynamic Routing</h3>
+    <table>
+      <tr><th>Feature</th><th>Static Routing</th><th>Dynamic Routing</th></tr>
+      <tr><td><strong>Table updates</strong></td><td>Manual by admin</td><td>Automatic via protocols</td></tr>
+      <tr><td><strong>Adaptability</strong></td><td>None — must be reconfigured</td><td>Adapts to link failures automatically</td></tr>
+      <tr><td><strong>Security</strong></td><td>More secure (no updates to hijack)</td><td>Vulnerable to route poisoning</td></tr>
+      <tr><td><strong>Use case</strong></td><td>Small networks, stub networks</td><td>Large/enterprise networks</td></tr>
+      <tr><td><strong>Overhead</strong></td><td>Zero protocol overhead</td><td>Bandwidth used for updates</td></tr>
+    </table>
+
+    <h3>Flooding Optimization — Sequence Number Approach</h3>
+    <p>Each router maintains a <strong>list of (source, sequence_number)</strong> pairs. When a flooding packet arrives:</p>
+    <ol>
+      <li>Check if (source, seq_no) is in the list</li>
+      <li>If <strong>new</strong> — forward on all lines except incoming, add to list</li>
+      <li>If <strong>duplicate</strong> (already seen) — discard silently</li>
+    </ol>
+    <p>This prevents the exponential explosion of duplicate packets. Sequence numbers must be large enough to avoid wraparound confusion.</p>
+
+    <div class="diagram">
+      <svg viewBox="0 0 580 100" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;">
+        <rect x="10" y="35" width="80" height="32" rx="6" fill="#1e40af" stroke="#60a5fa" stroke-width="1.5"/>
+        <text x="50" y="55" text-anchor="middle" fill="#bfdbfe" font-size="11" font-weight="600">SOURCE S</text>
+        <line x1="90" y1="51" x2="170" y2="51" stroke="#f59e0b" stroke-width="2"/>
+        <polygon points="170,45 180,51 170,57" fill="#f59e0b"/>
+        <rect x="180" y="35" width="80" height="32" rx="6" fill="#312e81" stroke="#818cf8" stroke-width="1.5"/>
+        <text x="220" y="55" text-anchor="middle" fill="#a5b4fc" font-size="11" font-weight="600">R1</text>
+        <text x="220" y="80" text-anchor="middle" fill="#6b7280" font-size="10">First copy</text>
+        <line x1="260" y1="51" x2="340" y2="35" stroke="#22c55e" stroke-width="1.5"/>
+        <line x1="260" y1="51" x2="340" y2="70" stroke="#22c55e" stroke-width="1.5"/>
+        <rect x="340" y="18" width="70" height="28" rx="4" fill="#2e1f0a" stroke="#f59e0b" stroke-width="1"/>
+        <text x="375" y="36" text-anchor="middle" fill="#fcd34d" font-size="10" font-weight="600">R2</text>
+        <rect x="340" y="55" width="70" height="28" rx="4" fill="#2e1f0a" stroke="#f59e0b" stroke-width="1"/>
+        <text x="375" y="73" text-anchor="middle" fill="#fcd34d" font-size="10" font-weight="600">R3</text>
+        <line x1="410" y1="32" x2="490" y2="32" stroke="#60a5fa" stroke-width="1.5"/>
+        <line x1="410" y1="69" x2="490" y2="69" stroke="#60a5fa" stroke-width="1.5"/>
+        <rect x="490" y="18" width="80" height="28" rx="4" fill="#1e3a5f" stroke="#60a5fa" stroke-width="1"/>
+        <text x="530" y="36" text-anchor="middle" fill="#93c5fd" font-size="10">Dest D</text>
+        <rect x="490" y="55" width="80" height="28" rx="4" fill="#1e3a5f" stroke="#60a5fa" stroke-width="1"/>
+        <text x="530" y="73" text-anchor="middle" fill="#93c5fd" font-size="10">Dest D</text>
+        <text x="220" y="92" text-anchor="middle" fill="#ef4444" font-size="9">Duplicate from R2→R3 discarded</text>
+      </svg>
+      <div class="caption">Fig 3b: Flooding with Sequence Number Optimization — duplicates are discarded</div>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/GazC3A4OQTE" target="_blank">&#9654; Dijkstra Shortest Path (Neso Academy)</a>
+    <a class="video-link hindi" href="https://youtu.be/VvPS0ZCBjSI" target="_blank">&#9654; Dijkstra in Hindi (KnowledgeGATE)</a>
+    <a class="video-link" href="https://youtu.be/5cKFB7Xw4sM" target="_blank">&#9654; Flooding (Animation)</a>
+    <a class="video-link" href="https://youtu.be/IX1xG-pfbX0" target="_blank">&#9654; RIP vs OSPF vs BGP Comparison</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> Optimality Principle → sub-paths of optimal paths are optimal. Dijkstra finds shortest paths greedily. Flooding sends on all lines — 100% reliable but wasteful. TTL and sequence numbers prevent infinite loops.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 3: Distance Vector (Bellman-Ford) & Link State (OSPF) -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">3</span> Distance Vector Routing (Bellman-Ford) &amp; Link State Routing (OSPF)</h2>
+
+    <div class="img-row">
+      <div class="diagram">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Routing_algorithm.svg" alt="Routing algorithm diagram showing path computation" loading="lazy" style="max-height:200px;">
+        <div class="caption">Fig 4a: Routing Algorithm Concept (Source: Wikimedia Commons)</div>
+      </div>
+      <div class="diagram">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/9/9e/Congestion_control.svg" alt="Network control diagram" loading="lazy" style="max-height:200px;">
+        <div class="caption">Fig 4b: Network Control &amp; Routing (Source: Wikimedia Commons)</div>
+      </div>
+    </div>
+
+    <h3>Distance Vector Routing (Bellman-Ford)</h3>
+    <p>Each router maintains a <strong>table (vector)</strong> of (destination, cost, next_hop). Periodically, routers exchange their entire routing tables with <strong>neighbors only</strong>. Each router uses the Bellman-Ford equation:</p>
+    <div class="highlight">
+      <strong>Bellman-Ford Equation:</strong> Dx(y) = min<sub>v</sub> { c(x,v) + Dv(y) }<br>
+      Where Dx(y) = distance from x to y, c(x,v) = cost from x to neighbor v, Dv(y) = v's distance to y.
+    </div>
+
+    <table>
+      <tr><th>Feature</th><th>Distance Vector</th></tr>
+      <tr><td><strong>Algorithm</strong></td><td>Bellman-Ford (distributed)</td></tr>
+      <tr><td><strong>Information shared</strong></td><td>Entire routing table to neighbors</td></tr>
+      <tr><td><strong>Convergence</strong></td><td>Slow — suffers from count-to-infinity problem</td></tr>
+      <tr><td><strong>Protocol example</strong></td><td>RIP (Routing Information Protocol), IGRP</td></tr>
+      <tr><td><strong>Metric</strong></td><td>Hop count (RIP), bandwidth/delay (IGRP)</td></tr>
+    </table>
+
+    <div class="hack">
+      <strong>Hacker's View — Routing Table Poisoning:</strong> If an attacker gains access to a router running RIP, they can inject <strong>fake routing updates</strong> with lower hop counts. This makes the router prefer malicious routes. Traffic gets redirected to the attacker's network for <strong>eavesdropping (MITM)</strong>. Tools: <strong>Quagga/FRR</strong> can inject bogus RIP routes. Defense: <strong>RIP authentication</strong> (MD5) and <strong>route filtering</strong>.
+    </div>
+
+    <h3>Link State Routing (OSPF)</h3>
+    <p>Each router discovers its <strong>neighbors and link costs</strong>, then <strong>floods this information</strong> to <strong>all routers</strong> in the network (not just neighbors). Every router builds a <strong>complete topology map</strong> and runs Dijkstra locally.</p>
+
+    <table>
+      <tr><th>Feature</th><th>Distance Vector (RIP)</th><th>Link State (OSPF)</th></tr>
+      <tr><td><strong>Algorithm</strong></td><td>Bellman-Ford</td><td>Dijkstra</td></tr>
+      <tr><td><strong>Knowledge</strong></td><td>Knows cost to destination via neighbor</td><td>Knows complete network topology</td></tr>
+      <tr><td><strong>Updates</strong></td><td>Periodic (every 30s for RIP), full table</td><td>Event-driven, incremental (LSA floods)</td></tr>
+      <tr><td><strong>Convergence speed</strong></td><td>Slow (minutes for large networks)</td><td>Fast (seconds)</td></tr>
+      <tr><td><strong>Loop prevention</strong></td><td>Count-to-infinity, split horizon, poison reverse</td><td>SPF tree guarantees loop-free paths</td></tr>
+      <tr><td><strong>Scalability</strong></td><td>Poor — max 15 hops</td><td>Excellent — areas, VLSM, hundreds of routers</td></tr>
+      <tr><td><strong>Metric</strong></td><td>Hop count</td><td>Cost (bandwidth-based)</td></tr>
+    </table>
+
+    <p><strong>OSPF (Open Shortest Path First)</strong> is the most widely used IGP (Interior Gateway Protocol). It supports:</p>
+    <ul>
+      <li><strong>Hierarchical routing</strong> with areas (backbone area 0)</li>
+      <li><strong>Authentication</strong> for secure updates</li>
+      <li><strong>Load balancing</strong> across equal-cost paths</li>
+      <li><strong>VLSM/CIDR</strong> support</li>
+    </ul>
+
+    <div class="example">
+      <strong>Everyday Example — GPS Navigation:</strong> Distance Vector is like asking your neighbor for directions and trusting what they say. Link State is like downloading a complete map of the city and calculating the route yourself. OSPF = Google Maps (full map, Dijkstra). RIP = asking random strangers (unreliable, slow).
+    </div>
+
+    <div class="qa">
+      <strong>Q5.</strong> <span class="q">What is the count-to-infinity problem in Distance Vector routing?</span><br>
+      <span class="a">When a link fails, routers may increment each other's distances indefinitely (e.g., R1 thinks R2 can reach Z at cost 2, R2 thinks R1 can reach Z at cost 3, each keeps increasing). Solved by split horizon, poison reverse, or making 16 = infinity (RIP).</span>
+    </div>
+    <div class="qa">
+      <strong>Q6.</strong> <span class="q">Why is OSPF faster to converge than RIP?</span><br>
+      <span class="a">OSPF floods changes immediately (event-driven) and each router computes SPF locally. RIP sends full-table broadcasts every 30 seconds only — so a failure takes up to 30+ seconds to be detected and propagated.</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/TBYJ1_2n7jQ" target="_blank">&#9654; Distance Vector Routing (Neso Academy)</a>
+    <a class="video-link hindi" href="https://youtu.be/QT_0B1dTqTY" target="_blank">&#9654; Distance Vector in Hindi (Gate Smashers)</a>
+    <a class="video-link" href="https://youtu.be/k7q0RcLfRYI" target="_blank">&#9654; OSPF Explained (PowerCert)</a>
+    <a class="video-link hindi" href="https://youtu.be/PNXY2zO4MXU" target="_blank">&#9654; OSPF in Hindi (KnowledgeGATE)</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> Distance Vector (RIP) — Bellman-Ford, exchange tables with neighbors, slow convergence, count-to-infinity. Link State (OSPF) — Dijkstra, flood link states, fast convergence, hierarchical areas. OSPF is the modern standard for enterprise networks.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 4: Broadcast & Multicast Routing -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">4</span> Broadcast Routing &amp; Multicast Routing</h2>
+
+    <h3>Broadcast Routing</h3>
+    <p>Broadcasting = sending a packet to <strong>all nodes</strong> in the network. Methods:</p>
+    <table>
+      <tr><th>Method</th><th>Description</th><th>Efficiency</th></tr>
+      <tr><td><strong>Flooding</strong></td><td>Send on all lines except incoming</td><td>Low — duplicates waste bandwidth</td></tr>
+      <tr><td><strong>Multi-destination Routing</strong></td><td>Router puts packet on each outgoing line with list of destinations</td><td>Medium — reduces duplicates</td></tr>
+      <tr><td><strong>Spanning Tree Broadcast</strong></td><td>Construct a spanning tree (no loops); broadcast only on tree edges</td><td>High — exactly one copy per link</td></tr>
+      <tr><td><strong>Reverse Path Forwarding (RPF)</strong></td><td>Forward broadcast only if packet arrived on the shortest path back to source</td><td>High — simple and loop-free</td></tr>
+    </table>
+
+    <p>The <strong>Spanning Tree</strong> approach is optimal: routers run a distributed algorithm (e.g., IEEE 802.1D) to agree on a tree topology. Broadcasts flow only along tree edges, reaching every node exactly once.</p>
+
+    <h3>Multicast Routing</h3>
+    <p>Multicasting = sending a packet to a <strong>group of interested receivers</strong> (not all). This is more efficient than broadcast when only some nodes need the data.</p>
+
+    <div class="diagram">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Multicast.svg" alt="Multicast routing diagram showing group communication" loading="lazy" style="max-height:200px;">
+      <div class="caption">Fig 5: Multicast Routing — data sent only to group members (Source: Wikimedia Commons)</div>
+    </div>
+
+    <table>
+      <tr><th>Feature</th><th>Unicast</th><th>Broadcast</th><th>Multicast</th></tr>
+      <tr><td><strong>Destinations</strong></td><td>One specific node</td><td>All nodes</td><td>Group of interested nodes</td></tr>
+      <tr><td><strong>Addressing</strong></td><td>Unique IP (e.g., 192.168.1.1)</td><td>Broadcast IP (e.g., 255.255.255.255)</td><td>Multicast IP (224.0.0.0 to 239.255.255.255)</td></tr>
+      <tr><td><strong>Bandwidth</strong></td><td>Uses one path</td><td>Uses all links (expensive)</td><td>Uses group-distribution tree</td></tr>
+      <tr><td><strong>Example</strong></td><td>Web browsing</td><td>ARP request, DHCP discover</td><td>IPTV, video conferencing, streaming</td></tr>
+      <tr><td><strong>Protocols</strong></td><td>IP, TCP, UDP</td><td>ARP, DHCP</td><td>IGMP, PIM, DVMRP</td></tr>
+    </table>
+
+    <p><strong>Multicast Protocols:</strong></p>
+    <ul>
+      <li><strong>IGMP (Internet Group Management Protocol)</strong> — hosts join/leave multicast groups</li>
+      <li><strong>PIM (Protocol Independent Multicast)</strong> — builds distribution trees (Dense Mode / Sparse Mode)</li>
+      <li><strong>DVMRP (Distance Vector Multicast Routing Protocol)</strong> — multicast version of RIP</li>
+    </ul>
+
+    <div class="example">
+      <strong>Everyday Example — YouTube Live:</strong> A cricket match is streamed live. The server sends one multicast stream. Routers replicate it only where viewers exist. Without multicast, the server would have to send millions of individual unicast streams — impossible. <strong>IPTV</strong> uses multicast for TV channels.
+    </div>
+
+    <div class="hack">
+      <strong>Hacker's View — IGMP Spoofing and Multicast Hijacking:</strong> An attacker can send fake <strong>IGMP join</strong> requests to become part of a multicast group (e.g., IPTV stream). Tools like <strong>Scapy</strong> can craft arbitrary IGMP packets. Worse: <strong>multicast amplification</strong> — many services respond to multicast queries, and with spoofed source IP, the victim gets flooded. Always filter IGMP at the network edge.
+    </div>
+
+    <div class="qa">
+      <strong>Q7.</strong> <span class="q">What is the difference between broadcast and multicast?</span><br>
+      <span class="a">Broadcast sends to ALL nodes in the network. Multicast sends only to nodes that have subscribed to a specific group. Multicast conserves bandwidth.</span>
+    </div>
+    <div class="qa">
+      <strong>Q8.</strong> <span class="q">What is Reverse Path Forwarding (RPF)?</span><br>
+      <span class="a">A router forwards a broadcast packet only if it arrived on the interface that is the shortest path back to the source. This prevents loops without needing spanning tree construction.</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/S5C7OYbNOVc" target="_blank">&#9654; Broadcast &amp; Multicast Routing (EngineersTutor)</a>
+    <a class="video-link hindi" href="https://youtu.be/4D55Cmj2t-A?t=500" target="_blank">&#9654; Multicast in Hindi (Gate Smashers)</a>
+    <a class="video-link" href="https://youtu.be/JHP2U9tNfqU" target="_blank">&#9654; IGMP Explained (PowerCert)</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> Broadcast → all nodes (use spanning tree or RPF for efficiency). Multicast → group communication (IGMP for membership, PIM for tree-building). Multicast saves bandwidth vs unicast for one-to-many delivery.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 5: Congestion Control Algorithms -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">5</span> Congestion Control Algorithms</h2>
+
+    <p><strong>Congestion</strong> occurs when too many packets compete for network resources, causing performance degradation (queue overflow, packet loss, retransmissions).</p>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/9e/Congestion_control.svg" alt="Congestion control diagram showing network traffic management" loading="lazy">
+      <div class="caption">Fig 6: Congestion Control — managing traffic to prevent network overload (Source: Wikimedia Commons)</div>
+    </div>
+
+    <h3>Congestion Prevention Policies</h3>
+    <p>Prevention is better than cure. Different layers contribute:</p>
+    <table>
+      <tr><th>Layer</th><th>Policy</th><th>Technique</th></tr>
+      <tr><td><strong>Transport</strong></td><td>Retransmission policy</td><td>Adaptive timeouts, selective ACK, SACK</td></tr>
+      <tr><td><strong>Transport</strong></td><td>Window policy</td><td>TCP congestion window (AIMD — Additive Increase Multiplicative Decrease)</td></tr>
+      <tr><td><strong>Transport</strong></td><td>Flow control</td><td>Sliding window to prevent receiver overflow</td></tr>
+      <tr><td><strong>Network</strong></td><td>Queueing discipline</td><td>FIFO, Fair Queueing, RED (Random Early Detection)</td></tr>
+      <tr><td><strong>Network</strong></td><td>Packet discard policy</td><td>Drop tail vs active queue management</td></tr>
+      <tr><td><strong>Data Link</strong></td><td>Error control</td><td>Automatic repeat request (ARQ) vs FEC</td></tr>
+    </table>
+
+    <h3>Congestion Control in Virtual Circuit Subnets</h3>
+    <p>In VC networks (e.g., MPLS, ATM), congestion can be controlled <strong>at connection setup</strong>:</p>
+    <ul>
+      <li><strong>Admission control:</strong> Refuse new VC if it would cause congestion</li>
+      <li><strong>Traffic shaping:</strong> Leaky Bucket / Token Bucket to smooth out bursts</li>
+      <li><strong>Resource reservation:</strong> Reserve bandwidth along the VC path (RSVP)</li>
+    </ul>
+
+    <div class="example">
+      <strong>Everyday Example — Highway Traffic:</strong> Congestion control is like highway management. <strong>Prevention:</strong> Ramp metering (admission control). <strong>Detection:</strong> Traffic sensors (congestion detection). <strong>Reaction:</strong> Variable speed limits, alternate route signs (choke packets). Without these, the highway gridlocks — same as network congestion.
+    </div>
+
+    <div class="hack">
+      <strong>Hacker's View — SYN Flood (Congestion Attack):</strong> Attackers intentionally cause congestion by flooding SYN packets. The server's <strong>listen queue</strong> fills up → legitimate connections get dropped. Tools: <strong>hping3, LOIC, Slowloris</strong>. Mitigation: SYN cookies (Linux TCP syncookies), rate limiting, load balancers. Another attack: <strong>NTP amplification</strong> — small query → large response, amplified to flood victim.
+    </div>
+
+    <div class="qa">
+      <strong>Q9.</strong> <span class="q">What is congestion? How is it different from flow control?</span><br>
+      <span class="a">Congestion = network overload (too many packets in the subnet). Flow control = sender-receiver speed mismatch (receiver can't keep up). Congestion affects the whole network; flow control is end-to-end.</span>
+    </div>
+    <div class="qa">
+      <strong>Q10.</strong> <span class="q">How does admission control prevent congestion in VC networks?</span><br>
+      <span class="a">Before establishing a new VC, the network checks if enough bandwidth is available. If not, the connection request is rejected — preventing the new traffic from causing congestion.</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/AfBgNVIrNQc" target="_blank">&#9654; Congestion Control (Neso Academy)</a>
+    <a class="video-link hindi" href="https://youtu.be/_MGLdOS6TIo" target="_blank">&#9654; Congestion Control in Hindi (Gate Smashers)</a>
+    <a class="video-link" href="https://youtu.be/QPkM2oE2lV0" target="_blank">&#9654; TCP Congestion Control Animation</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> Congestion = network overload. Prevention via traffic shaping, admission control, and queue management. VC subnets use admission control at setup. TCP uses AIMD window adjustment (Additive Increase, Multiplicative Decrease) to react to congestion.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 6: Choke Packets, Load Shedding, Jitter Control -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">6</span> Choke Packets, Load Shedding, and Jitter Control</h2>
+
+    <h3>Choke Packets</h3>
+    <p>A router experiencing congestion sends a <strong>choke packet</strong> back to the source, telling it to <strong>reduce the traffic rate</strong> to the congested destination. This is also known as <strong>explicit congestion notification (ECN)</strong> in IP networks.</p>
+    <ul>
+      <li><strong>How it works:</strong> Router detects congestion (queue length exceeds threshold) → sends choke packet to source → source reduces window size</li>
+      <li><strong>Advantage:</strong> Quick feedback to source before severe drops occur</li>
+      <li><strong>Disadvantage:</strong> Extra control traffic in the network</li>
+      <li><strong>Modern equivalent:</strong> ECN bits in IP header (RFC 3168) — routers mark packets instead of sending separate choke packets</li>
+    </ul>
+
+    <div class="diagram">
+      <svg viewBox="0 0 650 90" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; margin:10px auto;">
+        <rect x="10" y="25" width="120" height="40" rx="6" fill="#1e40af" stroke="#60a5fa" stroke-width="1.5"/>
+        <text x="70" y="50" text-anchor="middle" fill="#bfdbfe" font-size="13" font-weight="600">SOURCE</text>
+        <line x1="130" y1="45" x2="250" y2="45" stroke="#f59e0b" stroke-width="2"/>
+        <polygon points="250,39 260,45 250,51" fill="#f59e0b"/>
+        <text x="195" y="30" text-anchor="middle" fill="#fcd34d" font-size="11">Data flow</text>
+        <rect x="260" y="25" width="120" height="40" rx="6" fill="#7e1e1e" stroke="#ef4444" stroke-width="1.5"/>
+        <text x="320" y="50" text-anchor="middle" fill="#fca5a5" font-size="13" font-weight="600">CONGESTED ROUTER</text>
+        <line x1="380" y1="45" x2="500" y2="45" stroke="#60a5fa" stroke-width="2"/>
+        <polygon points="500,39 510,45 500,51" fill="#60a5fa"/>
+        <text x="445" y="30" text-anchor="middle" fill="#93c5fd" font-size="11">Data flow</text>
+        <rect x="510" y="25" width="120" height="40" rx="6" fill="#1e40af" stroke="#60a5fa" stroke-width="1.5"/>
+        <text x="570" y="50" text-anchor="middle" fill="#bfdbfe" font-size="13" font-weight="600">DESTINATION</text>
+        <line x1="320" y1="65" x2="70" y2="65" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="5,3"/>
+        <polygon points="130,59 120,65 130,71" fill="#ef4444"/>
+        <text x="195" y="80" text-anchor="middle" fill="#fca5a5" font-size="11">&#x2190; Choke Packet (slow down!)</text>
+      </svg>
+      <div class="caption">Fig 7: Choke Packet mechanism — congested router tells source to reduce traffic</div>
+    </div>
+
+    <h3>Load Shedding</h3>
+    <p>When a router is overwhelmed and choke packets aren't enough, it resorts to <strong>dropping packets</strong> — called load shedding.</p>
+    <ul>
+      <li><strong>Drop Tail:</strong> Drop incoming packets when queue is full (simplest but unfair)</li>
+      <li><strong>Random Early Detection (RED):</strong> Proactively drops packets before queue fills up; signals TCP to slow down</li>
+      <li><strong>Weighted RED (WRED):</strong> Gives different drop probabilities for different traffic classes</li>
+      <li><strong>Priority dropping:</strong> Drop low-priority packets first (e.g., video vs email)</li>
+    </ul>
+
+    <table>
+      <tr><th>Method</th><th>When triggered</th><th>Fairness</th><th>TCP-friendliness</th></tr>
+      <tr><td><strong>Drop Tail</strong></td><td>Queue full</td><td>Poor — global synchronization</td><td>Bad (bursty drops)</td></tr>
+      <tr><td><strong>RED</strong></td><td>Average queue > threshold</td><td>Good</td><td>Excellent (random drops)</td></tr>
+      <tr><td><strong>WRED</strong></td><td>Per-class thresholds</td><td>Very good (QoS-aware)</td><td>Excellent</td></tr>
+    </table>
+
+    <h3>Jitter Control</h3>
+    <p><strong>Jitter</strong> = variation in packet delay (inter-arrival time variance). Critical for real-time applications (VoIP, video calls, gaming).</p>
+    <ul>
+      <li><strong>Cause:</strong> Queueing delays, route changes, congestion bursts</li>
+      <li><strong>Effect:</strong> Audio stutter, video artifacts, lag in games</li>
+      <li><strong>Solution — Jitter Buffer:</strong> Receiver stores packets briefly and plays them out at a steady rate. Trade-off: more buffer = less jitter but more delay</li>
+      <li><strong>Network solutions:</strong> QoS priority queues, traffic shaping, RSVP reservation</li>
+    </ul>
+
+    <div class="example">
+      <strong>Everyday Example — Zoom Call:</strong> During a Zoom call, if the network gets congested, you hear <strong>"You're breaking up"</strong> — that's jitter. Zoom's jitter buffer (typically 30-60ms) smooths it out. If congestion gets too bad, packets are dropped (load shedding), and you see "Network unstable" or the call drops.
+    </div>
+
+    <div class="hack">
+      <strong>Hacker's View — Jitter-Based Covert Channels:</strong> Attackers can encode data in the <strong>timing of packets</strong> (inter-packet delays). Legitimate-looking traffic with subtly varied delays carries hidden messages. Detection requires statistical analysis of delay distributions. Also, <strong>VoIP jitter attacks</strong> — flood with variable-delay packets to degrade voice quality (denial of service against calls).
+    </div>
+
+    <div class="qa">
+      <strong>Q11.</strong> <span class="q">What is a choke packet? How does ECN improve upon it?</span><br>
+      <span class="a">A choke packet is a control message sent back to the source asking it to reduce traffic. ECN improves this by <strong>marking packets</strong> (setting ECN bits in IP header) instead of sending separate control packets — reducing overhead.</span>
+    </div>
+    <div class="qa">
+      <strong>Q12.</strong> <span class="q">What is the difference between RED and Drop Tail?</span><br>
+      <span class="a">Drop Tail drops only when the queue is completely full — causes bursty drops and global TCP synchronization. RED drops packets <strong>randomly</strong> when the average queue length exceeds a threshold, signaling TCP sources to slow down <strong>before</strong> congestion becomes severe.</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/0uOsM4jxfAM" target="_blank">&#9654; Choke Packets &amp; Load Shedding (Neso Academy)</a>
+    <a class="video-link hindi" href="https://youtu.be/QT_0B1dTqTY?t=400" target="_blank">&#9654; Congestion Control Details in Hindi</a>
+    <a class="video-link" href="https://youtu.be/HTVftzCJfT8" target="_blank">&#9654; Jitter and QoS Explained</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> Choke packets → explicit source throttling (ECN in modern IP). Load shedding → dropping packets (RED is smarter than Drop Tail). Jitter control → buffers at receiver + QoS at network layer. Essential for real-time apps like VoIP and video calls.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- ADVANCED QUESTIONS A1–A10 -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">&#9889;</span> Advanced Questions — Teacher / Interview Level</h2>
+
+    <div class="qa">
+      <strong>A1.</strong> <span class="q">What happens when a routing loop occurs? How does the network recover?</span><br>
+      <span class="a">Packets circulate endlessly between routers, wasting bandwidth. In Distance Vector, this is the count-to-infinity problem. Recovery: split horizon (don't tell neighbor what you learned from them), poison reverse (advertise the route with metric infinity), or TTL expiry (packet dies after 255 hops). OSPF avoids loops entirely with SPF tree computation.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A2.</strong> <span class="q">Compare OSPF and BGP — when would you use each?</span><br>
+      <span class="a"><strong>OSPF</strong> (Link State) — used <strong>inside</strong> an AS (Interior Gateway Protocol). Fast convergence, good for enterprise networks. <strong>BGP</strong> (Path Vector) — used <strong>between</strong> ASes (Exterior Gateway Protocol). Focuses on policy (business agreements) over speed. OSPF = routing within your company. BGP = routing between ISPs across the Internet. Use OSPF for a campus network; BGP for multi-homed ISP connections.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A3.</strong> <span class="q">How does BGP route hijacking work? Give a real-world example and its impact.</span><br>
+      <span class="a">An AS announces IP prefixes it doesn't own. Since BGP trusts peer announcements, other ASes update their routing tables. <strong>Real example (2022):</strong> A Brazilian ISP accidentally hijacked Cloudflare's 1.1.1.1 for 2 hours. Traffic meant for Cloudflare went to the ISP instead. <strong>Impact:</strong> Credential theft, service disruption. <strong>Defense:</strong> RPKI (Resource Public Key Infrastructure) cryptographically signs prefix ownership.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A4.</strong> <span class="q">Explain TCP congestion control with AIMD. How does it interact with RED?</span><br>
+      <span class="a"><strong>AIMD:</strong> Additive Increase (increase window by 1 per RTT) + Multiplicative Decrease (halve window on packet loss). <strong>Interaction with RED:</strong> RED drops packets before queue fills → TCP detects loss early → reduces window sooner → avoids queue overflow. Without RED, TCP would keep increasing until queue overflows (tail drop) causing global synchronization — all TCP flows slow down simultaneously, then ramp up together, causing oscillation.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A5.</strong> <span class="q">What is the difference between traffic shaping and traffic policing? Give examples.</span><br>
+      <span class="a"><strong>Shaping</strong> buffers excess traffic and sends it later (smooths bursts) — e.g., Token Bucket in routers. <strong>Policing</strong> drops or marks excess traffic immediately — e.g., Committed Access Rate (CAR) on Cisco routers. Shaping delays; policing drops. Shaping is better for TCP (avoids retransmissions). Policing is simpler and uses less memory.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A6.</strong> <span class="q">How does multicast differ from broadcast at the network layer? Why does IPTV use multicast?</span><br>
+      <span class="a">Broadcast reaches ALL hosts on a subnet (limited to local network). Multicast reaches a GROUP of hosts across the Internet via class D IP addresses (224.0.0.0/4). IPTV uses multicast because broadcasting TV channels to all users would waste bandwidth — instead, routers replicate the stream only where subscribers exist (using IGMP and PIM).</span>
+    </div>
+
+    <div class="qa">
+      <strong>A7.</strong> <span class="q">What is the Leaky Bucket algorithm? How does Token Bucket improve upon it?</span><br>
+      <span class="a"><strong>Leaky Bucket:</strong> Traffic enters at variable rate, exits at fixed rate (like a bucket with a small hole). Enforces constant output rate — good for smoothing bursts but can't handle bursts at all. <strong>Token Bucket:</strong> Tokens are added at fixed rate but bucket can store tokens up to a limit. A packet can be sent if tokens are available. Allows controlled bursts (up to bucket size) while limiting long-term rate. More flexible and realistic.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A8.</strong> <span class="q">If a large network uses RIP and a link fails, how long does convergence take? How does OSPF improve this?</span><br>
+      <span class="a"><strong>RIP convergence:</strong> Up to 180 seconds (30s × 6 — 6 missed updates before declaring route invalid, plus propagation time). <strong>OSPF</strong> detects link failure within seconds (hello timer = 10s, dead interval = 40s), floods LSA immediately, and all routers recompute SPF in milliseconds. OSPF convergence: typically &lt;10 seconds for a large network.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A9.</strong> <span class="q">Explain how Dijkstra's algorithm guarantees the shortest path. What happens if edge weights are negative?</span><br>
+      <span class="a">Dijkstra greedily selects the unvisited node with smallest distance and relaxes its edges. It works because edge weights are non-negative — once a node is visited, its distance can't be improved. With <strong>negative weights</strong>, Dijkstra fails because a later-found path could be shorter. Use <strong>Bellman-Ford</strong> for negative weights (can detect negative cycles).</span>
+    </div>
+
+    <div class="qa">
+      <strong>A10.</strong> <span class="q">A network administrator notices high jitter on VoIP calls. What are possible causes and how would you troubleshoot?</span><br>
+      <span class="a"><strong>Causes:</strong> Congestion (excessive queueing delay), route flapping (frequent path changes), bufferbloat (overly large buffers), or interference on wireless links. <strong>Troubleshooting:</strong> 1) Use ping -R to test RTT variance. 2) Check interface queues with <code>show interfaces</code>. 3) Enable QoS with priority queuing for VoIP (DSCP EF 46). 4) Implement jitter buffers at endpoints. 5) Check for non-optimized routing paths. 6) Use Wireshark to analyze RTP packet timing.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A11.</strong> <span class="q">How does the Bellman-Ford algorithm handle negative edge weights? What is the implication for routing?</span><br>
+      <span class="a">Bellman-Ford can handle negative edge weights by relaxing all edges V-1 times. If distances still improve after V-1 iterations, a negative cycle exists. In routing, costs are always positive (delay, hop count, bandwidth), so negative weights don't occur in practice — but Bellman-Ford's distributed nature allows it to work without global topology knowledge.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A12.</strong> <span class="q">Explain the difference between PIM Dense Mode and PIM Sparse Mode for multicast routing.</span><br>
+      <span class="a"><strong>PIM-DM:</strong> Assumes all routers want multicast traffic — floods everywhere, then prunes branches without receivers. Suitable when group members are densely distributed. <strong>PIM-SM:</strong> Builds a shared distribution tree from a Rendezvous Point (RP); routers explicitly join. Suitable for sparse groups (most Internet multicast). SM is more scalable; DM is simpler but wasteful for sparse groups.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A13.</strong> <span class="q">What is the difference between RED and WRED? When would you use WRED?</span><br>
+      <span class="a"><strong>RED</strong> (Random Early Detection) drops packets randomly when average queue length exceeds a threshold — applies same drop probability to all traffic. <strong>WRED</strong> (Weighted RED) applies different drop probabilities per DSCP/IP precedence class. Use WRED when you need differentiated QoS — e.g., drop best-effort traffic before VoIP traffic, ensuring voice quality during congestion.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A14.</strong> <span class="q">How does MPLS combine aspects of both Virtual Circuits and Datagrams?</span><br>
+      <span class="a"><strong>MPLS</strong> (Multi-Protocol Label Switching) is a hybrid: it uses label-switched paths (LSPs) like VCs but doesn't require connection setup per flow. Labels are assigned at ingress and swapped at each hop (like VC). But MPLS is connectionless at the IP level — labels can be changed dynamically. It combines VC's fast forwarding with IP's flexibility. Used in ISP backbones for traffic engineering and VPNs.</span>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TRICKS TO REMEMBER -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">&#9889;</span> Tricks to Remember</h2>
+
+    <div class="trick-box">
+      <strong>1. Dijkstra vs Bellman-Ford — "Info-Localized"</strong>
+      <ul>
+        <li><strong>Dijkstra</strong> = "Dijkstra Knows Everything" — has full topology (Link State)</li>
+        <li><strong>Bellman-Ford</strong> = "Boringly asks Friends" — only knows neighbor's tables (Distance Vector)</li>
+      </ul>
+    </div>
+
+    <div class="trick-box">
+      <strong>2. Layers of Congestion Control — "TINA"</strong>
+      <ul>
+        <li><strong>T</strong> — Transport: AIMD window (TCP)</li>
+        <li><strong>I</strong> — Internet/Network: RED, ECN, queueing</li>
+        <li><strong>N</strong> — Network Access/Data Link: ARQ, FEC</li>
+        <li><strong>A</strong> — Application: adaptive bitrate (YouTube, Netflix)</li>
+      </ul>
+    </div>
+
+    <div class="trick-box">
+      <strong>3. Virtual Circuit vs Datagram — "Phones vs Postcards"</strong>
+      <ul>
+        <li><strong>Virtual Circuit = Phone call:</strong> Dial (setup), talk (data), hang up (teardown) — same path every packet</li>
+        <li><strong>Datagram = Postcards:</strong> Write address, drop in mailbox — each takes independent route</li>
+        <li><strong>Remember:</strong> "Circuit = Call setup; Datagram = Drop and go"</li>
+      </ul>
+    </div>
+
+    <div class="trick-box">
+      <strong>4. RIP Hop Count Limit — "RIP is 15"</strong>
+      <ul>
+        <li><strong>15 hops</strong> = maximum in RIP. 16 = infinity (unreachable).</li>
+        <li>Mnemonic: "RIP ped along for 15 hops, then it dies"</li>
+      </ul>
+    </div>
+
+    <div class="trick-box">
+      <strong>5. OSPF Areas — "0 is the King"</strong>
+      <ul>
+        <li>All areas must connect to <strong>Backbone Area 0</strong>.</li>
+        <li>Area 0 = "Zero = Ground Zero" — the central hub all areas attach to.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- APPLICATIONS -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">&#9733;</span> Real-World Applications of Network Layer Concepts</h2>
+
+    <table>
+      <tr><th>Application</th><th>Network Layer Concept Used</th><th>How It Works</th></tr>
+      <tr><td><strong>Google Maps / Waze</strong></td><td>Shortest Path Routing (Dijkstra)</td><td>Finds the fastest route between two points using real-time traffic data as edge weights</td></tr>
+      <tr><td><strong>YouTube / Netflix Streaming</strong></td><td>Multicast + CDN Routing</td><td>Video content cached at edge servers (CDN), routing directs you to nearest replica</td></tr>
+      <tr><td><strong>Zoom / Skype VoIP</strong></td><td>Jitter Control + QoS + Congestion Control</td><td>Uses jitter buffers, priority queues (DSCP EF), and adaptive bitrate to maintain call quality</td></tr>
+      <tr><td><strong>Cloudflare / Akamai CDN</strong></td><td>Anycast Routing + BGP</td><td>Same IP address announced from multiple locations; BGP routes you to the nearest</td></tr>
+      <tr><td><strong>Online Gaming (Call of Duty, CS:GO)</strong></td><td>Congestion Control + Low-Jitter Routing</td><td>UDP with client-side prediction; routing favors low latency over throughput</td></tr>
+      <tr><td><strong>Tor / VPN</strong></td><td>Virtual Circuit-like Tunneling</td><td>Traffic encrypted and routed through multiple nodes (Tor) or a single encrypted tunnel (VPN)</td></tr>
+      <tr><td><strong>ISP Backbone Networks</strong></td><td>OSPF + BGP + MPLS (Virtual Circuits)</td><td>OSPF routes within ISP, BGP routes between ISPs, MPLS creates fast label-switched paths</td></tr>
+      <tr><td><strong>IPTV (DTH / Cable TV)</strong></td><td>Multicast Routing (IGMP + PIM)</td><td>TV channels sent via multicast; set-top box joins the channel's multicast group</td></tr>
+      <tr><td><strong>Smart Home IoT</strong></td><td>Broadcast (SSDP/mDNS discovery)</td><td>Devices discover each other via broadcast; routing is minimal (local network)</td></tr>
+      <tr><td><strong>Airline Reservation Systems</strong></td><td>Virtual Circuit + Load Shedding</td><td>Reliable connection-oriented paths with priority queueing for critical transactions</td></tr>
+    </table>
+
+    <div class="highlight">
+      <strong>Key Insight:</strong> The network layer is the <strong>backbone of the Internet</strong>. Every time you load a website (routing), stream a video (multicast/CDN), make a call (QoS/jitter), or connect via VPN (tunneling), network layer algorithms are working behind the scenes.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- QUICK RECAP TABLE -->
+  <!-- ============================================================ -->
+  <div class="section" style="background: linear-gradient(135deg, #0f172a, #1e1b4b); border-color: #4338ca;">
+    <h2><span class="num">&#9733;</span> Unit 3 — Quick Recap</h2>
+
+    <table>
+      <tr><th>#</th><th>Topic</th><th>Key Takeaway</th></tr>
+      <tr><td>1</td><td><strong>Network Layer Design Issues</strong></td><td>Store-and-forward switching; Virtual Circuit (connection-oriented, stateful) vs Datagram (connectionless, stateless)</td></tr>
+      <tr><td>2</td><td><strong>Dijkstra's Algorithm</strong></td><td>Greedy algorithm for shortest path; needs full topology; O(V²) or O(E log V) with heap</td></tr>
+      <tr><td>3</td><td><strong>Flooding</strong></td><td>Send on all lines — 100% reliable but wasteful; optimized with TTL and sequence numbers</td></tr>
+      <tr><td>4</td><td><strong>Distance Vector (Bellman-Ford)</strong></td><td>Routers share tables with neighbors; slow convergence; count-to-infinity; used in RIP</td></tr>
+      <tr><td>5</td><td><strong>Link State (OSPF)</strong></td><td>Flood link info to all; Dijkstra locally; fast convergence; hierarchical areas; modern standard</td></tr>
+      <tr><td>6</td><td><strong>Broadcast Routing</strong></td><td>To all nodes; optimized via Spanning Tree or RPF (Reverse Path Forwarding)</td></tr>
+      <tr><td>7</td><td><strong>Multicast Routing</strong></td><td>To group members only; uses IGMP + PIM; saves bandwidth for IPTV, streaming</td></tr>
+      <tr><td>8</td><td><strong>Congestion Control</strong></td><td>Prevention (traffic shaping, admission control) + Reaction (AIMD, RED, choke packets)</td></tr>
+      <tr><td>9</td><td><strong>Choke Packets / ECN</strong></td><td>Router tells source to slow down; ECN marks packets instead of separate control messages</td></tr>
+      <tr><td>10</td><td><strong>Load Shedding</strong></td><td>Drop packets when overloaded; RED > Drop Tail (avoids global TCP synchronization)</td></tr>
+      <tr><td>11</td><td><strong>Jitter Control</strong></td><td>Variation in delay; solved by jitter buffers at receiver + QoS priority queues in network</td></tr>
+    </table>
+
+    <div class="highlight" style="margin-top:16px;">
+      <strong>Real flow — You visit google.com:</strong> Your DNS query is broadcast (or unicast). Google's IP is returned. Your router uses OSPF (internal) + BGP (between ISPs) to find the path. Data is sent as IP datagrams. If congestion occurs, routers use RED or ECN to throttle TCP. Your browser stream arrives with low jitter thanks to QoS. All network layer concepts working together in milliseconds!
+    </div>
+  </div>
+
+  <div style="text-align:center; padding:20px; color:#475569; font-size:13px;">
+    End of Unit 3 — Network Layer | IT3501 Computer Networks
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CN Lab — Complete Revision Guide</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Segoe UI',system-ui,-apple-system,sans-serif; background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%); color:#e2e8f0;line-height:1.7;min-height:100vh; }
+  .container { max-width:960px; margin:0 auto; padding:40px 24px 80px; }
+  .header { text-align:center; padding:48px 0 32px; border-bottom:1px solid #334155; margin-bottom:40px; }
+  .header h1 { font-size:28px; font-weight:800; background:linear-gradient(135deg,#60a5fa,#a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  .header p { color:#94a3b8; margin-top:8px; }
+  .header .badge { display:inline-block; background:#1e40af; color:#93c5fd; padding:4px 16px; border-radius:20px; font-size:13px; font-weight:600; margin-top:12px; }
+  .section { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:28px; margin-bottom:24px; transition:box-shadow 0.2s; }
+  .section:hover { box-shadow:0 8px 32px rgba(0,0,0,0.3); }
+  .section h2 { font-size:22px; font-weight:700; color:#60a5fa; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+  .section h2 .num { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; background:#1e40af; border-radius:8px; font-size:14px; color:#fff; flex-shrink:0; }
+  .section h3 { font-size:17px; font-weight:600; color:#c7d2fe; margin:16px 0 10px; }
+  .section h4 { font-size:15px; font-weight:600; color:#a5b4fc; margin:12px 0 6px; }
+  .section p { color:#cbd5e1; margin-bottom:8px; }
+  .section ul,.section ol { color:#cbd5e1; margin:6px 0 10px 20px; }
+  .section li { margin:3px 0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; border-radius:10px; overflow:hidden; font-size:13px; }
+  th { background:#1e40af; color:#bfdbfe; font-weight:600; padding:8px 12px; text-align:left; }
+  td { padding:7px 12px; border-bottom:1px solid #334155; color:#cbd5e1; }
+  tr:last-child td { border-bottom:none; }
+  tr:nth-child(even) td { background:#1a2538; }
+  .trick-box { background:linear-gradient(135deg,#1e1b4b,#172554); border:1px solid #4338ca; padding:14px 18px; border-radius:10px; margin:10px 0; }
+  .trick-box strong { color:#a5b4fc; }
+  .trick-box ul { margin:4px 0 0 16px; }
+  .trick-box li { color:#c7d2fe; font-size:14px; }
+  .key { color:#fbbf24; font-weight:700; }
+  .def { color:#86efac; }
+  .formula { font-family:'Courier New',monospace; color:#22d3ee; background:#0a0f1a; padding:6px 12px; border-radius:6px; margin:6px 0; font-size:13px; }
+  .mini-table td { font-size:12px; padding:5px 8px; }
+  @media (max-width:600px) {
+    .container { padding:16px; }
+    .section { padding:18px; }
+    table { font-size:11px; }
+    th,td { padding:5px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>Computer Networks Lab — Complete Revision Guide</h1>
+    <p>All 13 Experiments: Concepts + Tricks + Quick Recap</p>
+    <span class="badge">Last-Minute Revision</span>
+  </div>
+
+  <!-- ============ EXP 1 ============ -->
+  <div class="section">
+    <h2><span class="num">1</span> Campus Network Survey</h2>
+    <p><strong class="key">Core Components:</strong> <span class="def">Core Switch</span> (backbone), <span class="def">Distribution Switch</span> (building-level), <span class="def">AP</span> (Wi-Fi), <span class="def">Router</span> (internet), <span class="def">Firewall</span> (security), <span class="def">Server</span>, <span class="def">Cabling</span> (fiber/copper).</p>
+    <p><strong class="key">Topology:</strong> Hybrid — Star (building) + Mesh (backbone).</p>
+    <p><strong class="key">Improvement:</strong> Add APs in dead zones + mesh clustering + band steering.</p>
+    <div class="trick-box">
+      <strong>Mnemonic — "CARS FM":</strong> C = Core switch/Cabling, A = Access Point, R = Router, S = Server, F = Firewall, M = Management tools
+    </div>
+  </div>
+
+  <!-- ============ EXP 2 ============ -->
+  <div class="section">
+    <h2><span class="num">2</span> Network Testing Tools</h2>
+    <table class="mini-table">
+      <tr><th>Command</th><th>What it does</th><th>OSI Layer</th></tr>
+      <tr><td><strong>ping</strong></td><td>ICMP Echo → check reachability + RTT</td><td>L3</td></tr>
+      <tr><td><strong>traceroute</strong></td><td>TTL-based path discovery (each hop)</td><td>L3</td></tr>
+      <tr><td><strong>ipconfig/ifconfig</strong></td><td>Show IP, subnet mask, gateway, MAC</td><td>L3</td></tr>
+      <tr><td><strong>nslookup</strong></td><td>DNS resolution (domain → IP)</td><td>L7</td></tr>
+      <tr><td><strong>netstat -an</strong></td><td>Active TCP/UDP connections + ports</td><td>L4</td></tr>
+      <tr><td><strong>arp -a</strong></td><td>IP-to-MAC mapping cache</td><td>L2</td></tr>
+    </table>
+    <div class="trick-box">
+      <strong>"PIT NAP T":</strong> P=ping, I=ipconfig, T=traceroute, N=nslookup, A=arp, P=pathping, T=telnet<br>
+      <strong>Quick fix:</strong> "Can't reach?" → ping. "Where stuck?" → traceroute. "What's my IP?" → ipconfig.
+    </div>
+  </div>
+
+  <!-- ============ EXP 3 ============ -->
+  <div class="section">
+    <h2><span class="num">3</span> Framing — Bit &amp; Character Stuffing</h2>
+    <p><span class="key">Bit Stuffing:</span> Flag = <strong>01111110</strong>. After five 1s in data → insert 0. Receiver: after 11111, if next is 0 → remove it.</p>
+    <p><span class="key">Character Stuffing:</span> Flag = <strong>DLE STX</strong> (start), <strong>DLE ETX</strong> (end). If DLE appears in data → send DLE DLE.</p>
+    <div class="trick-box">
+      <strong>"After Five 1s, Insert 0" (AFIO)</strong><br>
+      <strong>Bit vs Char:</strong> Bit works on bits (HDLC, PPP). Char works on bytes (BISYNC). Bit is more efficient for binary data.
+    </div>
+  </div>
+
+  <!-- ============ EXP 4 ============ -->
+  <div class="section">
+    <h2><span class="num">4</span> Hamming Code &amp; CRC</h2>
+    <p><span class="key">Hamming Code:</span> <span class="formula">2<sup>r</sup> ≥ m + r + 1</span> Parity bits at positions 1,2,4,8... Syndrome = binary position of error bit. Corrects single-bit errors.</p>
+    <p><span class="key">CRC:</span> Data × 2<sup>r</sup> ÷ Generator → Remainder = CRC. Receiver divides by generator → remainder 0 = no error. Detects burst errors.</p>
+    <div class="trick-box">
+      <strong>"Hamming heals; CRC catches"</strong> — Hamming corrects 1-bit errors, CRC detects burst errors.<br>
+      <strong>P² D²:</strong> P1 checks 1,skip1; P2 checks 2,skip2; P4 checks 4,skip4...
+    </div>
+  </div>
+
+  <!-- ============ EXP 5 ============ -->
+  <div class="section">
+    <h2><span class="num">5</span> Go Back N &amp; Selective Repeat</h2>
+    <table class="mini-table">
+      <tr><th>Aspect</th><th>Go Back N</th><th>Selective Repeat</th></tr>
+      <tr><td>Retransmit</td><td>Lost + <strong>all</strong> subsequent</td><td><strong>Only</strong> lost frame</td></tr>
+      <tr><td>Receiver buffer</td><td>Not needed</td><td>Required</td></tr>
+      <tr><td>Timer</td><td>Single</td><td>Multiple (per frame)</td></tr>
+      <tr><td>Efficiency</td><td>Lower (wasteful)</td><td>Higher (precise)</td></tr>
+    </table>
+    <div class="trick-box">
+      <strong>"GBN = Group retransmit; SR = Single retransmit"</strong><br>
+      GBN: "Go back and bring everyone". SR: "Select only the lost one and Repeat".<br>
+      GBN = simple but wasteful. SR = efficient but complex.
+    </div>
+  </div>
+
+  <!-- ============ EXP 6 ============ -->
+  <div class="section">
+    <h2><span class="num">6</span> IP Addressing &amp; Subnetting</h2>
+    <table class="mini-table">
+      <tr><th>Address</th><th>How to find</th><th>Example (/24)</th></tr>
+      <tr><td><strong>Network (First)</strong></td><td>IP AND Subnet Mask</td><td>192.168.1.0</td></tr>
+      <tr><td><strong>First Usable</strong></td><td>Network + 1</td><td>192.168.1.1</td></tr>
+      <tr><td><strong>Last Usable</strong></td><td>Broadcast − 1</td><td>192.168.1.254</td></tr>
+      <tr><td><strong>Broadcast (Last)</strong></td><td>All host bits = 1</td><td>192.168.1.255</td></tr>
+      <tr><td><strong>Total Hosts</strong></td><td>2<sup>host bits</sup> − 2</td><td>254</td></tr>
+    </table>
+    <div class="trick-box">
+      <strong>"Network = Nought, Broadcast = All Ones"</strong><br>
+      <strong>MAC:</strong> 48-bit hex (00:1A:2B:3C:4D:5E), L2, burned into NIC.<br>
+      <strong>IP:</strong> 32-bit decimal (192.168.1.10), L3, assigned by network.<br>
+      <strong>Subnet mask:</strong> 1s = network bits, 0s = host bits.
+    </div>
+  </div>
+
+  <!-- ============ EXP 7 ============ -->
+  <div class="section">
+    <h2><span class="num">7</span> Shortest Path Routing</h2>
+    <table class="mini-table">
+      <tr><th>Algorithm</th><th>Protocol</th><th>Approach</th><th>Negative edges</th></tr>
+      <tr><td><strong>Dijkstra</strong></td><td>OSPF</td><td>Greedy — always pick smallest distance</td><td>No</td></tr>
+      <tr><td><strong>Bellman-Ford</strong></td><td>RIP</td><td>Relax all edges |V|−1 times</td><td>Yes</td></tr>
+    </table>
+    <div class="trick-box">
+      <strong>OSPF = "O See the Full map"</strong> (link-state, knows entire topology)<br>
+      <strong>RIP = "Rumors In the Path"</strong> (distance-vector, only neighbor info)<br>
+      Shortest Path A→F: A→B→E→F = <strong>cost 7</strong>
+    </div>
+  </div>
+
+  <!-- ============ EXP 8 ============ -->
+  <div class="section">
+    <h2><span class="num">8</span> Socket Programming (TCP/UDP)</h2>
+    <table class="mini-table">
+      <tr><th>Aspect</th><th>TCP</th><th>UDP</th></tr>
+      <tr><td>Socket type</td><td>SOCK_STREAM</td><td>SOCK_DGRAM</td></tr>
+      <tr><td>Connection</td><td>Required (connect/accept)</td><td>Not needed</td></tr>
+      <tr><td>Reliability</td><td>Guaranteed</td><td>Best effort</td></tr>
+      <tr><td>Header size</td><td>20–60 bytes</td><td>8 bytes</td></tr>
+      <tr><td>Use case</td><td>Web, Email, FTP</td><td>DNS, Streaming, VoIP</td></tr>
+    </table>
+    <div class="trick-box">
+      <strong>"TCP = Telephone call; UDP = Postcard"</strong><br>
+      <strong>Server flow:</strong> Socket → Bind → Listen → Accept → Communicate → Close<br>
+      <strong>Client flow:</strong> Socket → Connect → Send/Recv → Close
+    </div>
+  </div>
+
+  <!-- ============ EXP 9 ============ -->
+  <div class="section">
+    <h2><span class="num">9</span> Wireshark Packet Analysis</h2>
+    <p><strong class="key">Key Display Filters:</strong> <span class="def">http</span> (HTTP), <span class="def">dns</span> (DNS), <span class="def">icmp</span> (ping), <span class="def">tcp.port==80</span>, <span class="def">ip.addr==192.168.1.1</span>, <span class="def">arp</span>.</p>
+    <p><strong class="key">Packet Layers (bottom→top):</strong> Frame → Ethernet (MAC) → IP → TCP/UDP → Application (HTTP/DNS).</p>
+    <p><strong class="key">TCP 3-way handshake:</strong> SYN → SYN-ACK → ACK.</p>
+    <div class="trick-box">
+      <strong>"C A F S":</strong> C=Capture, A=Analyze (filters), F=Follow (stream), S=Save (.pcapng)<br>
+      <strong>Color code:</strong> Green=HTTP, Blue=DNS, Pink=TCP, Yellow=ARP
+    </div>
+  </div>
+
+  <!-- ============ EXP 10 ============ -->
+  <div class="section">
+    <h2><span class="num">10</span> Throughput &amp; Delay</h2>
+    <p><span class="key">Throughput</span> = Data / Time (actual rate). <span class="key">Bandwidth</span> = max capacity (theoretical).</p>
+    <p><span class="key">4 Delay Components:</span></p>
+    <table class="mini-table">
+      <tr><th>Delay</th><th>Formula</th><th>Example</th></tr>
+      <tr><td><strong>Transmission</strong></td><td>Packet size / Bandwidth</td><td>1500 B / 10 Mbps = 1.2 ms</td></tr>
+      <tr><td><strong>Propagation</strong></td><td>Distance / Speed (2×10⁸ m/s)</td><td>1000 km = 5 ms</td></tr>
+      <tr><td><strong>Queuing</strong></td><td>Congestion-dependent</td><td>Variable</td></tr>
+      <tr><td><strong>Processing</strong></td><td>Router CPU time</td><td>~µs</td></tr>
+    </table>
+    <div class="trick-box">
+      <strong>"T P Q P":</strong> Transmission, Propagation, Queuing, Processing<br>
+      <strong>Bandwidth = pipe width, Throughput = actual water flowing</strong>
+    </div>
+  </div>
+
+  <!-- ============ EXP 11 ============ -->
+  <div class="section">
+    <h2><span class="num">11</span> NetSim DES — Wired→Wireless</h2>
+    <p><span class="key">DES:</span> Simulator jumps between events (not continuous time). Events: generate, TX, RX, ACK.</p>
+    <p><span class="key">Wired→Wireless Flow:</span> App generate → MAC enqueue → Ethernet TX → Switch forward → AP RX → Wi-Fi backoff (CSMA/CA) → Wireless TX → ACK → App deliver.</p>
+    <div class="trick-box">
+      <strong>"G E T R A":</strong> G=Generate, E=Enqueue, T=Transmit, R=Receive, A=ACK<br>
+      <strong>Wired:</strong> CSMA/CD (Collision Detection). <strong>Wireless:</strong> CSMA/CA (Collision Avoidance — listen before talk + random backoff).
+    </div>
+  </div>
+
+  <!-- ============ EXP 12 ============ -->
+  <div class="section">
+    <h2><span class="num">12</span> RIP &amp; OSPF (NetSim)</h2>
+    <table class="mini-table">
+      <tr><th>Aspect</th><th>RIP</th><th>OSPF</th></tr>
+      <tr><td>Type</td><td>Distance-Vector</td><td>Link-State</td></tr>
+      <tr><td>Metric</td><td>Hop count (max 15)</td><td>Cost (bandwidth-based)</td></tr>
+      <tr><td>Algorithm</td><td>Bellman-Ford</td><td>Dijkstra SPF</td></tr>
+      <tr><td>Updates</td><td>Full table every 30s (UDP 520)</td><td>LSA flooding on change (IP 89)</td></tr>
+      <tr><td>Convergence</td><td>Slow (minutes)</td><td>Fast (seconds)</td></tr>
+      <tr><td>Topology knowledge</td><td>Neighbor only</td><td>Full network (LSDB)</td></tr>
+    </table>
+    <div class="trick-box">
+      <strong>"DOVE vs LISA":</strong> RIP = Distant Opinions Via Exchanges (table sharing). OSPF = Link Information Shared with All (flooding).<br>
+      <strong>Ports:</strong> RIP=UDP 520, OSPF=IP 89, BGP=TCP 179
+    </div>
+  </div>
+
+  <!-- ============ EXP 13 ============ -->
+  <div class="section">
+    <h2><span class="num">13</span> Mini Project — File Sharing App</h2>
+    <p><span class="key">Architecture:</span> Multi-threaded TCP server. Commands: LIST, UPLOAD|file|size|data, DOWNLOAD|file, QUIT.</p>
+    <p><span class="key">CO Mapping:</span> CO1 (TCP/IP stack), CO2 (framing protocol), CO3 (IP:port sockets), CO4 (Wireshark + throughput).</p>
+    <div class="trick-box">
+      <strong>"S C U D":</strong> S=Server (bind+listen+accept), C=Client (connect), U=Upload (header+data), D=Download (request+receive)<br>
+      <strong>Test flow:</strong> Connect → List → Upload → Download → Verify
+    </div>
+  </div>
+
+  <!-- ============ MASTER TABLE ============ -->
+  <div class="section" style="background:linear-gradient(135deg,#0f172a,#1e1b4b);border-color:#4338ca;">
+    <h2><span class="num">★</span> Master Cheat Sheet — All Experiments</h2>
+    <table>
+      <tr><th>#</th><th>Experiment</th><th>Key Formula / Command</th><th>One-Line Trick</th></tr>
+      <tr><td>1</td><td>Campus Survey</td><td>Core Switch, AP, Router, Firewall</td><td><strong>"CARS FM"</strong></td></tr>
+      <tr><td>2</td><td>Testing Tools</td><td>ping, traceroute, ipconfig, nslookup</td><td><strong>"PIT NAP T"</strong></td></tr>
+      <tr><td>3</td><td>Framing</td><td>Flag 01111110, DLE STX/ETX</td><td><strong>"After 5 ones, insert 0"</strong></td></tr>
+      <tr><td>4</td><td>Hamming/CRC</td><td>2<sup>r</sup> ≥ m+r+1, XOR division</td><td><strong>"Hamming heals; CRC catches"</strong></td></tr>
+      <tr><td>5</td><td>GBN / SR</td><td>GBN = all, SR = only lost</td><td><strong>"Group vs Single"</strong></td></tr>
+      <tr><td>6</td><td>IP Subnetting</td><td>Network = IP AND Mask</td><td><strong>"Network = 0, Broadcast = 1s"</strong></td></tr>
+      <tr><td>7</td><td>Shortest Path</td><td>Dijkstra (OSPF), Bellman-Ford (RIP)</td><td><strong>"OSPF sees map, RIP hears rumors"</strong></td></tr>
+      <tr><td>8</td><td>Socket Programming</td><td>SOCK_STREAM vs SOCK_DGRAM</td><td><strong>"TCP = Call, UDP = Postcard"</strong></td></tr>
+      <tr><td>9</td><td>Wireshark</td><td>http, dns, icmp, tcp.port==80</td><td><strong>"C A F S"</strong></td></tr>
+      <tr><td>10</td><td>Throughput/Delay</td><td>L/R, D/S, Data/Time</td><td><strong>"T P Q P"</strong></td></tr>
+      <tr><td>11</td><td>NetSim DES</td><td>Generate→TX→RX→ACK events</td><td><strong>"G E T R A"</strong></td></tr>
+      <tr><td>12</td><td>RIP &amp; OSPF</td><td>Bellman-Ford vs Dijkstra</td><td><strong>"DOVE vs LISA"</strong></td></tr>
+      <tr><td>13</td><td>Mini Project</td><td>LIST, UPLOAD, DOWNLOAD, QUIT</td><td><strong>"S C U D"</strong></td></tr>
+    </table>
+  </div>
+
+  <!-- ============ QUICK FORMULAS ============ -->
+  <div class="section">
+    <h2><span class="num">∑</span> All Important Formulas</h2>
+    <table>
+      <tr><th>Experiment</th><th>Formula</th></tr>
+      <tr><td>Exp 4 — Hamming</td><td><span class="formula">2<sup>r</sup> ≥ m + r + 1</span></td></tr>
+      <tr><td>Exp 4 — CRC</td><td><span class="formula">T(x) = D(x) · x<sup>r</sup> + R(x)</span> where R = remainder of D·x<sup>r</sup> / G(x)</td></tr>
+      <tr><td>Exp 6 — Subnetting</td><td><span class="formula">Usable hosts = 2<sup>32−prefix</sup> − 2</span></td></tr>
+      <tr><td>Exp 7 — Dijkstra</td><td><span class="formula">dist[v] = min(dist[v], dist[u] + w(u,v))</span></td></tr>
+      <tr><td>Exp 10 — Trans Delay</td><td><span class="formula">T<sub>trans</sub> = L / R</span></td></tr>
+      <tr><td>Exp 10 — Prop Delay</td><td><span class="formula">T<sub>prop</sub> = D / S</span></td></tr>
+      <tr><td>Exp 10 — Throughput</td><td><span class="formula">Throughput = Data / Time</span></td></tr>
+      <tr><td>Exp 5 — Window Size</td><td><span class="formula">GBN seq ≥ N+1, SR seq ≥ 2N</span></td></tr>
+      <tr><td>Exp 12 — OSPF Cost</td><td><span class="formula">Cost = ref_bandwidth / interface_bandwidth</span></td></tr>
+    </table>
+  </div>
+
+  <!-- ============ OSI & PORTS ============ -->
+  <div class="section">
+    <h2><span class="num">!</span> OSI Model &amp; Protocol Ports</h2>
+    <table>
+      <tr><th>Layer</th><th>Name</th><th>Device</th><th>Protocol/Command</th></tr>
+      <tr><td>L1</td><td>Physical</td><td>Hub, Repeater, Cable</td><td>Ethernet (electrical)</td></tr>
+      <tr><td>L2</td><td>Data Link</td><td><strong>Switch</strong>, Bridge</td><td>MAC, ARP, HDLC</td></tr>
+      <tr><td>L3</td><td>Network</td><td><strong>Router</strong></td><td>IP, ICMP (ping), OSPF (IP 89), RIP (UDP 520)</td></tr>
+      <tr><td>L4</td><td>Transport</td><td>—</td><td>TCP (80,443,22), UDP (53,67/68)</td></tr>
+      <tr><td>L5-6</td><td>Session/Presentation</td><td>—</td><td>SSL/TLS</td></tr>
+      <tr><td>L7</td><td>Application</td><td>—</td><td>HTTP (80), HTTPS (443), FTP (21), DNS (53), SSH (22)</td></tr>
+    </table>
+    <div class="trick-box">
+      <strong>"Please Teach All Students Properly"</strong> — Physical, Data Link, Network, Transport, Session, Presentation, Application
+    </div>
+  </div>
+
+  <div style="text-align:center;padding:20px;color:#475569;font-size:13px;">End of Revision Guide — Best of Luck!</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 4 — Internet Layer Addresses & Protocols | Computer Networks</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #e2e8f0; line-height: 1.7; min-height: 100vh;
+  }
+  .container { max-width: 1000px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  .header {
+    text-align: center; padding: 48px 0 32px;
+    border-bottom: 1px solid #334155; margin-bottom: 40px;
+  }
+  .header h1 {
+    font-size: 32px; font-weight: 800;
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .header p { color: #94a3b8; margin-top: 8px; }
+  .header .badge {
+    display: inline-block; background: #1e40af; color: #93c5fd;
+    padding: 4px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-top: 12px;
+  }
+
+  .section {
+    background: #1e293b; border: 1px solid #334155;
+    border-radius: 16px; padding: 32px; margin-bottom: 28px;
+    transition: box-shadow 0.2s;
+  }
+  .section:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+  .section h2 {
+    font-size: 22px; font-weight: 700; color: #60a5fa;
+    margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+  }
+  .section h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; background: #1e40af; border-radius: 8px;
+    font-size: 14px; color: #fff; flex-shrink: 0;
+  }
+  .section h3 {
+    font-size: 17px; font-weight: 600; color: #c7d2fe;
+    margin: 20px 0 10px;
+  }
+  .section h4 { font-size: 15px; font-weight: 600; color: #a5b4fc; margin: 14px 0 6px; }
+  .section p { color: #cbd5e1; margin-bottom: 10px; }
+  .section ul, .section ol { color: #cbd5e1; margin: 8px 0 12px 20px; }
+  .section li { margin: 4px 0; }
+  .section code {
+    background: #0f172a; color: #fbbf24; padding: 2px 6px;
+    border-radius: 4px; font-size: 13px;
+  }
+
+  table {
+    width: 100%; border-collapse: collapse; margin: 14px 0;
+    border-radius: 10px; overflow: hidden; font-size: 14px;
+  }
+  th { background: #1e40af; color: #bfdbfe; font-weight: 600; padding: 10px 14px; text-align: left; }
+  td { padding: 9px 14px; border-bottom: 1px solid #334155; color: #cbd5e1; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #1a2a42; }
+  tr:nth-child(even) td { background: #1a2538; }
+
+  .example {
+    background: linear-gradient(135deg, #0f2e1a, #0a1f12);
+    border-left: 4px solid #22c55e; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .example strong { color: #86efac; }
+  .highlight {
+    background: linear-gradient(135deg, #2e1f0a, #1f1508);
+    border-left: 4px solid #f59e0b; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .highlight strong { color: #fcd34d; }
+  .hack {
+    background: linear-gradient(135deg, #2a0f0f, #1a0808);
+    border-left: 4px solid #ef4444; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .hack strong { color: #fca5a5; }
+  .hack a { color: #f87171; text-decoration: underline; }
+  .video-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #312e81; color: #a5b4fc; padding: 6px 14px;
+    border-radius: 8px; font-size: 13px; font-weight: 600;
+    text-decoration: none; margin: 4px 4px 4px 0; transition: background 0.2s;
+  }
+  .video-link:hover { background: #4338ca; color: #e0e7ff; }
+  .video-link.hindi { background: #7c3aed; color: #ddd6fe; }
+  .video-link.hindi:hover { background: #6d28d9; }
+
+  .qa {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-left: 4px solid #818cf8; padding: 14px 18px;
+    border-radius: 0 10px 10px 0; margin: 10px 0;
+  }
+  .qa strong { color: #a5b4fc; }
+  .qa .q { color: #fbbf24; font-weight: 600; }
+  .qa .a { color: #86efac; }
+
+  .summary-box {
+    background: linear-gradient(135deg, #1e1b4b, #172554);
+    border: 1px solid #4338ca; padding: 16px 20px;
+    border-radius: 10px; margin: 14px 0;
+  }
+  .summary-box strong { color: #a5b4fc; }
+  .summary-box ul { margin: 6px 0 0 16px; }
+  .summary-box li { color: #c7d2fe; }
+
+  .diagram { text-align: center; margin: 16px 0; }
+  .diagram img, .diagram svg { max-width: 100%; height: auto; border-radius: 10px; }
+  .diagram img { border: 1px solid #334155; box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
+  .diagram .caption { color: #94a3b8; font-size: 13px; margin-top: 8px; font-style: italic; }
+  .img-row { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin: 16px 0; }
+  .img-row .diagram { flex: 1; min-width: 250px; }
+
+  .trick-box {
+    background: linear-gradient(135deg, #1e1b4b, #172554);
+    border: 1px solid #4338ca; padding: 16px 20px;
+    border-radius: 10px; margin: 14px 0;
+  }
+  .trick-box strong { color: #a5b4fc; }
+  .trick-box ul { margin: 6px 0 0 16px; }
+  .trick-box li { color: #c7d2fe; }
+
+  @media (max-width: 600px) {
+    .container { padding: 16px; }
+    .section { padding: 20px; }
+    table { font-size: 12px; }
+    th, td { padding: 6px 8px; }
+    .diagram img, .diagram svg { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>Unit 4: Internet Layer Addresses &amp; Protocols</h1>
+    <p>IPv4 Addressing · Classful · Subnetting · Supernetting · CIDR · IP Datagram · Fragmentation · ARP · RARP · ICMP · IPv6 · IPv4 vs IPv6</p>
+    <span class="badge">IT3501 Computer Networks — B.Tech IT, Semester 5</span>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 1: IPv4 Addressing & Classful -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">1</span> IPv4 Addressing — Classful Addressing</h2>
+
+    <p>An <strong>IP address</strong> is a logical 32-bit numeric identifier assigned to each device on a TCP/IP network. It uniquely identifies a host's <strong>network interface</strong> on the Internet.</p>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/25/Ipv4_address_structure.svg" alt="IPv4 address structure showing network and host portions" loading="lazy">
+      <div class="caption">Fig 1: IPv4 Address — 32-bit Structure with Network &amp; Host Parts (Source: Wikimedia Commons)</div>
+    </div>
+
+    <h3>Dotted Decimal Notation</h3>
+    <p>32 bits are split into 4 octets (8-bit groups), written in decimal separated by dots.</p>
+    <p><code>192.168.1.10</code> = <code>11000000.10101000.00000001.00001010</code></p>
+
+    <h3>Classful Addressing (Classes A–E)</h3>
+    <p>The first octet determines the class. Each class has a fixed split between <strong>Network ID</strong> and <strong>Host ID</strong>.</p>
+
+    <table>
+      <tr><th>Class</th><th>1st Octet Range</th><th>Default Mask</th><th>Network Bits</th><th>Host Bits</th><th>Max Networks</th><th>Max Hosts / Network</th></tr>
+      <tr><td><strong>A</strong></td><td>0 – 127</td><td>255.0.0.0 (/8)</td><td>8</td><td>24</td><td>126</td><td>16,777,214</td></tr>
+      <tr><td><strong>B</strong></td><td>128 – 191</td><td>255.255.0.0 (/16)</td><td>16</td><td>16</td><td>16,384</td><td>65,534</td></tr>
+      <tr><td><strong>C</strong></td><td>192 – 223</td><td>255.255.255.0 (/24)</td><td>24</td><td>8</td><td>2,097,152</td><td>254</td></tr>
+      <tr><td><strong>D</strong></td><td>224 – 239</td><td>Multicast</td><td colspan="4">Reserved for multicast groups (not assigned to hosts)</td></tr>
+      <tr><td><strong>E</strong></td><td>240 – 255</td><td>Experimental</td><td colspan="4">Reserved for future / research use</td></tr>
+    </table>
+
+    <div class="highlight">
+      <strong>Important:</strong> 127.0.0.0/8 is reserved for <strong>loopback</strong> (localhost). 0.0.0.0/8 is reserved for "this network". Class D = multicast, Class E = experimental.
+    </div>
+
+    <h4>Identifying Class from First Octet (Binary)</h4>
+    <ul>
+      <li><strong>Class A:</strong> Starts with <code>0</code> → 0xxxxxxx (0–127)</li>
+      <li><strong>Class B:</strong> Starts with <code>10</code> → 10xxxxxx (128–191)</li>
+      <li><strong>Class C:</strong> Starts with <code>110</code> → 110xxxxx (192–223)</li>
+      <li><strong>Class D:</strong> Starts with <code>1110</code> → 1110xxxx (224–239)</li>
+      <li><strong>Class E:</strong> Starts with <code>1111</code> → 1111xxxx (240–255)</li>
+    </ul>
+
+    <div class="example">
+      <strong>Example:</strong> <code>10.25.3.100</code> → First octet = 10 (0–127) → <strong>Class A</strong>. Network ID = 10.0.0.0. Host ID = 0.25.3.100. Default mask = 255.0.0.0 (/8).<br>
+      <code>172.16.5.8</code> → First octet = 172 (128–191) → <strong>Class B</strong>. Network = 172.16.0.0. Host = 0.0.5.8. Mask = 255.255.0.0 (/16).
+    </div>
+
+    <div class="hack">
+      <strong>Hacker's View — IP Spoofing:</strong> Attackers forge the source IP in packet headers to hide identity or impersonate trusted hosts. Tools: <strong>Scapy</strong> (Python), <strong>hping3</strong>. In classful networks, spoofing was easier because address ranges were predictable. Modern networks use <strong>Ingress Filtering (BCP 38)</strong> and <strong>uRPF (unicast Reverse Path Forwarding)</strong> to drop packets with spoofed source addresses.
+    </div>
+
+    <div class="qa">
+      <strong>Q1.</strong> <span class="q">How many usable hosts in a Class C network?</span><br>
+      <span class="a">2^8 − 2 = 254. Subtract 1 for network address (all host bits 0) and 1 for broadcast address (all host bits 1).</span>
+    </div>
+    <div class="qa">
+      <strong>Q2.</strong> <span class="q">What is the range of Class B addresses?</span><br>
+      <span class="a">128.0.0.0 to 191.255.255.255. First octet binary: 10xxxxxx.</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/5D7fQwD6jBg" target="_blank">&#9654; IPv4 Classful Addressing (Neso Academy)</a>
+    <a class="video-link hindi" href="https://youtu.be/4D55Cmj2t-A" target="_blank">&#9654; IP Addressing in Hindi (Gate Smashers)</a>
+    <a class="video-link" href="https://youtu.be/5jsD4G6Xh9M" target="_blank">&#9654; IP Spoofing with Scapy</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> IPv4 = 32-bit, dotted decimal. Classful: A (0–127, /8), B (128–191, /16), C (192–223, /24), D (multicast), E (experimental). Each class has fixed NID/HID split. Hosts = 2^n − 2.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 2: Subnetting & Supernetting -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">2</span> Subnetting &amp; Supernetting</h2>
+
+    <h3>Subnetting</h3>
+    <p><strong>Subnetting</strong> = dividing a large network into smaller sub-networks (subnets). It improves <strong>IP utilization</strong>, reduces <strong>broadcast domains</strong>, and enhances <strong>security</strong> and <strong>manageability</strong>.</p>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/58/Subnetting_example.svg" alt="Subnetting example showing network divided into smaller subnets" loading="lazy">
+      <div class="caption">Fig 2: Subnetting — Dividing a Network into Smaller Subnets (Source: Wikimedia Commons)</div>
+    </div>
+
+    <h4>How Subnetting Works</h4>
+    <p>Borrow bits from the <strong>host portion</strong> to create a <strong>subnet ID</strong>. New mask = original mask + borrowed bits.</p>
+
+    <div class="example">
+      <strong>Example — Subnet a Class C network 192.168.1.0/24 into 4 subnets:</strong><br>
+      Need 4 subnets → borrow 2 bits (2² = 4).<br>
+      New mask = /26 (255.255.255.192).<br>
+      <strong>Subnets:</strong><br>
+      Subnet 0: 192.168.1.0/26 (hosts: 192.168.1.1–62)<br>
+      Subnet 1: 192.168.1.64/26 (hosts: 192.168.1.65–126)<br>
+      Subnet 2: 192.168.1.128/26 (hosts: 192.168.1.129–190)<br>
+      Subnet 3: 192.168.1.192/26 (hosts: 192.168.1.193–254)<br>
+      Each subnet has 2^(32−26) − 2 = 62 usable hosts.
+    </div>
+
+    <h4>Binary Walkthrough</h4>
+    <p><code>192.168.1.0 = 11000000.10101000.00000001.00000000</code></p>
+    <p>Borrowing 2 bits from host part:</p>
+    <p><code>11000000.10101000.00000001.<strong>00</strong>000000</code> → subnet bits in bold</p>
+    <p>Subnet 1: <code>...<strong>01</strong>000000</code> = 192.168.1.64</p>
+    <p>The borrowed bits become part of the network prefix, and the subnet mask extends accordingly.</p>
+
+    <h3>Supernetting (Route Aggregation / Summarization)</h3>
+    <p><strong>Supernetting</strong> = opposite of subnetting. Combine multiple contiguous networks into one larger network to <strong>reduce routing table size</strong> (CIDR).</p>
+
+    <div class="example">
+      <strong>Example:</strong> Combine 192.168.0.0/24, 192.168.1.0/24, 192.168.2.0/24, 192.168.3.0/24.<br>
+      The first 22 bits are common: <code>11000000.10101000.000000|xx.xxxxxxxx</code><br>
+      Supernet = <strong>192.168.0.0/22</strong>. One route replaces 4 routes.
+    </div>
+
+    <div class="hack">
+      <strong>Hacker's View — Subnet Scanning:</strong> Attackers use subnet scanning to discover live hosts. Tools: <strong>nmap -sN 192.168.1.0/24</strong>, <strong>fping -g 192.168.1.0/24</strong>. In classful networks, scanning a whole Class A (/8) was impractical (16M addresses). Subnetting makes it easier to map smaller, manageable ranges. <strong>Supernetting</strong> can hide network topology when done correctly — routes are summarized making it harder to deduce internal structure.
+    </div>
+
+    <div class="qa">
+      <strong>Q3.</strong> <span class="q">Why subnet? Give 3 reasons.</span><br>
+      <span class="a">(1) Efficient IP usage — don't waste addresses. (2) Smaller broadcast domains — less traffic. (3) Better security — isolate departments.</span>
+    </div>
+    <div class="qa">
+      <strong>Q4.</strong> <span class="q">What is the difference between subnetting and supernetting?</span><br>
+      <span class="a">Subnetting divides one large network into smaller ones (borrow host bits). Supernetting combines small networks into one larger one (borrow network bits from the next network).</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/ZxAwQB8TZsM" target="_blank">&#9654; Subnetting Explained (PowerCert)</a>
+    <a class="video-link hindi" href="https://youtu.be/4D55Cmj2t-A" target="_blank">&#9654; Subnetting in Hindi (Gate Smashers)</a>
+    <a class="video-link" href="https://youtu.be/s_Ntt6eTn94" target="_blank">&#9654; Supernetting Explained</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> Subnetting = borrow host bits → create smaller subnets, better IP use. Supernetting = aggregate contiguous networks → reduce routing table size. Both use subnet mask manipulation.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 3: Classless Addressing (CIDR) -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">3</span> Classless Addressing (CIDR)</h2>
+
+    <p><strong>CIDR (Classless Inter-Domain Routing)</strong> — introduced in 1993 (RFC 1517) to solve <strong>IP exhaustion</strong> and <strong>routing table explosion</strong> caused by classful addressing.</p>
+
+    <div class="highlight">
+      <strong>Key Idea:</strong> CIDR eliminates fixed class boundaries. The network prefix length is <strong>variable</strong> and explicitly specified using the <strong>/n notation</strong> (CIDR notation).
+    </div>
+
+    <h3>CIDR Notation</h3>
+    <p><code>192.168.10.0/24</code> means the first 24 bits are the network prefix. The remaining 8 bits are for hosts.</p>
+
+    <table>
+      <tr><th>CIDR Block</th><th>Mask</th><th># of IPs</th><th>Use Case</th></tr>
+      <tr><td>/30</td><td>255.255.255.252</td><td>4 (2 usable)</td><td>Point-to-point links</td></tr>
+      <tr><td>/29</td><td>255.255.255.248</td><td>8 (6 usable)</td><td>Small office</td></tr>
+      <tr><td>/28</td><td>255.255.255.240</td><td>16 (14 usable)</td><td>Small department</td></tr>
+      <tr><td>/27</td><td>255.255.255.224</td><td>32 (30 usable)</td><td>Medium team</td></tr>
+      <tr><td>/26</td><td>255.255.255.192</td><td>64 (62 usable)</td><td>Large team</td></tr>
+      <tr><td>/25</td><td>255.255.255.128</td><td>128 (126 usable)</td><td>Department</td></tr>
+      <tr><td>/24</td><td>255.255.255.0</td><td>256 (254 usable)</td><td>Typical office (Class C)</td></tr>
+      <tr><td>/23</td><td>255.255.254.0</td><td>512 (510 usable)</td><td>Larger office</td></tr>
+      <tr><td>/22</td><td>255.255.252.0</td><td>1024 (1022 usable)</td><td>Enterprise</td></tr>
+      <tr><td>/16</td><td>255.255.0.0</td><td>65,536</td><td>Class B equivalent</td></tr>
+      <tr><td>/8</td><td>255.0.0.0</td><td>16,777,216</td><td>Class A equivalent</td></tr>
+    </table>
+
+    <h3>Why CIDR is Better Than Classful</h3>
+    <ul>
+      <li><strong>Efficient IP allocation:</strong> Assign exactly the number of addresses needed (e.g., a /29 for 5 devices instead of a whole Class C) — no waste.</li>
+      <li><strong>Route aggregation:</strong> One CIDR route can represent thousands of old classful networks.</li>
+      <li><strong>Slowed IPv4 exhaustion:</strong> By 1993, classful allocation had wasted ~50% of IPv4 space. CIDR extended the life of IPv4.</li>
+    </ul>
+
+    <div class="example">
+      <strong>Example — CIDR Allocation:</strong> An ISP owns <code>203.0.113.0/24</code>. A customer needs 10 IPs. ISP allocates <code>203.0.113.128/28</code> (16 IPs, 14 usable). No waste of a full Class C. The remaining IPs can be allocated to other customers.
+    </div>
+
+    <div class="hack">
+      <strong>Hacker's View — CIDR &amp; Routing Table Attacks:</strong> Attackers can announce more-specific CIDR prefixes to hijack traffic (BGP hijacking). Example: Announce <code>203.0.113.0/25</code> to intercept traffic meant for the larger <code>203.0.113.0/24</code>. Because BGP prefers longer prefixes, traffic goes to the attacker. This is called <strong>prefix hijacking</strong>. Defenses: RPKI (Resource Public Key Infrastructure) and BGPsec.
+    </div>
+
+    <div class="qa">
+      <strong>Q5.</strong> <span class="q">What does CIDR stand for and what problem does it solve?</span><br>
+      <span class="a">Classless Inter-Domain Routing. It solves IP address waste (by allowing variable-length prefixes instead of fixed classes) and routing table explosion (via route aggregation).</span>
+    </div>
+    <div class="qa">
+      <strong>Q6.</strong> <span class="q">How many usable hosts in a /28 subnet?</span><br>
+      <span class="a">2^(32−28) − 2 = 2^4 − 2 = 16 − 2 = 14 usable hosts.</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/7O6vQz6Lz8o" target="_blank">&#9654; CIDR Explained (Neso Academy)</a>
+    <a class="video-link hindi" href="https://youtu.be/4D55Cmj2t-A" target="_blank">&#9654; CIDR in Hindi (Gate Smashers)</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> CIDR = classless, variable-length prefix (/n). Efficient allocation, route aggregation, delayed IPv4 exhaustion. Notation: IP/prefix-length. Hosts = 2^(32−n) − 2.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 4: IP Datagram & Fragmentation -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">4</span> IP Datagram Format &amp; Fragmentation</h2>
+
+    <p>The <strong>IP datagram</strong> is the basic data unit at the Internet Layer. Every packet sent over IP has this structure.</p>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/c/cf/IP_datagram_encapsulation.svg" alt="IP datagram format showing header fields and encapsulation" loading="lazy">
+      <div class="caption">Fig 3: IP Datagram Format — Header Fields and Encapsulation (Source: Wikimedia Commons)</div>
+    </div>
+
+    <h3>IPv4 Header Format (20–60 bytes)</h3>
+    <table>
+      <tr><th>Field</th><th>Size</th><th>Purpose</th></tr>
+      <tr><td><strong>Version</strong></td><td>4 bits</td><td>IP version (4 for IPv4)</td></tr>
+      <tr><td><strong>IHL</strong></td><td>4 bits</td><td>Header length in 32-bit words (min 5 = 20 bytes)</td></tr>
+      <tr><td><strong>Type of Service (ToS)</strong></td><td>8 bits</td><td>QoS / DSCP — priority and delay requirements</td></tr>
+      <tr><td><strong>Total Length</strong></td><td>16 bits</td><td>Entire datagram size (header + data) in bytes — max 65,535</td></tr>
+      <tr><td><strong>Identification</strong></td><td>16 bits</td><td>Unique ID for the datagram — used for reassembly</td></tr>
+      <tr><td><strong>Flags</strong></td><td>3 bits</td><td>DF (Don't Fragment), MF (More Fragments), reserved bit</td></tr>
+      <tr><td><strong>Fragment Offset</strong></td><td>13 bits</td><td>Position of fragment in the original datagram (×8 bytes)</td></tr>
+      <tr><td><strong>TTL</strong></td><td>8 bits</td><td>Time To Live — decremented each hop; packet dropped at 0 (prevents loops)</td></tr>
+      <tr><td><strong>Protocol</strong></td><td>8 bits</td><td>Upper-layer protocol (1=ICMP, 6=TCP, 17=UDP)</td></tr>
+      <tr><td><strong>Header Checksum</strong></td><td>16 bits</td><td>Error detection on header only (not data)</td></tr>
+      <tr><td><strong>Source IP</strong></td><td>32 bits</td><td>Sender's IP address</td></tr>
+      <tr><td><strong>Destination IP</strong></td><td>32 bits</td><td>Receiver's IP address</td></tr>
+      <tr><td><strong>Options</strong></td><td>0–40 bytes</td><td>Security, routing, timestamp (rarely used)</td></tr>
+    </table>
+
+    <h3>Fragmentation &amp; Reassembly</h3>
+    <p>When an IP datagram is larger than the <strong>MTU (Maximum Transmission Unit)</strong> of the next network, the router <strong>fragments</strong> it. The receiver <strong>reassembles</strong> fragments back into the original datagram.</p>
+
+    <div class="example">
+      <strong>Example:</strong> Ethernet MTU = 1500 bytes. A 4000-byte IP datagram traveling over Ethernet must be fragmented.<br>
+      IP header = 20 bytes. Payload = 3980 bytes.<br>
+      <strong>Fragment 1:</strong> Bytes 0–1479 (offset 0). Total 1500 bytes (20 header + 1480 data). MF=1.<br>
+      <strong>Fragment 2:</strong> Bytes 1480–2959 (offset 185). Total 1500 bytes. MF=1.<br>
+      <strong>Fragment 3:</strong> Bytes 2960–3979 (offset 370). Total 1020 bytes. MF=0 (last).<br>
+      Offset is stored as number of 8-byte units, so offset = byte_start / 8.
+    </div>
+
+    <div class="hack">
+      <strong>Hacker's View — Fragmentation Attacks:</strong> Fragmentation can be abused to evade IDS/IPS. <strong>Fragment overlapping</strong> (IP fragmentation overlap attack) — attacker crafts overlapping fragments that reassemble differently than the IDS sees. Tools: <strong>Scapy</strong>, <strong>fragroute</strong>. Tiny fragment attack: force header fields into a second fragment so firewall can't inspect the full header. <strong>Defense:</strong> Use <strong>DF (Don't Fragment)</strong> flag when possible, stateful inspection, fragment reassembly before inspection.
+    </div>
+
+    <div class="qa">
+      <strong>Q7.</strong> <span class="q">What is MTU? What happens if a datagram is larger than MTU?</span><br>
+      <span class="a">MTU = Maximum Transmission Unit — largest packet a network can carry. Ethernet = 1500 bytes. Larger datagrams are fragmented into smaller pieces.</span>
+    </div>
+    <div class="qa">
+      <strong>Q8.</strong> <span class="q">What happens if one fragment is lost and never arrives?</span><br>
+      <span class="a">The receiver cannot reassemble the datagram. After a timeout, all received fragments are discarded. The upper layer (TCP) will retransmit the entire segment, which gets fragmented again.</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/3hN0jB6v0iE" target="_blank">&#9654; IP Datagram Format (Neso Academy)</a>
+    <a class="video-link hindi" href="https://youtu.be/4D55Cmj2t-A" target="_blank">&#9654; IP Datagram in Hindi (KnowledgeGATE)</a>
+    <a class="video-link" href="https://youtu.be/Ew7s8i93uXk" target="_blank">&#9654; Fragmentation Explained</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> IP datagram header = Version, IHL, ToS, Total Length, ID, Flags, Fragment Offset, TTL, Protocol, Checksum, Source/Dest IP. Fragmentation splits datagrams that exceed MTU. Reassembly happens at destination. Each fragment has same ID, different offset.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 5: ARP, RARP, ICMP -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">5</span> ARP, RARP, ICMP</h2>
+
+    <h3>ARP (Address Resolution Protocol)</h3>
+    <p><strong>ARP</strong> maps <strong>IP addresses → MAC addresses</strong> on a local network. When a host knows the destination IP but not its MAC, it broadcasts an ARP request: "Who has IP 192.168.1.1? Tell me." The target replies with its MAC.</p>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/2e/ARP_Process.svg" alt="ARP process — request and reply between two devices" loading="lazy">
+      <div class="caption">Fig 4: ARP Process — Request Broadcast followed by Unicast Reply (Source: Wikimedia Commons)</div>
+    </div>
+
+    <h4>ARP Packet Structure</h4>
+    <table>
+      <tr><th>Field</th><th>Size</th><th>Purpose</th></tr>
+      <tr><td>Hardware Type</td><td>2 bytes</td><td>1 for Ethernet</td></tr>
+      <tr><td>Protocol Type</td><td>2 bytes</td><td>0x0800 for IPv4</td></tr>
+      <tr><td>HLEN / PLEN</td><td>1 byte each</td><td>Hardware (6) and Protocol (4) address lengths</td></tr>
+      <tr><td>Operation</td><td>2 bytes</td><td>1 = Request, 2 = Reply</td></tr>
+      <tr><td>Sender MAC</td><td>6 bytes</td><td>Sender's hardware address</td></tr>
+      <tr><td>Sender IP</td><td>4 bytes</td><td>Sender's protocol address</td></tr>
+      <tr><td>Target MAC</td><td>6 bytes</td><td>FF:FF:FF:FF:FF:FF (broadcast) in request</td></tr>
+      <tr><td>Target IP</td><td>4 bytes</td><td>Whose MAC we're looking for</td></tr>
+    </table>
+
+    <div class="highlight">
+      <strong>ARP Cache:</strong> ARP entries are cached for 15–45 seconds (dynamic) to reduce broadcasts. View with <code>arp -a</code> (Windows/Linux).
+    </div>
+
+    <h3>RARP (Reverse ARP)</h3>
+    <p><strong>RARP</strong> does the opposite — maps <strong>MAC address → IP address</strong>. Used by diskless workstations at boot time to discover their own IP. <strong>Obsolete</strong> — replaced by <strong>BOOTP</strong> and then <strong>DHCP</strong>.</p>
+
+    <h3>ICMP (Internet Control Message Protocol)</h3>
+    <p><strong>ICMP</strong> is used for <strong>error reporting</strong> and <strong>diagnostic functions</strong> (e.g., ping, traceroute). It is encapsulated directly inside an IP datagram (Protocol = 1).</p>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Icmp_echo.jpg" alt="ICMP echo request and reply — ping" loading="lazy">
+      <div class="caption">Fig 5: ICMP Echo Request &amp; Reply (ping) (Source: Wikimedia Commons)</div>
+    </div>
+
+    <h4>Common ICMP Message Types</h4>
+    <table>
+      <tr><th>Type</th><th>Code</th><th>Message</th><th>Purpose</th></tr>
+      <tr><td>0</td><td>0</td><td>Echo Reply</td><td>Response to ping</td></tr>
+      <tr><td>3</td><td>0–15</td><td>Destination Unreachable</td><td>Network/host/port unreachable, fragmentation needed but DF set</td></tr>
+      <tr><td>5</td><td>0–3</td><td>Redirect</td><td>Tells host to use a different router (better route)</td></tr>
+      <tr><td>8</td><td>0</td><td>Echo Request</td><td>Ping request</td></tr>
+      <tr><td>11</td><td>0–1</td><td>Time Exceeded</td><td>TTL expired (traceroute uses this)</td></tr>
+      <tr><td>12</td><td>0–1</td><td>Parameter Problem</td><td>Bad IP header</td></tr>
+    </table>
+
+    <div class="hack">
+      <strong>Hacker's View — ARP Poisoning &amp; ICMP Attacks:</strong><br>
+      <strong>ARP Poisoning:</strong> Attacker sends forged ARP replies mapping the gateway's IP to the attacker's MAC. All victim traffic goes through attacker (MITM). Tools: <strong>arpspoof</strong> (dsniff), <strong>Bettercap</strong>, <strong>Ettercap</strong>.<br>
+      <strong>ICMP Redirect Attack:</strong> Attacker sends fake ICMP redirect messages telling victims to use the attacker's machine as the gateway. Traffic is intercepted.<br>
+      <strong>Smurf Attack:</strong> ICMP echo request sent to network broadcast address with spoofed source IP. All hosts reply to victim → overwhelming traffic (DoS).<br>
+      <strong>Ping of Death:</strong> Oversized ICMP packet (>65,535 bytes) causes buffer overflow in older systems.
+    </div>
+
+    <div class="example">
+      <strong>Example — ARP in Action:</strong> Your PC (192.168.1.5) wants to ping 192.168.1.1 (gateway). It checks ARP cache — no entry. Sends ARP request (broadcast). Gateway replies with its MAC (00:1A:2B:3C:4D:5E). Now ping packets can be sent. Run <code>arp -a</code> to see cached entries.
+    </div>
+
+    <div class="qa">
+      <strong>Q9.</strong> <span class="q">What is the difference between ARP and RARP?</span><br>
+      <span class="a">ARP: IP → MAC (know IP, need MAC). RARP: MAC → IP (know MAC, need IP — used by diskless workstations). RARP is obsolete, replaced by DHCP.</span>
+    </div>
+    <div class="qa">
+      <strong>Q10.</strong> <span class="q">What does ICMP Type 3 Code 4 mean?</span><br>
+      <span class="a">Destination Unreachable — Fragmentation Needed but DF flag is set. Path MTU Discovery uses this to find the smallest MTU along a path.</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/CN4r3YnIyc0" target="_blank">&#9654; ARP Explained (Neso Academy)</a>
+    <a class="video-link hindi" href="https://youtu.be/4D55Cmj2t-A" target="_blank">&#9654; ARP in Hindi (Gate Smashers)</a>
+    <a class="video-link" href="https://youtu.be/a01JQfRGcFI" target="_blank">&#9654; ICMP &amp; Ping Explained</a>
+    <a class="video-link hindi" href="https://youtu.be/4D55Cmj2t-A" target="_blank">&#9654; ICMP in Hindi</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> ARP (IP→MAC) uses broadcast request + unicast reply. RARP (MAC→IP) is obsolete. ICMP reports errors (unreachable, TTL exceeded) and diagnostics (ping). ARP poisoning = major L2 attack. ICMP redirect &amp; Smurf = classic L3 attacks.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 6: IPv6 Introduction & Datagram -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">6</span> IPv6 — Introduction &amp; Datagram Format</h2>
+
+    <p><strong>IPv6</strong> (Internet Protocol version 6) was developed by IETF in 1998 (RFC 2460) to solve <strong>IPv4 address exhaustion</strong>. IPv4 provides ~4.3 billion addresses; IPv6 provides 2^128 ≈ 340 undecillion addresses.</p>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/7/7d/IPv6_address_terminology.svg" alt="IPv6 address structure and terminology" loading="lazy">
+      <div class="caption">Fig 6: IPv6 Address Structure — 128-bit, Hexadecimal Notation (Source: Wikimedia Commons)</div>
+    </div>
+
+    <h3>IPv6 Address Format</h3>
+    <p>128 bits written as 8 groups of 4 hexadecimal digits, separated by colons.</p>
+    <p><code>2001:0db8:0000:0000:0000:ff00:0042:8329</code></p>
+
+    <h4>Shortening Rules</h4>
+    <ul>
+      <li>Leading zeros in a group can be omitted: <code>0042</code> → <code>42</code></li>
+      <li>One contiguous block of zeros can be replaced with <code>::</code> (only once)</li>
+      <li>Example: <code>2001:0db8:0000:0000:0000:ff00:0042:8329</code> → <code>2001:db8::ff00:42:8329</code></li>
+    </ul>
+
+    <h3>IPv6 Address Types</h3>
+    <table>
+      <tr><th>Type</th><th>Prefix</th><th>Description</th></tr>
+      <tr><td><strong>Global Unicast</strong></td><td>2000::/3</td><td>Globally routable on the Internet (similar to IPv4 public)</td></tr>
+      <tr><td><strong>Link-Local</strong></td><td>fe80::/10</td><td>Only valid on the local link (not routable). Used for Neighbor Discovery (NDP)</td></tr>
+      <tr><td><strong>Unique Local</strong></td><td>fc00::/7</td><td>Private addresses for internal use (similar to 10.0.0.0/8, 192.168.0.0/16)</td></tr>
+      <tr><td><strong>Multicast</strong></td><td>ff00::/8</td><td>One-to-many communication (replaces IPv4 broadcast)</td></tr>
+      <tr><td><strong>Loopback</strong></td><td>::1/128</td><td>localhost equivalent (127.0.0.1 in IPv4)</td></tr>
+      <tr><td><strong>Unspecified</strong></td><td>::/128</td><td>Device hasn't been assigned an address yet</td></tr>
+    </table>
+
+    <h3>IPv6 Datagram Format</h3>
+    <p>IPv6 has a <strong>simplified header</strong> — fixed 40 bytes (vs variable 20–60 in IPv4). Fewer fields = faster processing.</p>
+
+    <table>
+      <tr><th>Field</th><th>Size</th><th>Purpose</th></tr>
+      <tr><td><strong>Version</strong></td><td>4 bits</td><td>6 for IPv6</td></tr>
+      <tr><td><strong>Traffic Class</strong></td><td>8 bits</td><td>Similar to ToS — QoS / priority</td></tr>
+      <tr><td><strong>Flow Label</strong></td><td>20 bits</td><td>Identifies packets belonging to the same flow (NEW! — enables per-flow processing)</td></tr>
+      <tr><td><strong>Payload Length</strong></td><td>16 bits</td><td>Length of data after the header (not including header itself)</td></tr>
+      <tr><td><strong>Next Header</strong></td><td>8 bits</td><td>Identifies the next header (extension header or upper-layer protocol)</td></tr>
+      <tr><td><strong>Hop Limit</strong></td><td>8 bits</td><td>Same as TTL in IPv4 (renamed to reflect actual meaning)</td></tr>
+      <tr><td><strong>Source Address</strong></td><td>128 bits</td><td>Sender's IPv6 address</td></tr>
+      <tr><td><strong>Destination Address</strong></td><td>128 bits</td><td>Receiver's IPv6 address</td></tr>
+    </table>
+
+    <div class="highlight">
+      <strong>Key changes in IPv6 header:</strong> No checksum (handled by upper layers). No fragmentation fields (fragmentation done by sender via fragmentation extension header). No options field (replaced by extension headers — cleaner design). IHL removed (fixed 40-byte header).
+    </div>
+
+    <div class="hack">
+      <strong>Hacker's View — IPv6 Transition Attacks:</strong> Most networks still run IPv4 + IPv6 dual-stack. Attackers target <strong>transition mechanisms</strong> like Teredo, 6to4, ISATAP to bypass IPv4-only firewalls. Tools: <strong>thc-ipv6</strong> toolkit — fake Router Advertisements, neighbor spoofing, DoS against NDP. Many network admins configure IPv4 security but <strong>forget IPv6</strong> — leaving an open backdoor.
+    </div>
+
+    <div class="example">
+      <strong>Example — IPv6 Address Assignment:</strong> A host boots up, gets Link-Local address <code>fe80::a00:27ff:fe3e:1234</code> (auto-configured from MAC). Router sends Router Advertisement (RA) with prefix <code>2001:db8:1:2::/64</code>. Host generates Global Unicast: <code>2001:db8:1:2:a00:27ff:fe3e:1234</code> (SLAAC — Stateless Address Auto-Configuration).
+    </div>
+
+    <div class="qa">
+      <strong>Q11.</strong> <span class="q">How many bits in an IPv6 address?</span><br>
+      <span class="a">128 bits (16 bytes). Written as 8 groups of 4 hex digits. Example: 2001:db8::1.</span>
+    </div>
+    <div class="qa">
+      <strong>Q12.</strong> <span class="q">What is the purpose of the Flow Label in IPv6?</span><br>
+      <span class="a">Identifies packets belonging to the same traffic flow — enables per-flow processing (QoS, load balancing) without examining upper-layer headers.</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/5xqM_HkzGwQ" target="_blank">&#9654; IPv6 Addressing (Neso Academy)</a>
+    <a class="video-link hindi" href="https://youtu.be/4D55Cmj2t-A" target="_blank">&#9654; IPv6 in Hindi (Gate Smashers)</a>
+    <a class="video-link" href="https://youtu.be/IcN3DVB-FOA" target="_blank">&#9654; IPv6 Header vs IPv4</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> IPv6 = 128-bit, hex notation :: shortening. Fixed 40-byte header with Flow Label, no checksum, no fragmentation in base header. Types: Global Unicast, Link-Local, Unique Local, Multicast. SLAAC enables auto-configuration.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 7: IPv4 vs IPv6 Comparison -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">7</span> Comparison between IPv4 and IPv6</h2>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/TCP-IP_Model_-_en.png" alt="TCP/IP model showing where IP fits in the Internet layer" loading="lazy">
+      <div class="caption">Fig 7: TCP/IP Model Reference — Internet Layer where IP operates (Source: Wikimedia Commons)</div>
+    </div>
+
+    <div class="img-row">
+      <div class="diagram">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/IPv4_and_IPv6_headers.svg" alt="IPv4 and IPv6 headers side-by-side comparison" loading="lazy">
+        <div class="caption">Fig 8: IPv4 Header (left) vs IPv6 Header (right) (Source: Wikimedia Commons)</div>
+      </div>
+    </div>
+
+    <table>
+      <tr><th>Feature</th><th>IPv4</th><th>IPv6</th></tr>
+      <tr><td><strong>Address Length</strong></td><td>32 bits (4 bytes)</td><td>128 bits (16 bytes)</td></tr>
+      <tr><td><strong>Address Space</strong></td><td>~4.3 billion</td><td>~340 undecillion (2^128)</td></tr>
+      <tr><td><strong>Notation</strong></td><td>Dotted decimal (192.168.1.1)</td><td>Hexadecimal colon (2001:db8::1)</td></tr>
+      <tr><td><strong>Header Size</strong></td><td>20–60 bytes (variable)</td><td>40 bytes (fixed)</td></tr>
+      <tr><td><strong>Checksum</strong></td><td>Yes (header only)</td><td>No (removed — upper layers handle)</td></tr>
+      <tr><td><strong>Fragmentation</strong></td><td>By routers and sender</td><td>By sender only (via extension headers)</td></tr>
+      <tr><td><strong>Options</strong></td><td>In header (variable, complex)</td><td>Extension headers (modular, clean)</td></tr>
+      <tr><td><strong>Broadcast</strong></td><td>Yes (broadcast address)</td><td>No (multicast replaces broadcast)</td></tr>
+      <tr><td><strong>Flow Labeling</strong></td><td>No (ToS field only)</td><td>Yes (20-bit Flow Label)</td></tr>
+      <tr><td><strong>Address Configuration</strong></td><td>Manual or DHCP</td><td>SLAAC + DHCPv6 (stateless/stateful)</td></tr>
+      <tr><td><strong>IPsec Support</strong></td><td>Optional</td><td>Mandatory (built-in)</td></tr>
+      <tr><td><strong>ARP</strong></td><td>Uses ARP (broadcast)</td><td>Uses NDP (Neighbor Discovery Protocol, multicast)</td></tr>
+      <tr><td><strong>Private Addresses</strong></td><td>10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16</td><td>Unique Local fc00::/7</td></tr>
+      <tr><td><strong>NAT</strong></td><td>Widely used for address conservation</td><td>Not needed (huge address space)</td></tr>
+      <tr><td><strong>Packet Processing</strong></td><td>Slower (checksum, variable header)</td><td>Faster (fixed header, no checksum)</td></tr>
+    </table>
+
+    <div class="highlight">
+      <strong>Real-world adoption:</strong> As of 2026, ~40–45% of Internet traffic uses IPv6. Major ISPs in India (Jio, Airtel) and US (Comcast, AT&T) have over 60% IPv6 adoption. Google, Facebook, Netflix serve content over IPv6. The transition is accelerating but IPv4 is still everywhere.
+    </div>
+
+    <h3>IPv6 Transition Mechanisms</h3>
+    <ul>
+      <li><strong>Dual Stack:</strong> Run both IPv4 and IPv6 simultaneously on the same interface (most common today)</li>
+      <li><strong>Tunneling:</strong> Encapsulate IPv6 packets inside IPv4 (6to4, Teredo, ISATAP)</li>
+      <li><strong>Translation:</strong> Translate between IPv4 and IPv6 headers (NAT64, DNS64)</li>
+    </ul>
+
+    <div class="hack">
+      <strong>Hacker's View — IPv6 as a Blind Spot:</strong> Many organizations have excellent IPv4 firewall rules but <strong>ignore IPv6 security</strong>. IPv6 is often enabled by default in Windows 10/11, macOS, and Linux. Attackers use <strong>teredo-clients</strong> or <strong>IPv6-in-IPv4 tunneling</strong> to bypass firewalls. Tools: <strong>thc-ipv6</strong> for NDP attacks, fake RAs. If the firewall blocks IPv4 port 80 but IPv6 is unmonitored, the attacker gets through.
+    </div>
+
+    <div class="example">
+      <strong>Example — Dual Stack:</strong> A server has both <code>192.0.2.10</code> (IPv4) and <code>2001:db8:1:2::10</code> (IPv6). Client with both stacks tries IPv6 first (by default). If IPv6 path fails, falls back to IPv4. DNS returns both A (IPv4) and AAAA (IPv6) records.
+    </div>
+
+    <div class="qa">
+      <strong>Q13.</strong> <span class="q">What is the main advantage of IPv6 over IPv4?</span><br>
+      <span class="a">Massive address space (128-bit vs 32-bit). Also: no NAT required, simpler header, mandatory IPsec, no broadcast, better auto-configuration (SLAAC).</span>
+    </div>
+    <div class="qa">
+      <strong>Q14.</strong> <span class="q">Does IPv6 replace ARP? If yes, with what?</span><br>
+      <span class="a">Yes. IPv6 uses <strong>NDP (Neighbor Discovery Protocol)</strong> — ICMPv6-based. NDP handles address resolution, router discovery, and neighbor unreachability detection via multicast instead of broadcast.</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/5xqM_HkzGwQ" target="_blank">&#9654; IPv4 vs IPv6 (Neso Academy)</a>
+    <a class="video-link hindi" href="https://youtu.be/4D55Cmj2t-A" target="_blank">&#9654; IPv4 vs IPv6 in Hindi (Gate Smashers)</a>
+    <a class="video-link" href="https://youtu.be/L6Zg4GyzHjo" target="_blank">&#9654; IPv6 Security Blind Spots</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> IPv6 = larger address, simpler header, no checksum/fragmentation in base, mandatory IPsec, NDP replaces ARP, SLAAC for autoconfig. Dual Stack is the main transition method. Many networks have unmonitored IPv6 → security risk.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- APPLICATIONS -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">&#9881;</span> Applications of Internet Layer Protocols</h2>
+
+    <table>
+      <tr><th>Protocol / Feature</th><th>Real-World Use</th></tr>
+      <tr><td><strong>IPv4 / IPv6</strong></td><td>Every device on the Internet uses IP. Web browsing, email, streaming, gaming — all rely on IP for packet delivery.</td></tr>
+      <tr><td><strong>Subnetting / CIDR</strong></td><td>Enterprise network design — IT admins subnet offices, VLANs, cloud VPCs (AWS VPC uses CIDR blocks like 10.0.0.0/16). ISPs use CIDR to allocate address blocks.</td></tr>
+      <tr><td><strong>Supernetting (Route Aggregation)</strong></td><td>Internet backbone routers use BGP with CIDR aggregation to keep routing tables manageable. Without it, the global BGP table would be millions of entries larger.</td></tr>
+      <tr><td><strong>Fragmentation</strong></td><td>VPN tunnels (IPsec, WireGuard) add extra headers — packets may need fragmentation. Path MTU Discovery ensures optimal packet sizes.</td></tr>
+      <tr><td><strong>ARP</strong></td><td>Every local Ethernet/Wi-Fi communication: your laptop → Wi-Fi router. Thousands of ARP requests happen per minute in a busy office.</td></tr>
+      <tr><td><strong>ICMP</strong></td><td><code>ping</code> for network troubleshooting. <code>traceroute</code> to find path. PMTUD (Path MTU Discovery) uses ICMP "Fragmentation Needed" messages. Network monitoring tools (Nagios, Zabbix) use ICMP ping to check host availability.</td></tr>
+      <tr><td><strong>IPv6 in Mobile</strong></td><td>4G/5G networks use IPv6 exclusively in the core. Your phone gets an IPv6 address. Most Android/iOS apps prefer IPv6 when available.</td></tr>
+      <tr><td><strong>DHCP</strong></td><td>Automatic IP assignment in home/office networks. DHCP server provides IP, subnet mask, gateway, DNS. Saved network admins millions of hours of manual configuration.</td></tr>
+      <tr><td><strong>NAT</strong></td><td>Home routers use NAT (Network Address Translation) to share one public IP among many private IPs. Critical for IPv4 conservation. Gaming consoles use UPnP to configure NAT.</td></tr>
+    </table>
+
+    <div class="example">
+      <strong>Case Study — Cloud VPC Design:</strong> AWS VPC uses CIDR (e.g., 10.0.0.0/16). Subnets within VPC use smaller CIDR blocks (e.g., 10.0.1.0/24 for web tier, 10.0.2.0/24 for DB). Route tables aggregate to avoid explicit per-subnet routes in the main routing table. Internet Gateway provides NAT for private subnets. Security Groups + NACLs filter traffic at IP/port level.
+    </div>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> Internet Layer protocols are the backbone of all network communication — from home Wi-Fi to global cloud infrastructure. Subnetting/CIDR enables efficient design. ARP, ICMP manage link-layer mapping and diagnostics. IPv6 drives mobile and future networks.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TRICKS TO REMEMBER -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">&#9889;</span> Tricks to Remember</h2>
+
+    <div class="trick-box">
+      <strong>1. IP Classes by First Octet (Mnemonic):</strong><br>
+      "A = Army → 0–127" (Class A starts at 0)<br>
+      "B = Big → 128–191" (Class B next)<br>
+      "C = Common → 192–223" (Class C most common for small networks)<br>
+      "D = Don't use = 224–239" (Multicast)<br>
+      "E = Experimental = 240–255" (Reserved)
+    </div>
+
+    <div class="trick-box">
+      <strong>2. Binary Identification (First Bits):</strong><br>
+      <strong>A</strong> = <code>0</code> — "A is 1st letter, starts with 0"<br>
+      <strong>B</strong> = <code>10</code> — "B has 2 letters? starts with 10"<br>
+      <strong>C</strong> = <code>110</code> — "C is 3rd letter, 3 bits = 110"<br>
+      <strong>D</strong> = <code>1110</code> — "D is 4th letter, 4 bits now"<br>
+      <strong>E</strong> = <code>1111</code> — "E ends the line, all 1s"
+    </div>
+
+    <div class="trick-box">
+      <strong>3. Subnet Mask Tricks:</strong><br>
+      <strong>Powers of 2:</strong> /24 = 256 IPs, /25 = 128, /26 = 64, /27 = 32, /28 = 16, /29 = 8, /30 = 4<br>
+      <strong>Usable hosts:</strong> Take 2^(32−n) and subtract 2 (network + broadcast). Example: /28 → 2^4 = 16, minus 2 = 14 usable.<br>
+      <strong>Magic Number:</strong> 256 − subnet_octet = block size. Example: 255.255.255.192 → 256 − 192 = 64. Each subnet is a multiple of 64.
+    </div>
+
+    <div class="trick-box">
+      <strong>4. CIDR Prefix ↔ Subnet Mask:</strong><br>
+      /8 = 255.0.0.0 | /16 = 255.255.0.0 | /24 = 255.255.255.0<br>
+      Every +1 in prefix = half the IPs. Every -1 = double the IPs.<br>
+      <strong>Pro tip:</strong> /32 = one host, /30 = point-to-point, /24 = typical office, /16 = large org, /8 = massive block.
+    </div>
+
+    <div class="trick-box">
+      <strong>5. IPv6 Shortening (The "::" Rule):</strong><br>
+      "Double colon can be used only <strong>once</strong> — replace the <strong>longest</strong> block of zeros."<br>
+      <code>2001:0000:0000:0000:0000:0000:0000:0001</code> → <code>2001::1</code><br>
+      <code>fe80:0000:0000:0000:0000:0000:0000:0001</code> → <code>fe80::1</code>
+    </div>
+
+    <div class="summary-box">
+      <strong>Quick Reference:</strong> Classes: A(0–127/8), B(128–191/16), C(192–223/24). Subnet block size = 256 − mask_octet. CIDR = variable prefix. IPv6 = 128-bit, :: for zero compression.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- ADVANCED QUESTIONS -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">&#9889;</span> 10 Advanced Questions (A1–A10)</h2>
+
+    <div class="qa">
+      <strong>A1.</strong> <span class="q">How does CIDR reduce routing table size in the global Internet backbone?</span><br>
+      <span class="a">CIDR allows route aggregation (supernetting). One BGP route like <code>203.0.113.0/24</code> can represent a whole block that previously required 4–8 classful routes. The global BGP table has ~1M routes today — without CIDR it would be 5–10M+. Aggregation at ISPs and IXPs keeps it manageable. Example: one /16 replaces 256 separate /24 announcements.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A2.</strong> <span class="q">What happens during IP fragmentation reassembly failure? What does the receiver do?</span><br>
+      <span class="a">The receiver maintains a reassembly buffer with a timer (default ~30 seconds). If all fragments don't arrive before the timer expires, all received fragments are discarded and an ICMP Time Exceeded (Type 11, Code 1 — "Fragment Reassembly Time Exceeded") is sent to the source. The upper layer (TCP) will then retransmit the entire segment, which gets fragmented again. This is why fragment loss is expensive — it wastes bandwidth.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A3.</strong> <span class="q">Explain ARP spoofing in detail. How can it be prevented on a switched network?</span><br>
+      <span class="a">ARP spoofing: attacker sends forged ARP replies associating the gateway's IP with the attacker's MAC. Switch forwards victim's traffic to attacker (MITM). The attacker can sniff, modify, or drop packets before forwarding to the real gateway. <strong>Prevention:</strong> (1) <strong>Static ARP entries</strong> on critical hosts (not scalable). (2) <strong>Dynamic ARP Inspection (DAI)</strong> on managed switches — drops invalid ARP packets. (3) <strong>ARP spoofing detection tools</strong> like Arpwatch, Snort, or Wireshark alerts. (4) Use <strong>port security</strong> to limit MAC addresses per port.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A4.</strong> <span class="q">How does Path MTU Discovery (PMTUD) work and what role does ICMP play?</span><br>
+      <span class="a">PMTUD sends packets with DF (Don't Fragment) flag set. If a router along the path can't forward the packet because it exceeds the next hop's MTU, it drops the packet and sends ICMP Type 3 Code 4: "Fragmentation Needed but DF Set." The source reduces the packet size and retries. This repeats until no more ICMP errors are received — that's the path MTU. ICMP is essential for PMTUD. Problem: some networks block ICMP, breaking PMTUD and causing connectivity issues (black hole detection).</span>
+    </div>
+
+    <div class="qa">
+      <strong>A5.</strong> <span class="q">What is the Smurf attack and why did it work so well with classful networks?</span><br>
+      <span class="a">Smurf attack: attacker sends ICMP Echo Request (ping) to a <strong>network broadcast address</strong> (e.g., 192.168.1.255) with the <strong>source IP spoofed</strong> as the victim's IP. All hosts on that network reply to the victim, flooding their bandwidth. In classful networks, directed broadcasts (to all-hosts broadcast address) were commonly allowed, making Smurf highly effective. <strong>Mitigation:</strong> Disable IP directed broadcasts on routers (<code>no ip directed-broadcast</code>). CIDR and VLSM reduced broadcast domains, limiting amplification.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A6.</strong> <span class="q">How do extension headers improve IPv6 compared to IPv4 options?</span><br>
+      <span class="a">IPv4 options are part of the main header (variable length). Parsing is complex and slow — routers must process all options. IPv6 uses <strong>extension headers</strong> chained via the "Next Header" field. Only the destination host processes most extension headers (except Hop-by-Hop). This means: (1) Faster router processing — fixed 40-byte header. (2) Cleaner design — add features without modifying the base header. (3) Better security — firewalls can selectively allow/deny specific extension headers. Example headers: Hop-by-Hop, Routing, Fragment, Authentication Header (AH), Encapsulating Security Payload (ESP).</span>
+    </div>
+
+    <div class="qa">
+      <strong>A7.</strong> <span class="q">What is the difference between a directed broadcast and a limited broadcast? How does CIDR affect each?</span><br>
+      <span class="a"><strong>Limited broadcast:</strong> 255.255.255.255 — stays within the local subnet (never forwarded by routers). <strong>Directed broadcast:</strong> All host bits set to 1 in a specific network (e.g., 192.168.1.255 for 192.168.1.0/24). Routers can forward directed broadcasts (if configured). <strong>CIDR impact:</strong> With CIDR, the broadcast address depends on the prefix length, not the class. For 192.168.1.0/26, the broadcast is 192.168.1.63 — different from the Class C broadcast (192.168.1.255). This makes directed broadcast attacks (like Smurf) harder because broadcast boundaries change.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A8.</strong> <span class="q">Explain how ICMP Redirect can be weaponized in a MITM attack.</span><br>
+      <span class="a">ICMP Redirect (Type 5) is meant to inform a host of a better gateway for a destination. An attacker on the same link sends a fake ICMP Redirect to the victim, claiming that traffic to the internet should go through the attacker's IP instead of the real gateway. The victim updates its routing table and sends all internet traffic to the attacker. <strong>Weaponization:</strong> Attacker combines this with ARP spoofing to ensure they remain MITM. <strong>Defense:</strong> Modern OS's ignore ICMP Redirects by default. Cisco routers: <code>no ip redirects</code>. Security-conscious networks block incoming ICMP Type 5 at the firewall.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A9.</strong> <span class="q">How does SLAAC work in IPv6? How does it differ from DHCPv6?</span><br>
+      <span class="a"><strong>SLAAC (Stateless Address Auto-Configuration):</strong> Host generates its own IPv6 address using Router Advertisement (RA) prefix + interface identifier (typically EUI-64 from MAC). No server needed — truly stateless. <strong>DHCPv6:</strong> Central DHCPv6 server assigns addresses (stateful) or provides additional config like DNS servers (stateless DHCPv6). <strong>Difference:</strong> SLAAC = no server, no logging, no DNS config. DHCPv6 = managed, logged, can provide DNS. Practical networks use SLAAC + stateless DHCPv6 for DNS. Privacy extensions (RFC 4941) generate temporary random addresses to prevent MAC-based tracking.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A10.</strong> <span class="q">Why was the IPv4 checksum removed in IPv6? Is there any downside?</span><br>
+      <span class="a"><strong>Why removed:</strong> (1) Redundancy — TCP and UDP already have their own checksums covering the payload and a pseudo-header (includes IP addresses). Recomputing the IP checksum at every hop was wasteful. (2) Performance — fixed header + no checksum recalculation = faster router processing. <strong>Downside:</strong> IPv6 depends on upper-layer checksums for integrity. If the upper layer (like UDP) doesn't use the checksum (optional in IPv4 UDP, mandatory in IPv6), corrupted data can slip through. IPv6 makes UDP checksum <strong>mandatory</strong> (non-optional) to compensate. This adds processing overhead for UDP packets but ensures data integrity.</span>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- FINAL QUICK RECAP -->
+  <!-- ============================================================ -->
+  <div class="section" style="background: linear-gradient(135deg, #0f172a, #1e1b4b); border-color: #4338ca;">
+    <h2><span class="num">&#9733;</span> Unit 4 — Final Quick Recap</h2>
+
+    <table>
+      <tr><th>#</th><th>Topic</th><th>Key Takeaway</th></tr>
+      <tr><td>1</td><td><strong>IPv4 Classful</strong></td><td>32-bit, 5 classes (A–E). A=0-127/8, B=128-191/16, C=192-223/24. D=multicast, E=experimental</td></tr>
+      <tr><td>2</td><td><strong>Subnetting</strong></td><td>Borrow host bits → smaller networks. Better IP use, smaller broadcast domains. Mask = original + borrowed bits</td></tr>
+      <tr><td>3</td><td><strong>Supernetting</strong></td><td>Combine contiguous networks → one route. Reduces routing table size</td></tr>
+      <tr><td>4</td><td><strong>CIDR</strong></td><td>Variable-length prefix (/n). Efficient allocation, route aggregation. Hosts = 2^(32−n) − 2</td></tr>
+      <tr><td>5</td><td><strong>IP Datagram</strong></td><td>20-60B header. Key: Version, IHL, Total Length, ID, Flags/Offset, TTL, Protocol, Checksum, Src/Dst IP</td></tr>
+      <tr><td>6</td><td><strong>Fragmentation</strong></td><td>Split when datagram &gt; MTU. Same ID, different offset. Reassembly at destination. Losing one fragment = discard all</td></tr>
+      <tr><td>7</td><td><strong>ARP</strong></td><td>IP → MAC. Broadcast request, unicast reply. Cache: arp -a. Vulnerable to ARP poisoning/spoofing</td></tr>
+      <tr><td>8</td><td><strong>RARP</strong></td><td>MAC → IP (obsolete, replaced by DHCP)</td></tr>
+      <tr><td>9</td><td><strong>ICMP</strong></td><td>Error reporting + diagnostics. Types: Echo (0/8), Unreachable (3), Redirect (5), Time Exceeded (11). Used by ping, traceroute</td></tr>
+      <tr><td>10</td><td><strong>IPv6</strong></td><td>128-bit, hex :: notation. Fixed 40B header, no checksum, no fragmentation, extension headers, NDP replaces ARP, SLAAC</td></tr>
+      <tr><td>11</td><td><strong>IPv4 vs IPv6</strong></td><td>v6 advantages: larger space, simpler header, no NAT, built-in IPsec, no broadcast. Dual Stack = main transition</td></tr>
+    </table>
+
+    <div class="highlight" style="margin-top:16px;">
+      <strong>Real-world flow — You visit google.com:</strong> DNS gives you 142.250.192.46 (IPv4). Your PC checks ARP for gateway MAC → ARP request/reply. Packet built: TCP header encapsulated in IP datagram (TTL=64, DF set). If &gt;1500 bytes, fragmented. Router forwards, decrements TTL. Each router checks routing table (CIDR aggregated). ICMP reports any errors. At Google's end, packets reassembled, TCP delivers to web server. All this in ~50ms.
+    </div>
+  </div>
+
+  <div style="text-align:center; padding:20px; color:#475569; font-size:13px;">
+    End of Unit 4 — Internet Layer Addresses &amp; Protocols | IT3501 Computer Networks
+  </div>
+</div>
+
+</body>
+</html>

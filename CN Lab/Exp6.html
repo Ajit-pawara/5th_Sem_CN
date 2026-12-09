@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment 06 — MAC Address, IP Address, Subnet Mask, First & Last Address</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #e2e8f0; line-height: 1.7; min-height: 100vh;
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 40px 24px 80px; }
+  .header {
+    text-align: center; padding: 48px 0 32px;
+    border-bottom: 1px solid #334155; margin-bottom: 40px;
+  }
+  .header h1 {
+    font-size: 28px; font-weight: 800;
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .header p { color: #94a3b8; margin-top: 8px; }
+  .header .badge {
+    display: inline-block; background: #1e40af; color: #93c5fd;
+    padding: 4px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-top: 12px;
+  }
+  .section {
+    background: #1e293b; border: 1px solid #334155;
+    border-radius: 16px; padding: 32px; margin-bottom: 28px;
+    transition: box-shadow 0.2s;
+  }
+  .section:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+  .section h2 {
+    font-size: 22px; font-weight: 700; color: #60a5fa;
+    margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+  }
+  .section h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; background: #1e40af; border-radius: 8px;
+    font-size: 14px; color: #fff; flex-shrink: 0;
+  }
+  .section h3 {
+    font-size: 17px; font-weight: 600; color: #c7d2fe;
+    margin: 20px 0 10px;
+  }
+  .section h4 { font-size: 15px; font-weight: 600; color: #a5b4fc; margin: 14px 0 6px; }
+  .section p { color: #cbd5e1; margin-bottom: 10px; }
+  .section ul, .section ol { color: #cbd5e1; margin: 8px 0 12px 20px; }
+  .section li { margin: 4px 0; }
+  table {
+    width: 100%; border-collapse: collapse; margin: 14px 0;
+    border-radius: 10px; overflow: hidden; font-size: 14px;
+  }
+  th { background: #1e40af; color: #bfdbfe; font-weight: 600; padding: 10px 14px; text-align: left; }
+  td { padding: 9px 14px; border-bottom: 1px solid #334155; color: #cbd5e1; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #1a2a42; }
+  tr:nth-child(even) td { background: #1a2538; }
+  .cmd {
+    background: #0f172a; color: #22d3ee; font-family: 'Courier New', monospace;
+    padding: 10px 16px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #22d3ee;
+  }
+  .output {
+    background: #0a0f1a; color: #86efac; font-family: 'Courier New', monospace;
+    padding: 10px 16px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #86efac; font-size: 13px;
+    white-space: pre-wrap; overflow-x: auto;
+  }
+  .example {
+    background: linear-gradient(135deg, #0f2e1a, #0a1f12);
+    border-left: 4px solid #22c55e; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .example strong { color: #86efac; }
+  .highlight {
+    background: linear-gradient(135deg, #2e1f0a, #1f1508);
+    border-left: 4px solid #f59e0b; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .highlight strong { color: #fcd34d; }
+  .hack {
+    background: linear-gradient(135deg, #2a0f0f, #1a0808);
+    border-left: 4px solid #ef4444; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .hack strong { color: #fca5a5; }
+  .qa {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-left: 4px solid #818cf8; padding: 14px 18px;
+    border-radius: 0 10px 10px 0; margin: 10px 0;
+  }
+  .qa strong { color: #a5b4fc; }
+  .qa .q { color: #fbbf24; font-weight: 600; }
+  .qa .a { color: #86efac; }
+  .trick-box {
+    background: linear-gradient(135deg, #1e1b4b, #172554);
+    border: 1px solid #4338ca; padding: 16px 20px;
+    border-radius: 10px; margin: 14px 0;
+  }
+  .trick-box strong { color: #a5b4fc; }
+  .trick-box ul { margin: 6px 0 0 16px; }
+  .trick-box li { color: #c7d2fe; }
+  .diagram {
+    background: #0f172a; border: 1px solid #334155; border-radius: 12px;
+    padding: 20px; margin: 14px 0; text-align: center; overflow-x: auto;
+  }
+  .diagram pre { color: #22d3ee; font-size: 13px; line-height: 1.5; display: inline-block; text-align: left; }
+  .addr-part { color: #fbbf24; font-weight: 700; }
+  .net-part { color: #60a5fa; font-weight: 700; }
+  .host-part { color: #22c55e; font-weight: 700; }
+  @media (max-width: 600px) {
+    .container { padding: 16px; }
+    .section { padding: 20px; }
+    table { font-size: 12px; }
+    th, td { padding: 6px 8px; }
+    .diagram pre { font-size: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>Experiment 06: Identify MAC, IP, Subnet Mask, First &amp; Last Address</h1>
+    <p>Computer Networks Lab — B.Tech / BCA / MCA</p>
+    <span class="badge">Experiment No. 06</span>
+  </div>
+
+  <!-- ============ TITLE ============ -->
+  <div class="section">
+    <h2><span class="num">T</span> Title</h2>
+    <p>Identify MAC address, IP address, subnet mask, first and last Address using given IP Address</p>
+  </div>
+
+  <!-- ============ THEORY ============ -->
+  <div class="section">
+    <h2><span class="num">1</span> Theory</h2>
+
+    <h3>MAC Address (Media Access Control)</h3>
+    <p>A <strong>MAC address</strong> is a 48-bit (6-byte) hardware identifier assigned to each network interface card (NIC) by the manufacturer. It operates at Layer 2 (Data Link Layer). Format: <strong>XX:XX:XX:YY:YY:YY</strong> (hexadecimal). The first 24 bits = OUI (vendor), last 24 bits = unique serial.</p>
+
+    <h3>IP Address (Internet Protocol)</h3>
+    <p>An <strong>IP address</strong> is a logical 32-bit (IPv4) or 128-bit (IPv6) address assigned to a device on a network. It operates at Layer 3 (Network Layer). IPv4 format: dotted decimal, e.g., 192.168.1.10.</p>
+
+    <h3>Subnet Mask</h3>
+    <p>A <strong>subnet mask</strong> separates the IP address into <strong>Network ID</strong> and <strong>Host ID</strong>. Bits set to 1 represent the network portion; bits set to 0 represent the host portion. E.g., 255.255.255.0 = /24 means first 24 bits are network, last 8 bits are host.</p>
+
+    <h3>Calculating Network &amp; Broadcast Addresses</h3>
+    <ul>
+      <li><strong>Network Address (First Address):</strong> IP &amp; Subnet Mask (bitwise AND). Represents the entire network — cannot be assigned to a host.</li>
+      <li><strong>Broadcast Address (Last Address):</strong> Network Address + (all host bits set to 1). Used to send packets to all hosts in the subnet.</li>
+      <li><strong>First Usable Address:</strong> Network Address + 1 (usually the default gateway).</li>
+      <li><strong>Last Usable Address:</strong> Broadcast Address − 1.</li>
+    </ul>
+
+    <div class="diagram">
+      <pre>
+     IPv4 Address Structure (32 bits):
+     ┌─────────────────┬─────────────────────────┐
+     │   Network ID    │        Host ID          │
+     │   (subnet mask) │   (unique per device)   │
+     └─────────────────┴─────────────────────────┘
+            ↑ 1 bits in mask      0 bits in mask
+
+     Example: 192.168.1.10 / 255.255.255.0
+     Network: 192.168.1.0    (host bits = 0)
+     Broadcast: 192.168.1.255 (host bits = 1)
+     First usable: 192.168.1.1
+     Last usable: 192.168.1.254
+     Total hosts: 254 (2⁸ − 2)
+    </pre>
+    </div>
+  </div>
+
+  <!-- ============ PROCEDURE ============ -->
+  <div class="section">
+    <h2><span class="num">2</span> Procedure</h2>
+    <ol>
+      <li>Find your own <strong>MAC address</strong> using <strong>ipconfig /all</strong> (Windows) or <strong>ifconfig</strong> (Linux) or <strong>getmac</strong> (Windows).</li>
+      <li>Identify your <strong>IP address</strong> and <strong>subnet mask</strong> from the same command output.</li>
+      <li>Convert the IP address and subnet mask to binary (32 bits).</li>
+      <li>Perform bitwise AND to get the <strong>Network Address</strong> (First Address).</li>
+      <li>Set all host bits to 1 to get the <strong>Broadcast Address</strong> (Last Address).</li>
+      <li>Calculate <strong>First Usable Address</strong> = Network Address + 1.</li>
+      <li>Calculate <strong>Last Usable Address</strong> = Broadcast Address − 1.</li>
+      <li>Calculate the <strong>total number of usable hosts</strong> = 2<sup>host bits</sup> − 2.</li>
+    </ol>
+  </div>
+
+  <!-- ============ EXAMPLES ============ -->
+  <div class="section">
+    <h2><span class="num">3</span> Worked Examples</h2>
+
+    <h3>Example 1: Class C Network</h3>
+    <p><strong>Given IP:</strong> 192.168.1.10 &nbsp;&nbsp; <strong>Subnet Mask:</strong> 255.255.255.0 (/24)</p>
+    <table>
+      <tr><th>Calculation</th><th>Binary</th><th>Decimal</th></tr>
+      <tr><td><strong>IP Address</strong></td><td><span class="net-part">11000000.10101000.00000001.</span><span class="host-part">00001010</span></td><td>192.168.1.10</td></tr>
+      <tr><td><strong>Subnet Mask</strong></td><td><span class="net-part">11111111.11111111.11111111.</span><span class="host-part">00000000</span></td><td>255.255.255.0</td></tr>
+      <tr><td><strong>Network (First)</strong></td><td><span class="net-part">11000000.10101000.00000001.</span><span class="host-part">00000000</span></td><td><strong>192.168.1.0</strong></td></tr>
+      <tr><td><strong>Broadcast (Last)</strong></td><td><span class="net-part">11000000.10101000.00000001.</span><span class="host-part">11111111</span></td><td><strong>192.168.1.255</strong></td></tr>
+      <tr><td><strong>First Usable</strong></td><td>Network + 1</td><td><strong>192.168.1.1</strong></td></tr>
+      <tr><td><strong>Last Usable</strong></td><td>Broadcast − 1</td><td><strong>192.168.1.254</strong></td></tr>
+      <tr><td><strong>Total Hosts</strong></td><td>2⁸ − 2 = 254</td><td><strong>254</strong></td></tr>
+    </table>
+
+    <h3>Example 2: Class B Network (Subnetted)</h3>
+    <p><strong>Given IP:</strong> 172.16.35.100 &nbsp;&nbsp; <strong>Subnet Mask:</strong> 255.255.192.0 (/18)</p>
+    <table>
+      <tr><th>Calculation</th><th>Binary</th><th>Decimal</th></tr>
+      <tr><td><strong>IP Address</strong></td><td><span class="net-part">10101100.00010000.10</span><span class="host-part">001011.01100100</span></td><td>172.16.35.100</td></tr>
+      <tr><td><strong>Subnet Mask</strong></td><td><span class="net-part">11111111.11111111.11</span><span class="host-part">000000.00000000</span></td><td>255.255.192.0</td></tr>
+      <tr><td><strong>Network (First)</strong></td><td><span class="net-part">10101100.00010000.10</span><span class="host-part">000000.00000000</span></td><td><strong>172.16.0.0</strong></td></tr>
+      <tr><td><strong>Broadcast (Last)</strong></td><td><span class="net-part">10101100.00010000.10</span><span class="host-part">111111.11111111</span></td><td><strong>172.16.63.255</strong></td></tr>
+      <tr><td><strong>First Usable</strong></td><td>172.16.0.0 + 1</td><td><strong>172.16.0.1</strong></td></tr>
+      <tr><td><strong>Last Usable</strong></td><td>172.16.63.255 − 1</td><td><strong>172.16.63.254</strong></td></tr>
+      <tr><td><strong>Total Hosts</strong></td><td>2¹⁴ − 2 = 16382</td><td><strong>16382</strong></td></tr>
+    </table>
+
+    <h3>Example 3: Class C Network with /26 (64 hosts per subnet)</h3>
+    <p><strong>Given IP:</strong> 192.168.1.130 &nbsp;&nbsp; <strong>Subnet Mask:</strong> 255.255.255.192 (/26)</p>
+    <table>
+      <tr><th>Calculation</th><th>Binary</th><th>Decimal</th></tr>
+      <tr><td><strong>IP Address</strong></td><td><span class="net-part">11000000.10101000.00000001.10</span><span class="host-part">000010</span></td><td>192.168.1.130</td></tr>
+      <tr><td><strong>Subnet Mask</strong></td><td><span class="net-part">11111111.11111111.11111111.11</span><span class="host-part">000000</span></td><td>255.255.255.192</td></tr>
+      <tr><td><strong>Network (First)</strong></td><td><span class="net-part">11000000.10101000.00000001.10</span><span class="host-part">000000</span></td><td><strong>192.168.1.128</strong></td></tr>
+      <tr><td><strong>Broadcast (Last)</strong></td><td><span class="net-part">11000000.10101000.00000001.10</span><span class="host-part">111111</span></td><td><strong>192.168.1.191</strong></td></tr>
+      <tr><td><strong>First Usable</strong></td><td>192.168.1.129</td><td><strong>192.168.1.129</strong></td></tr>
+      <tr><td><strong>Last Usable</strong></td><td>192.168.1.190</td><td><strong>192.168.1.190</strong></td></tr>
+      <tr><td><strong>Total Hosts</strong></td><td>2⁶ − 2 = 62</td><td><strong>62</strong></td></tr>
+    </table>
+  </div>
+
+  <!-- ============ FINDING YOUR OWN ============ -->
+  <div class="section">
+    <h2><span class="num">4</span> Finding Your Own MAC &amp; IP</h2>
+
+    <h3>Windows — Using Command Prompt</h3>
+    <div class="cmd">C:\Users&gt; ipconfig /all</div>
+    <div class="output">Ethernet adapter Ethernet:
+   Physical Address. . . . . . . . : 00-1A-2B-3C-4D-5E   ← MAC Address
+   IPv4 Address. . . . . . . . . . : 192.168.1.10(Preferred)
+   Subnet Mask . . . . . . . . . . : 255.255.255.0
+   Default Gateway . . . . . . . . : 192.168.1.1
+   DNS Servers . . . . . . . . . . : 8.8.8.8</div>
+
+    <div class="cmd">C:\Users&gt; getmac</div>
+    <div class="output">Physical Address    Transport Name
+00-1A-2B-3C-4D-5E   \Device\Tcpip_{GUID}</div>
+
+    <h3>Linux — Using Terminal</h3>
+    <div class="cmd">$ ifconfig</div>
+    <div class="output">eth0: flags=4163&lt;UP,BROADCAST,RUNNING&gt;  mtu 1500
+        inet 192.168.1.10  netmask 255.255.255.0  broadcast 192.168.1.255
+        ether 00:1a:2b:3c:4d:5e  txqueuelen 1000  ← MAC Address</div>
+
+    <div class="cmd">$ ip addr show</div>
+    <div class="output">2: eth0: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500
+    link/ether 00:1a:2b:3c:4d:5e brd ff:ff:ff:ff:ff:ff
+    inet 192.168.1.10/24 brd 192.168.1.255 scope global eth0</div>
+  </div>
+
+  <!-- ============ OBSERVATIONS ============ -->
+  <div class="section">
+    <h2><span class="num">5</span> Observations Table</h2>
+    <table>
+      <tr><th>Parameter</th><th>Example 1</th><th>Example 2</th><th>Example 3 (Your PC)</th></tr>
+      <tr><td><strong>IP Address</strong></td><td>192.168.1.10</td><td>172.16.35.100</td><td>192.168.1.10</td></tr>
+      <tr><td><strong>Subnet Mask</strong></td><td>255.255.255.0</td><td>255.255.192.0</td><td>255.255.255.0</td></tr>
+      <tr><td><strong>CIDR Notation</strong></td><td>/24</td><td>/18</td><td>/24</td></tr>
+      <tr><td><strong>MAC Address</strong></td><td>00:1A:2B:3C:4D:5E</td><td>AA:BB:CC:11:22:33</td><td>From ipconfig</td></tr>
+      <tr><td><strong>Network (First)</strong></td><td>192.168.1.0</td><td>172.16.0.0</td><td>192.168.1.0</td></tr>
+      <tr><td><strong>First Usable</strong></td><td>192.168.1.1</td><td>172.16.0.1</td><td>192.168.1.1</td></tr>
+      <tr><td><strong>Last Usable</strong></td><td>192.168.1.254</td><td>172.16.63.254</td><td>192.168.1.254</td></tr>
+      <tr><td><strong>Broadcast (Last)</strong></td><td>192.168.1.255</td><td>172.16.63.255</td><td>192.168.1.255</td></tr>
+      <tr><td><strong>Total Hosts</strong></td><td>254</td><td>16382</td><td>254</td></tr>
+    </table>
+  </div>
+
+  <!-- ============ RESULT ============ -->
+  <div class="section">
+    <h2><span class="num">6</span> Result</h2>
+    <div class="example">
+      Successfully identified MAC address using ipconfig/ifconfig. Calculated network address (192.168.1.0), broadcast address (192.168.1.255), first usable (192.168.1.1), and last usable (192.168.1.254) for given IP addresses with their subnet masks.
+    </div>
+  </div>
+
+  <!-- ============ CONCLUSION ============ -->
+  <div class="section">
+    <h2><span class="num">7</span> Conclusion</h2>
+    <div class="highlight">
+      Understanding IP addressing and subnetting is fundamental to network design. The MAC address is a permanent hardware identifier, while the IP address is a logical address that can change. Subnet mask determines which part of the IP is network vs. host — enabling efficient address allocation and routing.
+    </div>
+  </div>
+
+  <!-- ============ DIAGRAM ============ -->
+  <div class="section">
+    <h2><span class="num">8</span> Network Diagram — IP Components</h2>
+    <div class="diagram">
+      <pre>
+        ┌────────────────────────────────────────────────────┐
+        │                 IP PACKET HEADER                   │
+        ├────────────────────────────────────────────────────┤
+        │ Source MAC: 00:1A:2B:3C:4D:5E   (L2 - Data Link) │
+        │ Dest  MAC: 00:AA:BB:CC:DD:EE                      │
+        ├────────────────────────────────────────────────────┤
+        │ Source IP:  192.168.1.10        (L3 - Network)    │
+        │ Dest   IP:  8.8.8.8                               │
+        │ Subnet Mask: 255.255.255.0     (/24)              │
+        ├────────────────────────────────────────────────────┤
+        │ Network ID:  192.168.1.0                          │
+        │ Host ID:     10                                   │
+        │ Broadcast:   192.168.1.255                        │
+        └────────────────────────────────────────────────────┘
+
+        MAC: Physical (48-bit hex) — changes per interface
+        IP:  Logical (32-bit decimal) — changes per network
+        Subnet Mask: Separates Network vs Host bits
+    </pre>
+    </div>
+  </div>
+
+  <!-- ============ Q&A ============ -->
+  <div class="section">
+    <h2><span class="num">?</span> Viva Questions &amp; Answers</h2>
+
+    <div class="qa">
+      <strong>Q1.</strong> <span class="q">What is the difference between a MAC address and an IP address?</span><br>
+      <span class="a">MAC (48-bit, Layer 2) is a permanent hardware address burned into the NIC. IP (32-bit for IPv4, Layer 3) is a logical address assigned by the network. MAC identifies devices on a local network; IP identifies them globally.</span>
+    </div>
+    <div class="qa">
+      <strong>Q2.</strong> <span class="q">What is a subnet mask?</span><br>
+      <span class="a">A 32-bit number that masks the IP address to separate the network ID from the host ID. 1s = network bits, 0s = host bits. E.g., 255.255.255.0 = first 24 bits are network.</span>
+    </div>
+    <div class="qa">
+      <strong>Q3.</strong> <span class="q">How do you calculate the network address?</span><br>
+      <span class="a">Bitwise AND of the IP address with the subnet mask. Host bits become 0.</span>
+    </div>
+    <div class="qa">
+      <strong>Q4.</strong> <span class="q">What is the broadcast address and why is it reserved?</span><br>
+      <span class="a">Broadcast address (all host bits = 1) is used to send packets to ALL hosts in the subnet. It cannot be assigned to a device because it would interfere with broadcast traffic.</span>
+    </div>
+    <div class="qa">
+      <strong>Q5.</strong> <span class="q">What is the first and last usable address in a /24 network?</span><br>
+      <span class="a">First usable = Network + 1 (e.g., 192.168.1.1). Last usable = Broadcast − 1 (e.g., 192.168.1.254).</span>
+    </div>
+    <div class="qa">
+      <strong>Q6.</strong> <span class="q">How many usable hosts are in a /24 subnet?</span><br>
+      <span class="a">2⁸ − 2 = 254. (8 host bits, subtract network and broadcast addresses).</span>
+    </div>
+    <div class="qa">
+      <strong>Q7.</strong> <span class="q">What is the structure of a MAC address?</span><br>
+      <span class="a">6 bytes (48 bits) in hex: XX:XX:XX:YY:YY:YY. First 3 bytes = OUI (vendor ID), last 3 = unique device serial. Example: 00:1A:2B:3C:4D:5E.</span>
+    </div>
+    <div class="qa">
+      <strong>Q8.</strong> <span class="q">What is CIDR notation?</span><br>
+      <span class="a">Classless Inter-Domain Routing — e.g., /24 means 24 bits are network, equivalent to 255.255.255.0. It simplifies subnet representation.</span>
+    </div>
+    <div class="qa">
+      <strong>Q9.</strong> <span class="q">What command shows your MAC address on Windows?</span><br>
+      <span class="a">ipconfig /all (displays all adapters) or getmac (shows just MAC addresses).</span>
+    </div>
+    <div class="qa">
+      <strong>Q10.</strong> <span class="q">What is the loopback address?</span><br>
+      <span class="a">127.0.0.1 (IPv4) — used by a device to send traffic to itself for testing. The loopback range is 127.0.0.0/8.</span>
+    </div>
+  </div>
+
+  <!-- ============ TRICKS TO REMEMBER ============ -->
+  <div class="section">
+    <h2><span class="num">⚡</span> Tricks to Remember</h2>
+
+    <div class="trick-box">
+      <strong>Mnemonic — "MIPS" for the 4 things to identify:</strong>
+      <ul>
+        <li><strong>M</strong> — MAC address (physical, Layer 2)</li>
+        <li><strong>I</strong> — IP address (logical, Layer 3)</li>
+        <li><strong>P</strong> — Prefix / Subnet Mask (CIDR notation)</li>
+        <li><strong>S</strong> — Start/End addresses (network &amp; broadcast)</li>
+      </ul>
+    </div>
+
+    <div class="trick-box">
+      <strong>Subnet Mask Tricks — Power of 2:</strong>
+      <ul>
+        <li><strong>/24</strong> → 256 addresses → 254 usable</li>
+        <li><strong>/25</strong> → 128 addresses → 126 usable</li>
+        <li><strong>/26</strong> → 64 addresses → 62 usable</li>
+        <li><strong>/27</strong> → 32 addresses → 30 usable</li>
+        <li><strong>/28</strong> → 16 addresses → 14 usable</li>
+        <li>Formula: <strong>2^(32 - prefix) − 2</strong> = usable hosts</li>
+      </ul>
+    </div>
+
+    <div class="trick-box">
+      <strong>Address Type Recognition:</strong>
+      <ul>
+        <li><strong>Network address</strong> — ends in zero host bits (e.g., .0)</li>
+        <li><strong>Broadcast address</strong> — ends in all one host bits (e.g., .255 for /24)</li>
+        <li><strong>Usable addresses</strong> — everything in between</li>
+        <li>Remember: <strong>"Network = Nought, Broadcast = All Ones"</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============ FINAL SUMMARY ============ -->
+  <div class="section" style="background: linear-gradient(135deg, #0f172a, #1e1b4b); border-color: #4338ca;">
+    <h2><span class="num">★</span> Quick Recap</h2>
+    <table>
+      <tr><th>Address Type</th><th>Role</th><th>Example</th></tr>
+      <tr><td><strong>MAC</strong></td><td>Hardware ID of NIC (L2)</td><td>00:1A:2B:3C:4D:5E</td></tr>
+      <tr><td><strong>IP</strong></td><td>Logical address of device (L3)</td><td>192.168.1.10</td></tr>
+      <tr><td><strong>Subnet Mask</strong></td><td>Separates network/host bits</td><td>255.255.255.0</td></tr>
+      <tr><td><strong>Network Address</strong></td><td>First address — identifies subnet</td><td>192.168.1.0</td></tr>
+      <tr><td><strong>Broadcast Address</strong></td><td>Last address — sends to all hosts</td><td>192.168.1.255</td></tr>
+      <tr><td><strong>Usable Range</strong></td><td>Network+1 to Broadcast−1</td><td>.1 to .254</td></tr>
+    </table>
+  </div>
+
+  <div style="text-align:center; padding:20px; color:#475569; font-size:13px;">
+    End of Experiment 06
+  </div>
+</div>
+
+</body>
+</html>

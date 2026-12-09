@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 2 — Data Link Layer | Computer Networks</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #e2e8f0; line-height: 1.7; min-height: 100vh;
+  }
+  .container { max-width: 1000px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  .header {
+    text-align: center; padding: 48px 0 32px;
+    border-bottom: 1px solid #334155; margin-bottom: 40px;
+  }
+  .header h1 {
+    font-size: 32px; font-weight: 800;
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .header p { color: #94a3b8; margin-top: 8px; }
+  .header .badge {
+    display: inline-block; background: #1e40af; color: #93c5fd;
+    padding: 4px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-top: 12px;
+  }
+
+  .section {
+    background: #1e293b; border: 1px solid #334155;
+    border-radius: 16px; padding: 32px; margin-bottom: 28px;
+    transition: box-shadow 0.2s;
+  }
+  .section:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+  .section h2 {
+    font-size: 22px; font-weight: 700; color: #60a5fa;
+    margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+  }
+  .section h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; background: #1e40af; border-radius: 8px;
+    font-size: 14px; color: #fff; flex-shrink: 0;
+  }
+  .section h3 {
+    font-size: 17px; font-weight: 600; color: #c7d2fe;
+    margin: 20px 0 10px;
+  }
+  .section h4 { font-size: 15px; font-weight: 600; color: #a5b4fc; margin: 14px 0 6px; }
+  .section p { color: #cbd5e1; margin-bottom: 10px; }
+  .section ul, .section ol { color: #cbd5e1; margin: 8px 0 12px 20px; }
+  .section li { margin: 4px 0; }
+
+  table {
+    width: 100%; border-collapse: collapse; margin: 14px 0;
+    border-radius: 10px; overflow: hidden; font-size: 14px;
+  }
+  th { background: #1e40af; color: #bfdbfe; font-weight: 600; padding: 10px 14px; text-align: left; }
+  td { padding: 9px 14px; border-bottom: 1px solid #334155; color: #cbd5e1; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #1a2a42; }
+  tr:nth-child(even) td { background: #1a2538; }
+
+  .example {
+    background: linear-gradient(135deg, #0f2e1a, #0a1f12);
+    border-left: 4px solid #22c55e; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .example strong { color: #86efac; }
+  .highlight {
+    background: linear-gradient(135deg, #2e1f0a, #1f1508);
+    border-left: 4px solid #f59e0b; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .highlight strong { color: #fcd34d; }
+  .hack {
+    background: linear-gradient(135deg, #2a0f0f, #1a0808);
+    border-left: 4px solid #ef4444; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .hack strong { color: #fca5a5; }
+  .hack a { color: #f87171; text-decoration: underline; }
+  .video-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #312e81; color: #a5b4fc; padding: 6px 14px;
+    border-radius: 8px; font-size: 13px; font-weight: 600;
+    text-decoration: none; margin: 4px 4px 4px 0; transition: background 0.2s;
+  }
+  .video-link:hover { background: #4338ca; color: #e0e7ff; }
+  .video-link.hindi { background: #7c3aed; color: #ddd6fe; }
+  .video-link.hindi:hover { background: #6d28d9; }
+
+  .qa {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-left: 4px solid #818cf8; padding: 14px 18px;
+    border-radius: 0 10px 10px 0; margin: 10px 0;
+  }
+  .qa strong { color: #a5b4fc; }
+  .qa .q { color: #fbbf24; font-weight: 600; }
+  .qa .a { color: #86efac; }
+
+  .summary-box {
+    background: linear-gradient(135deg, #1e1b4b, #172554);
+    border: 1px solid #4338ca; padding: 16px 20px;
+    border-radius: 10px; margin: 14px 0;
+  }
+  .summary-box strong { color: #a5b4fc; }
+  .summary-box ul { margin: 6px 0 0 16px; }
+  .summary-box li { color: #c7d2fe; }
+
+  .trick-box {
+    background: linear-gradient(135deg, #1b2e1b, #122212);
+    border: 1px solid #22c55e; padding: 16px 20px;
+    border-radius: 10px; margin: 14px 0;
+  }
+  .trick-box strong { color: #86efac; }
+  .trick-box ul { margin: 6px 0 0 16px; }
+  .trick-box li { color: #bbf7d0; }
+
+  .diagram { text-align: center; margin: 16px 0; }
+  .diagram img, .diagram svg { max-width: 100%; height: auto; border-radius: 10px; }
+  .diagram img { border: 1px solid #334155; box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
+  .diagram .caption { color: #94a3b8; font-size: 13px; margin-top: 8px; font-style: italic; }
+  .img-row { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin: 16px 0; }
+  .img-row .diagram { flex: 1; min-width: 250px; }
+
+  @media (max-width: 600px) {
+    .container { padding: 16px; }
+    .section { padding: 20px; }
+    table { font-size: 12px; }
+    th, td { padding: 6px 8px; }
+    .diagram img, .diagram svg { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>Unit 2: Data Link Layer</h1>
+    <p>DLL Design Issues · Error Detection &amp; Correction · Elementary Protocols · Sliding Window · MAC Sublayer · ALOHA · CSMA · IEEE 802.X</p>
+    <span class="badge">&#x1F4DA; B.Tech IT — Semester 5 — IT3501 Computer Networks</span>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 1: Design Issues for Data Link Layer -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">1</span> Design Issues for Data Link Layer</h2>
+
+    <p>The <strong>Data Link Layer (Layer 2)</strong> sits between the Physical Layer and the Network Layer. It takes raw bits from L1 and transforms them into reliable, error-free frames for L3. It has <strong>three core design issues</strong>:</p>
+
+    <h3>1.1 Framing</h3>
+    <p>Framing means dividing the stream of bits into manageable chunks called <strong>frames</strong>. The receiver must know where one frame ends and the next begins. Four framing methods:</p>
+    <table>
+      <tr><th>Method</th><th>Technique</th><th>Example</th></tr>
+      <tr><td><strong>Character Count</strong></td><td>First byte tells how many characters in frame</td><td>Rarely used — count error corrupts everything</td></tr>
+      <tr><td><strong>Flag Bytes with Byte Stuffing</strong></td><td>Special flag byte (01111110) marks boundaries; stuffed if appears inside data</td><td>PPP (Point-to-Point Protocol)</td></tr>
+      <tr><td><strong>Flag Bits with Bit Stuffing</strong></td><td>Flag pattern 01111110; insert 0 after five consecutive 1s in data</td><td>HDLC, USB</td></tr>
+      <tr><td><strong>Physical Layer Coding Violations</strong></td><td>Use invalid signal patterns as delimiters</td><td>Ethernet (Manchester violation)</td></tr>
+    </table>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/7/71/Ethernet_frame.svg" alt="Ethernet frame format showing preamble, MAC addresses, data, and CRC" loading="lazy">
+      <div class="caption">Fig 1: Ethernet Frame Format — the most common frame structure used in LANs (Source: Wikimedia Commons)</div>
+    </div>
+
+    <h3>1.2 Error Control</h3>
+    <p>Bits get corrupted by noise, interference, or hardware faults. The DLL must <strong>detect</strong> and optionally <strong>correct</strong> errors. Key mechanisms:</p>
+    <ul>
+      <li><strong>Error Detection</strong> — Parity, Checksum, CRC (checks but can't fix)</li>
+      <li><strong>Error Correction</strong> — Hamming Code (detects AND fixes errors)</li>
+      <li><strong>Automatic Repeat reQuest (ARQ)</strong> — Retransmit lost/corrupted frames</li>
+    </ul>
+
+    <h3>1.3 Flow Control</h3>
+    <p>Sender might be faster than receiver → receiver overflows and drops frames. Flow control prevents this:</p>
+    <table>
+      <tr><th>Mechanism</th><th>How It Works</th></tr>
+      <tr><td><strong>Stop-and-Wait</strong></td><td>Send one frame, wait for ACK, send next. Simple but slow.</td></tr>
+      <tr><td><strong>Sliding Window</strong></td><td>Send multiple frames before waiting. Window size controls how many.</td></tr>
+    </table>
+
+    <h3>Services Provided to Network Layer</h3>
+    <table>
+      <tr><th>Service</th><th>Description</th><th>Example</th></tr>
+      <tr><td><strong>Unacknowledged Connectionless</strong></td><td>Frames sent, no ACK expected</td><td>Ethernet (best-effort)</td></tr>
+      <tr><td><strong>Acknowledged Connectionless</strong></td><td>Each frame ACKed, no connection setup</td><td>Wi-Fi (802.11)</td></tr>
+      <tr><td><strong>Acknowledged Connection-Oriented</strong></td><td>Establish connection, send many frames, close</td><td>HDLC</td></tr>
+    </table>
+
+    <div class="example">
+      <strong>Analogy — Postal mail:</strong> Framing = putting letter in an envelope (boundaries). Error control = checking if envelope is torn. Flow control = not sending 100 letters at once to a slow mailbox.
+    </div>
+
+    <div class="hack">
+      <strong>Hacker's View — Frame Injection:</strong> In <strong>ARP spoofing</strong>, the attacker injects forged Ethernet frames with a fake sender MAC address. Tools like <strong>Ettercap</strong> and <strong>Bettercap</strong> craft L2 frames to poison the switch's CAM table. <strong>MAC flooding</strong> (macof tool) sends thousands of fake source MACs to overflow the switch's CAM table, forcing it into hub mode — then the attacker can sniff all traffic.
+    </div>
+
+    <div class="qa">
+      <strong>Q1.</strong> <span class="q">What are the three main design issues of the Data Link Layer?</span><br>
+      <span class="a">Framing (defining frame boundaries), Error Control (detecting/correcting bit errors), Flow Control (matching sender speed to receiver capacity).</span>
+    </div>
+    <div class="qa">
+      <strong>Q2.</strong> <span class="q">What is bit stuffing? Why is it needed?</span><br>
+      <span class="a">Bit stuffing inserts a 0 after five consecutive 1s in data to prevent the flag pattern 01111110 from appearing in the data payload. The receiver unstuffs by removing the 0 after five 1s. It ensures transparent data transmission.</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/SUtq8bS5hRk" target="_blank">&#9654; DLL Design Issues (Neso Academy)</a>
+    <a class="video-link hindi" href="https://youtu.be/4D55Cmj2t-A" target="_blank">&#9654; Data Link Layer in Hindi (Gate Smashers)</a>
+    <a class="video-link" href="https://youtu.be/t6zLgNz4tMk" target="_blank">&#9654; Framing &amp; Bit Stuffing (Gate Smashers)</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> DLL converts raw bits into frames. Three issues: framing (byte/bit stuffing, flags), error control (detection + ARQ), flow control (stop-and-wait or sliding window). Three service types: unacknowledged connectionless (Ethernet), acknowledged connectionless (Wi-Fi), acknowledged connection-oriented (HDLC).
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 2: Error Detection & Correction -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">2</span> Error Control — Error Detection &amp; Correction</h2>
+
+    <p>Errors are inevitable. The DLL uses <strong>redundant bits</strong> to detect or correct them. There are two categories:</p>
+    <ul>
+      <li><strong>Error Detection</strong> — Know that an error occurred (but can't fix it). Retransmit the frame.</li>
+      <li><strong>Error Correction (Forward Error Correction)</strong> — Detect AND fix errors without retransmission.</li>
+    </ul>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/d/d4/Crc_fault_detection.png" alt="CRC fault detection showing bit error detection using polynomial division" loading="lazy">
+      <div class="caption">Fig 2: CRC (Cyclic Redundancy Check) — bit errors detected via polynomial division remainder (Source: Wikimedia Commons)</div>
+    </div>
+
+    <h3>2.1 Error Detection Methods</h3>
+
+    <h4>Single Parity Bit</h4>
+    <p>Add one extra bit to make the total number of 1s even (even parity) or odd (odd parity). Simple but catches only odd-numbered bit errors.</p>
+
+    <h4>Two-Dimensional Parity (Block Parity)</h4>
+    <p>Arrange data in a matrix and compute parity for each row AND column. Catches all 1, 2, 3-bit errors and most 4-bit errors.</p>
+
+    <h4>Internet Checksum</h4>
+    <p>Used by TCP/UDP/IP. Sum all 16-bit words, take 1's complement. The receiver recomputes — if result is non-zero, error detected.</p>
+
+    <h4>Cyclic Redundancy Check (CRC)</h4>
+    <p>The most powerful and widely used method. Treat the data as a binary polynomial, divide by a generator polynomial G(x), and append the remainder as CRC bits.</p>
+    <table>
+      <tr><th>CRC Standard</th><th>Generator Polynomial</th><th>Used In</th></tr>
+      <tr><td><strong>CRC-8</strong></td><td>x<sup>8</sup> + x<sup>2</sup> + x + 1</td><td>1-Wire, RFID</td></tr>
+      <tr><td><strong>CRC-16</strong></td><td>x<sup>16</sup> + x<sup>15</sup> + x<sup>2</sup> + 1</td><td>USB, Modbus</td></tr>
+      <tr><td><strong>CRC-32</strong></td><td>x<sup>32</sup> + x<sup>26</sup> + x<sup>23</sup> + x<sup>22</sup> + x<sup>16</sup> + x<sup>12</sup> + x<sup>11</sup> + x<sup>10</sup> + x<sup>8</sup> + x<sup>7</sup> + x<sup>5</sup> + x<sup>4</sup> + x<sup>2</sup> + x + 1</td><td>Ethernet, ZIP, PNG</td></tr>
+    </table>
+
+    <div class="highlight">
+      <strong>CRC computation steps:</strong> (1) Append r zero bits to data (r = degree of G). (2) Divide by G using binary division (XOR). (3) The remainder is the CRC. (4) Transmit data + CRC. (5) Receiver divides entire message by G — if remainder ≠ 0, error detected.
+    </div>
+
+    <h3>2.2 Error Correction — Hamming Code</h3>
+    <p>Hamming code can detect and correct <strong>single-bit errors</strong>. It inserts redundant (parity) bits at specific positions (powers of 2).</p>
+
+    <table>
+      <tr><th>Concept</th><th>Explanation</th></tr>
+      <tr><td><strong>Redundant bits r</strong></td><td>For m data bits, 2<sup>r</sup> &ge; m + r + 1</td></tr>
+      <tr><td><strong>Parity positions</strong></td><td>Bits at positions 1, 2, 4, 8, 16... are parity bits</td></tr>
+      <tr><td><strong>Syndrome</strong></td><td>After receiving, compute which parity bits are wrong → binary number = bit position with error</td></tr>
+      <tr><td><strong>Example</strong></td><td>m=4 data bits → r=3 parity bits → Hamming(7,4) code: 7-bit codeword, corrects any 1-bit error</td></tr>
+    </table>
+
+    <div class="example">
+      <strong>Analogy — Parking Lot:</strong> Parity = guard checking if cars (1s) are even or odd. CRC = guard using a complex pattern to detect any tampering. Hamming = guard who can tell exactly which car is dented AND fix it.
+    </div>
+
+    <div class="hack">
+      <strong>Hacker's View — Error Injection (Bit Flipping):</strong> Attackers can use <strong>bit flipping attacks</strong> on CRC-protected frames if they know the polynomial. In <strong>WEP cracking</strong>, CRC-32 of each packet is known — attackers can flip bits in ciphertext and recompute CRC, enabling keystream recovery. Modern protocols use <strong>CCMP (AES-CCM)</strong> instead, which authenticates the entire frame.
+    </div>
+
+    <div class="qa">
+      <strong>Q3.</strong> <span class="q">What is the difference between error detection and error correction?</span><br>
+      <span class="a">Detection only tells you an error exists (retransmit needed). Correction identifies which bit(s) are wrong and fixes them in place (no retransmit). Hamming code corrects 1-bit errors.</span>
+    </div>
+    <div class="qa">
+      <strong>Q4.</strong> <span class="q">How do you calculate the number of parity bits needed for Hamming code?</span><br>
+      <span class="a">For m data bits, find smallest r such that 2<sup>r</sup> &ge; m + r + 1. Example: m=4 gives r=3 (8 &ge; 4+3+1=8).</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/vBLgq5l_dj0" target="_blank">&#9654; CRC Calculation (Neso Academy)</a>
+    <a class="video-link hindi" href="https://youtu.be/6w_LY5J3Kow" target="_blank">&#9654; CRC &amp; Hamming in Hindi (Gate Smashers)</a>
+    <a class="video-link" href="https://youtu.be/X8jsijhllIA" target="_blank">&#9654; Hamming Code (Neso Academy)</a>
+    <a class="video-link hindi" href="https://youtu.be/C5Rh3s7ZKds" target="_blank">&#9654; Hamming Code in Hindi (KnowledgeGATE)</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> Detection methods: Parity (simple, weak), Checksum (TCP/IP), CRC (Ethernet — powerful). Correction: Hamming Code (corrects 1 bit, detects 2 bits). CRC is the gold standard for detection; Hamming is used where retransmission is expensive (deep-space, ECC memory).
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 3: Elementary Data Link Protocols -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">3</span> Elementary Data Link Protocols</h2>
+
+    <p>These protocols define how two machines (sender &amp; receiver) exchange frames over a reliable/unreliable channel. Three progressively sophisticated protocols:</p>
+
+    <h3>3.1 Simplex Protocol (Utopia)</h3>
+    <p><strong>Assumptions:</strong> Perfect channel — no errors, infinite buffer, receiver infinitely fast. Sender just sends frame after frame. No flow or error control needed. <em>Not realistic but used to introduce the concept.</em></p>
+
+    <h3>3.2 Stop-and-Wait Protocol</h3>
+    <p><strong>Assumptions:</strong> Perfect error-free channel, but receiver has finite speed. Sender sends one frame, then <strong>waits</strong> for an ACK before sending the next. Flow control is implemented via this "wait" mechanism.</p>
+    <ul>
+      <li><strong>Efficiency:</strong> 1 / (1 + 2a) where a = propagation delay / transmission time</li>
+      <li><strong>Problem:</strong> Very low throughput on high-latency links (e.g., satellite — 500ms RTT means ~1 frame per 500ms!)</li>
+    </ul>
+
+    <h3>3.3 Stop-and-Wait ARQ (Automatic Repeat reQuest)</h3>
+    <p>Like Stop-and-Wait but handles errors too. Uses <strong>sequence numbers</strong> (0 or 1) and <strong>timers</strong>:</p>
+    <table>
+      <tr><th>Scenario</th><th>What Happens</th></tr>
+      <tr><td><strong>Frame OK, ACK OK</strong></td><td>Send next frame normally</td></tr>
+      <tr><td><strong>Frame corrupted</strong></td><td>Receiver discards, no ACK. Timer expires at sender → retransmit</td></tr>
+      <tr><td><strong>Frame OK, ACK corrupted</strong></td><td>Sender retransmits. Receiver gets duplicate → uses seq number 0/1 to discard duplicate</td></tr>
+      <tr><td><strong>Frame lost entirely</strong></td><td>No ACK → timer expires → retransmit</td></tr>
+    </table>
+
+    <div class="highlight">
+      <strong>Sequence numbers needed:</strong> Stop-and-Wait ARQ uses only 2 sequence numbers (0 and 1). The sender alternates between them. The receiver ACKs with "expecting next seq number" to handle duplicates.
+    </div>
+
+    <div class="example">
+      <strong>Analogy — Walkie-Talkie:</strong> Simplex = one person talks nonstop. Stop-and-Wait = "Over to you → ... → Okay, my turn" = wait for response before speaking again. Stop-and-Wait ARQ = "Did you get that? Say 'Roger' or I'll repeat it."
+    </div>
+
+    <div class="hack">
+      <strong>Hacker's View — ACK Manipulation:</strong> In Stop-and-Wait ARQ, an attacker can <strong>forge ACK frames</strong> to make the sender think the receiver is ready (or not). This can cause premature retransmissions (wasting bandwidth) or make the sender stall. Tools like <strong>Scapy</strong> can craft fake ACK frames at L2. In <strong>TCP (which uses a similar concept)</strong>, ACK spoofing can desynchronize connections.
+    </div>
+
+    <div class="qa">
+      <strong>Q5.</strong> <span class="q">What is the main disadvantage of Stop-and-Wait ARQ?</span><br>
+      <span class="a">Low utilization on high-latency links. While waiting for ACK, the channel is idle. For satellite links (~500ms RTT), throughput drops to under 1% of capacity.</span>
+    </div>
+    <div class="qa">
+      <strong>Q6.</strong> <span class="q">Why does Stop-and-Wait ARQ need only 2 sequence numbers?</span><br>
+      <span class="a">Because only one frame is in flight at a time. Sequence number 0 and 1 are enough to distinguish between current and retransmitted frames (to handle duplicate detection at receiver).</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/SUtq8bS5hRk" target="_blank">&#9654; Elementary Protocols (Neso Academy)</a>
+    <a class="video-link hindi" href="https://youtu.be/CzLcBdOpS0w" target="_blank">&#9654; Stop-and-Wait ARQ Hindi (Gate Smashers)</a>
+    <a class="video-link" href="https://youtu.be/sJ5Vn2og50M" target="_blank">&#9654; Stop-and-Wait Protocol Demo</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> Simplex (no flow/error control) → Stop-and-Wait (flow control via ACK wait) → Stop-and-Wait ARQ (flow + error control via seq numbers + timers). Main limitation: poor efficiency on high-latency paths.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 4: Sliding Window Protocols -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">4</span> Sliding Window Protocols — Go-Back-N &amp; Selective Repeat</h2>
+
+    <p>To overcome Stop-and-Wait's inefficiency, <strong>sliding window</strong> allows the sender to transmit multiple frames before waiting for ACKs. The sender maintains a <strong>window</strong> of frames that can be sent without ACK. As ACKs arrive, the window "slides" forward.</p>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/c/c5/Sliding_window_protocol.svg" alt="Sliding window protocol diagram showing sender and receiver windows" loading="lazy">
+      <div class="caption">Fig 3: Sliding Window Protocol — sender window and receiver window advance as ACKs arrive (Source: Wikimedia Commons)</div>
+    </div>
+
+    <h3>4.1 Go-Back-N (GBN) Protocol</h3>
+    <p><strong>Sender:</strong> Can send up to N frames without ACK. Timer runs for the oldest unACKed frame. If timer expires, <strong>retransmit ALL frames from that point onward</strong>.</p>
+    <p><strong>Receiver:</strong> Only accepts frames in order. Discards out-of-order frames (doesn't buffer them).</p>
+    <table>
+      <tr><th>Feature</th><th>Go-Back-N</th></tr>
+      <tr><td><strong>Window size (sender)</strong></td><td>1 &lt; W<sub>s</sub> &le; 2<sup>n</sup> &minus; 1</td></tr>
+      <tr><td><strong>Window size (receiver)</strong></td><td>Always 1</td></tr>
+      <tr><td><strong>Receiver buffer</strong></td><td>None — discards out-of-order frames</td></tr>
+      <tr><td><strong>Retransmission on loss</strong></td><td>Retransmits ALL from lost frame onward</td></tr>
+      <tr><td><strong>Bandwidth usage on error</strong></td><td>High (wasteful — many good frames retransmitted)</td></tr>
+    </table>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/3/3d/Go_back_N_ARPQ.png" alt="Go-Back-N ARQ diagram showing retransmission of all frames after a lost frame" loading="lazy">
+      <div class="caption">Fig 4: Go-Back-N ARQ — Frame 2 is lost, sender retransmits frames 2, 3, 4 (Source: Wikimedia Commons)</div>
+    </div>
+
+    <h3>4.2 Selective Repeat (SR) Protocol</h3>
+    <p><strong>Sender:</strong> Same as GBN but only retransmits the specific lost/corrupted frame.</p>
+    <p><strong>Receiver:</strong> Accepts and buffers out-of-order frames. When the missing frame arrives, deliver all buffered frames in order.</p>
+    <table>
+      <tr><th>Feature</th><th>Selective Repeat</th></tr>
+      <tr><td><strong>Window size (sender)</strong></td><td>W<sub>s</sub> &le; 2<sup>n-1</sup></td></tr>
+      <tr><td><strong>Window size (receiver)</strong></td><td>Same as sender</td></tr>
+      <tr><td><strong>Receiver buffer</strong></td><td>Yes — buffers out-of-order frames</td></tr>
+      <tr><td><strong>Retransmission on loss</strong></td><td>Only the lost frame</td></tr>
+      <tr><td><strong>Bandwidth usage on error</strong></td><td>Efficient (no wasted retransmissions)</td></tr>
+      <tr><td><strong>Complexity</strong></td><td>Higher — needs more buffer + logic</td></tr>
+    </table>
+
+    <h3>4.3 Comparison</h3>
+    <table>
+      <tr><th>Aspect</th><th>Stop-and-Wait</th><th>Go-Back-N</th><th>Selective Repeat</th></tr>
+      <tr><td>Window size</td><td>1</td><td>N (up to 2<sup>n</sup>&minus;1)</td><td>N (up to 2<sup>n-1</sup>)</td></tr>
+      <tr><td>Receiver buffer</td><td>None</td><td>None</td><td>Yes</td></tr>
+      <tr><td>Retransmission</td><td>1 frame</td><td>N frames</td><td>1 frame</td></tr>
+      <tr><td>Channel utilization</td><td>Very low</td><td>High (good channel)</td><td>High (all channels)</td></tr>
+      <tr><td>Complexity</td><td>Lowest</td><td>Medium</td><td>Highest</td></tr>
+    </table>
+
+    <div class="example">
+      <strong>Analogy — Teacher Collecting Answer Sheets:</strong> Stop-and-Wait = call one student, wait for sheet, repeat. Go-Back-N = collect 5 sheets, if sheet 3 is missing, ask ALL 5 students to resubmit. Selective Repeat = collect 5 sheets, if sheet 3 is missing, only ask student #3 to resubmit.
+    </div>
+
+    <div class="hack">
+      <strong>Hacker's View — Window Manipulation:</strong> In TCP (which uses a sliding window variant), an attacker who can spoof ACKs can <strong>advertise a zero window</strong> — effectively freezing the sender. This is call a <strong>Zero Window Attack</strong>. Conversely, inflating the window can flood the victim's buffer. In L2 sliding window protocols (like HDLC), <strong>sequence number prediction</strong> allows crafting fake frames that get accepted.
+    </div>
+
+    <div class="qa">
+      <strong>Q7.</strong> <span class="q">What is the key advantage of sliding window over Stop-and-Wait?</span><br>
+      <span class="a">Higher channel utilization. Multiple frames are in transit simultaneously instead of sending one and waiting.</span>
+    </div>
+    <div class="qa">
+      <strong>Q8.</strong> <span class="q">When is Go-Back-N preferred over Selective Repeat?</span><br>
+      <span class="a">When the channel error rate is very low. GBN is simpler (no receiver buffering). SR is preferred on noisy channels (e.g., wireless) where retransmitting many frames wastes bandwidth.</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/BRi9FrzldAs" target="_blank">&#9654; Sliding Window (Neso Academy)</a>
+    <a class="video-link hindi" href="https://youtu.be/CzLcBdOpS0w" target="_blank">&#9654; GBN &amp; SR in Hindi (Gate Smashers)</a>
+    <a class="video-link" href="https://youtu.be/Ah4pBKjImSY" target="_blank">&#9654; Selective Repeat Explained</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> Sliding window allows multiple unACKed frames. Go-Back-N retransmits all from lost frame (simple, wasteful). Selective Repeat retransmits only lost frame (efficient, complex). Window sizes differ: GBN max = 2<sup>n</sup>&minus;1, SR max = 2<sup>n-1</sup>.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 5: MAC Sublayer — Channel Allocation & Multiple Access -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">5</span> Medium Access Control (MAC) Sublayer</h2>
+
+    <p>The <strong>MAC sublayer</strong> (lower sublayer of DLL) controls which device gets to transmit on a shared medium at any given time. This is called <strong>Channel Allocation</strong>.</p>
+
+    <h3>5.1 Channel Allocation Problem</h3>
+    <p>When multiple stations share a single channel (e.g., Wi-Fi, old Ethernet), we need rules to decide who talks when. Two approaches:</p>
+    <table>
+      <tr><th>Approach</th><th>Method</th><th>Example</th></tr>
+      <tr><td><strong>Static (Fixed) Allocation</strong></td><td>Pre-assign channel: FDM (different frequencies), TDM (time slots), WDM (wavelengths)</td><td>FM radio (FDM), telephone (TDM)</td></tr>
+      <tr><td><strong>Dynamic Allocation</strong></td><td>On-demand: contention-based (random access) or collision-free</td><td>Ethernet, Wi-Fi</td></tr>
+    </table>
+
+    <div class="highlight">
+      <strong>Key insight:</strong> Static allocation wastes bandwidth when stations are idle. Dynamic allocation adapts to demand but has overhead for coordinating access.
+    </div>
+
+    <h3>5.2 Multiple Access Protocols — ALOHA</h3>
+    <p><strong>ALOHA</strong> was developed at the University of Hawaii in 1970 to connect islands via radio. Two versions:</p>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/4/45/ALOHA_Network.svg" alt="ALOHA network topology showing stations communicating via radio" loading="lazy">
+      <div class="caption">Fig 5: ALOHA Network — stations share a single radio channel; collisions occur when two transmit at once (Source: Wikimedia Commons)</div>
+    </div>
+
+    <table>
+      <tr><th>Property</th><th>Pure ALOHA</th><th>Slotted ALOHA</th></tr>
+      <tr><td><strong>Transmit anytime?</strong></td><td>Yes — whenever station has data</td><td>Only at slot boundaries</td></tr>
+      <tr><td><strong>Vulnerable period</strong></td><td>2 &times; frame time</td><td>1 &times; frame time</td></tr>
+      <tr><td><strong>Maximum throughput</strong></td><td>18.4% (1/2e)</td><td>36.8% (1/e)</td></tr>
+      <tr><td><strong>Collision handling</strong></td><td>Wait random time, retry</td><td>Wait random slots, retry</td></tr>
+      <tr><td><strong>Real use</strong></td><td>Satellite, early random access</td><td>GSM control channels</td></tr>
+    </table>
+
+    <h3>5.3 Carrier Sense Multiple Access (CSMA)</h3>
+    <p>CSMA improves on ALOHA by <strong>listening before talking</strong> (Carrier Sense). Three variants:</p>
+    <table>
+      <tr><th>Protocol</th><th>Behavior</th><th>Collision?</th><th>Used In</th></tr>
+      <tr><td><strong>1-Persistent CSMA</strong></td><td>Listen: if idle, transmit immediately. If busy, keep listening and transmit as soon as idle.</td><td>High (collisions when multiple wait)</td><td>Ethernet</td></tr>
+      <tr><td><strong>Non-Persistent CSMA</strong></td><td>Listen: if idle, transmit. If busy, wait a random time, then check again.</td><td>Lower (random backoff reduces collisions)</td><td>Some WSN protocols</td></tr>
+      <tr><td><strong>p-Persistent CSMA</strong></td><td>For slotted channels. If idle, transmit with probability p; defer to next slot with probability 1-p.</td><td>Controlled by p</td><td>802.11 (Wi-Fi)</td></tr>
+    </table>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/1/1c/CSMA_CD.svg" alt="CSMA/CD — carrier sense multiple access with collision detection" loading="lazy">
+      <div class="caption">Fig 6: CSMA/CD — station listens while transmitting; detects collision and backs off (Source: Wikimedia Commons)</div>
+    </div>
+
+    <h4>CSMA/CD (Collision Detection)</h4>
+    <p>Used in classic Ethernet. The station listens to the channel while transmitting. If it detects a collision, it stops immediately and sends a <strong>jam signal</strong>, then backs off using <strong>binary exponential backoff</strong>:</p>
+    <ul>
+      <li>After 1st collision: wait random (0 or 1) slot times</li>
+      <li>After 2nd collision: wait random (0, 1, 2, 3)</li>
+      <li>After kth collision: wait random (0 to 2<sup>k</sup>&minus;1), up to 1023 slots</li>
+      <li>After 16 collisions: give up (report error to higher layer)</li>
+    </ul>
+
+    <div class="example">
+      <strong>Analogy — Classroom Discussion:</strong> ALOHA = everyone blurts out whenever they want (total chaos). CSMA = raise hand, see if teacher is already talking, then speak. CSMA/CD = if two people start talking at the same time, both stop, wait a random time, and try again.
+    </div>
+
+    <div class="hack">
+      <strong>Hacker's View — MAC Spoofing &amp; Collision Exploits:</strong> Attackers use <strong>MAC address spoofing</strong> to bypass MAC filters. Tools: <strong>macchanger</strong> (Linux), <strong>SMAC</strong> (Windows). In ALOHA-based satellite systems, attackers can <strong>intentionally cause collisions</strong> to create a DoS condition. <strong>CSMA/CD starvation attacks</strong> involve sending jamming signals to make legitimate stations keep backing off forever.
+    </div>
+
+    <div class="qa">
+      <strong>Q9.</strong> <span class="q">Why is Slotted ALOHA more efficient than Pure ALOHA?</span><br>
+      <span class="a">In Slotted ALOHA, stations only transmit at slot boundaries, reducing the vulnerable period from 2 to 1 frame time. Throughput doubles from 18.4% to 36.8%.</span>
+    </div>
+    <div class="qa">
+      <strong>Q10.</strong> <span class="q">What is binary exponential backoff in CSMA/CD?</span><br>
+      <span class="a">After each collision, the station doubles the range of random wait times before retrying. This reduces collision probability on retry and stabilizes the network under load.</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/YG3B7GhrCcw" target="_blank">&#9654; ALOHA Protocol (Neso Academy)</a>
+    <a class="video-link hindi" href="https://youtu.be/Z8v3b8y1gvE" target="_blank">&#9654; ALOHA &amp; CSMA in Hindi (Gate Smashers)</a>
+    <a class="video-link" href="https://youtu.be/iq3qNtMAxjU" target="_blank">&#9654; CSMA/CD Explained (PowerCert)</a>
+    <a class="video-link hindi" href="https://youtu.be/SZhF7op1W5o" target="_blank">&#9654; CSMA Variants Hindi (KnowledgeGATE)</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> MAC sublayer solves "who gets to talk." ALOHA (random, low throughput) &rarr; CSMA (listen before talk) &rarr; CSMA/CD (collision detection + backoff). Slotted ALOHA doubles throughput vs Pure ALOHA. 1-Persistent CSMA is used in Ethernet.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 6: Collision-Free Protocols & IEEE 802.X Standards -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">6</span> Collision-Free Protocols &amp; IEEE 802.X Standards</h2>
+
+    <h3>6.1 Collision-Free Protocols</h3>
+    <p>In contention-based protocols (ALOHA, CSMA), collisions are possible. Collision-free protocols eliminate collisions entirely:</p>
+
+    <table>
+      <tr><th>Protocol</th><th>How It Works</th><th>Key Feature</th></tr>
+      <tr><td><strong>Bit-Map Protocol (Reservation)</strong></td><td>N contention slots, one per station. Station sets "its" bit to 1 if it wants to transmit. Then stations transmit in order.</td><td>Fair, no collisions, but overhead of N bits per cycle</td></tr>
+      <tr><td><strong>Token Passing (Token Ring / Token Bus)</strong></td><td>A special frame (token) circulates. Only the station holding the token can transmit.</td><td>No collisions, deterministic delay. Used in Token Ring (IEEE 802.5)</td></tr>
+      <tr><td><strong>Binary Countdown</strong></td><td>Stations compete by sending their address bits in parallel. Higher address wins.</td><td>Fast arbitration, no collisions. Used in some backplane buses.</td></tr>
+    </table>
+
+    <div class="highlight">
+      <strong>Key tradeoff:</strong> Contention-based (CSMA/CD) = simple, good under low load, poor under high load (collisions spike). Collision-free (Token) = complex, constant delay, good under high load, but has token management overhead.
+    </div>
+
+    <h3>6.2 IEEE 802.X Standards</h3>
+    <p>The <strong>IEEE 802</strong> committee defines LAN/MAN standards. The Data Link Layer is split into two sublayers:</p>
+    <ul>
+      <li><strong>MAC (Medium Access Control)</strong> — Addressing, channel access</li>
+      <li><strong>LLC (Logical Link Control)</strong> — Multiplexing, flow/error control (IEEE 802.2)</li>
+    </ul>
+
+    <table>
+      <tr><th>Standard</th><th>Name</th><th>Description</th></tr>
+      <tr><td><strong>802.1</strong></td><td>Bridging &amp; Management</td><td>VLANs (802.1Q), Spanning Tree (802.1D), Link Aggregation (802.1AX)</td></tr>
+      <tr><td><strong>802.2</strong></td><td>Logical Link Control (LLC)</td><td>Upper sublayer of DLL — SAP addressing, service interface</td></tr>
+      <tr><td><strong>802.3</strong></td><td>Ethernet</td><td>CSMA/CD (wired). The dominant LAN technology. Speeds: 10 Mbps to 400 Gbps+</td></tr>
+      <tr><td><strong>802.5</strong></td><td>Token Ring</td><td>Token-passing ring network (IBM, now obsolete)</td></tr>
+      <tr><td><strong>802.11</strong></td><td>Wi-Fi</td><td>Wireless LAN — CSMA/CA (Collision Avoidance). 802.11a/b/g/n/ac/ax/be</td></tr>
+      <tr><td><strong>802.15</strong></td><td>Bluetooth / WPAN</td><td>Wireless Personal Area Networks — Bluetooth (802.15.1), Zigbee (802.15.4)</td></tr>
+      <tr><td><strong>802.16</strong></td><td>WiMAX</td><td>Broadband Wireless MAN — metropolitan area wireless</td></tr>
+      <tr><td><strong>802.1X</strong></td><td>Port-Based Access Control</td><td>Authentication for wired/wireless (EAP over LAN)</td></tr>
+    </table>
+
+    <h4>Ethernet Frame Format (IEEE 802.3)</h4>
+    <table>
+      <tr><th>Field</th><th>Size</th><th>Purpose</th></tr>
+      <tr><td>Preamble</td><td>7 bytes</td><td>Synchronization</td></tr>
+      <tr><td>SFD</td><td>1 byte</td><td>Start Frame Delimiter (10101011)</td></tr>
+      <tr><td>Destination MAC</td><td>6 bytes</td><td>Receiver's MAC address</td></tr>
+      <tr><td>Source MAC</td><td>6 bytes</td><td>Sender's MAC address</td></tr>
+      <tr><td>EtherType / Length</td><td>2 bytes</td><td>Protocol type (e.g., 0x0800 = IPv4) or frame length</td></tr>
+      <tr><td>Payload</td><td>46-1500 bytes</td><td>Data from upper layers</td></tr>
+      <tr><td>CRC-32 (FCS)</td><td>4 bytes</td><td>Frame Check Sequence — error detection</td></tr>
+    </table>
+
+    <div class="example">
+      <strong>Analogy — Road Traffic:</strong> CSMA/CD = cars at an intersection without traffic lights — first come, first served but collisions happen. Token Ring = roundabout with one car at a time. IEEE 802.3 Ethernet = the standard road rules that 99% of the world uses. 802.11 Wi-Fi = wireless version where cars announce before turning.
+    </div>
+
+    <div class="hack">
+      <strong>Hacker's View — 802.11 Attacks:</strong> Wi-Fi (802.11) is the most attacked MAC protocol. <strong>Deauthentication attack</strong> sends forged deauth frames to disconnect clients (aircrack-ng). <strong>Evil Twin</strong> sets up a rogue AP with same SSID. <strong>WPA2 KRACK</strong> exploited the 4-way handshake to decrypt traffic. <strong>MAC flooding</strong> on Ethernet switches bypasses VLAN segmentation. <strong>802.1X</strong> can be bypassed with <strong>EAP relay attacks</strong> (hostapd-wpe).
+    </div>
+
+    <div class="qa">
+      <strong>Q11.</strong> <span class="q">What is the difference between CSMA/CD and CSMA/CA?</span><br>
+      <span class="a">CSMA/CD (wired Ethernet): detects collisions after they happen. CSMA/CA (Wi-Fi): avoids collisions by using RTS/CTS handshake and random backoff. CA is used because wireless stations cannot reliably detect collisions while transmitting.</span>
+    </div>
+    <div class="qa">
+      <strong>Q12.</strong> <span class="q">What does IEEE 802.3 and 802.11 refer to?</span><br>
+      <span class="a">802.3 = Ethernet (CSMA/CD, wired LAN). 802.11 = Wi-Fi (CSMA/CA, wireless LAN). Both define MAC and Physical layers.</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/5_x1rLKy0l4" target="_blank">&#9654; IEEE 802 Standards (Neso Academy)</a>
+    <a class="video-link hindi" href="https://youtu.be/XxLz62cRVBw" target="_blank">&#9654; IEEE 802.3 &amp; 802.11 in Hindi (Gate Smashers)</a>
+    <a class="video-link" href="https://youtu.be/83O9AHF-GEQ" target="_blank">&#9654; Collision-Free Protocols Explained</a>
+    <a class="video-link hindi" href="https://youtu.be/7-6nmnA6h9s" target="_blank">&#9654; Wi-Fi Hacking Demo (Hindi)</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> Collision-free protocols (Token Ring, Bit-Map) eliminate collisions at the cost of overhead. IEEE 802.3 (Ethernet) dominates wired LANs with CSMA/CD. IEEE 802.11 (Wi-Fi) dominates wireless with CSMA/CA. LLC sublayer (802.2) sits above MAC, providing service to Network Layer.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- APPLICATIONS SECTION -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">&#9733;</span> Real-World Applications of Data Link Layer Protocols</h2>
+
+    <table>
+      <tr><th>Protocol / Concept</th><th>Real-World Application</th></tr>
+      <tr><td><strong>CRC-32</strong></td><td>Ethernet frames, ZIP archives, PNG images, MPEG video streams — every digital file uses CRC to verify integrity</td></tr>
+      <tr><td><strong>Hamming Code</strong></td><td>ECC Memory (RAM), satellite communication, deep-space probes (Voyager), NAND flash storage</td></tr>
+      <tr><td><strong>Parity Check</strong></td><td>Serial communication (RS-232), UART, RAID 5 disk arrays</td></tr>
+      <tr><td><strong>Checksum</strong></td><td>TCP, UDP, IP headers — every Internet packet has a checksum</td></tr>
+      <tr><td><strong>Stop-and-Wait ARQ</strong></td><td>Bluetooth (baseband layer), RFID, simple sensor networks</td></tr>
+      <tr><td><strong>Sliding Window (GBN/SR)</strong></td><td>TCP (transport layer uses sliding window concept), HDLC in WAN links, PPP</td></tr>
+      <tr><td><strong>ALOHA</strong></td><td>Satellite networks, RFID anti-collision (EPC Gen2), LoRaWAN</td></tr>
+      <tr><td><strong>CSMA/CD</strong></td><td>Classic Ethernet (legacy — modern switched Ethernet does not use CD)</td></tr>
+      <tr><td><strong>CSMA/CA</strong></td><td>Wi-Fi (802.11), Zigbee (802.15.4) — every wireless device uses this</td></tr>
+      <tr><td><strong>IEEE 802.1Q (VLAN)</strong></td><td>Enterprise network segmentation — separates departments without separate hardware</td></tr>
+      <tr><td><strong>IEEE 802.1X</strong></td><td>Wi-Fi Enterprise authentication (WPA2-Enterprise), wired network port security</td></tr>
+      <tr><td><strong>Token Ring</strong></td><td>Legacy IBM networks (still in some industrial SCADA systems)</td></tr>
+    </table>
+
+    <div class="hack">
+      <strong>Hacker's View — Application Layer Exploits using DLL Concepts:</strong> <strong>VLAN hopping</strong> exploits 802.1Q to access other VLANs. <strong>MAC flooding</strong> makes switches fail open. <strong>WPA2 KRACK</strong> hit 802.11's 4-way handshake. <strong>EAP Relay (802.1X)</strong> — relay authentication packets to gain network access. Every DLL standard has attack tools developed within weeks of release.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TRICKS TO REMEMBER -->
+  <!-- ============================================================ -->
+  <div class="section" style="background: linear-gradient(135deg, #0f172a, #0a2a1a); border-color: #22c55e;">
+    <h2><span class="num">&#x1F9E0;</span> Tricks to Remember (Mnemonics)</h2>
+
+    <div class="trick-box">
+      <strong>1. CRC Computation Steps:</strong> "Append, Divide, XOR, Append, Check"<br>
+      <strong>A</strong>ppend r zeros &rarr; <strong>D</strong>ivide by generator &rarr; <strong>X</strong>OR to get remainder &rarr; <strong>A</strong>ppend remainder &rarr; <strong>C</strong>heck at receiver.
+    </div>
+
+    <div class="trick-box">
+      <strong>2. Hamming Code Parity Positions:</strong> "P1, P2, P4, P8 — Powers of Two are the Clues"<br>
+      Parity bits occupy positions that are powers of 2 (1, 2, 4, 8, 16...). Each parity bit checks specific positions based on binary representation.
+    </div>
+
+    <div class="trick-box">
+      <strong>3. Sliding Window Comparison:</strong> "GBN Goofs Big (retransmits ALL), SR Selects the Right (only lost one)"<br>
+      <strong>G</strong>o-<strong>B</strong>ack-<strong>N</strong> = retransmit N frames (wasteful but simple). <strong>S</strong>elective <strong>R</strong>epeat = retransmit only the lost frame (efficient but complex).
+    </div>
+
+    <div class="trick-box">
+      <strong>4. ALOHA Throughput:</strong> "Pure 18, Slotted 37 — Double the Throughput, Double the Heaven"<br>
+      Pure ALOHA max = 1/2e &asymp; 18.4%. Slotted ALOHA max = 1/e &asymp; 36.8%. Slotting doubles efficiency.
+    </div>
+
+    <div class="trick-box">
+      <strong>5. IEEE 802 Standards:</strong> "3 = Ethernet (wired), 11 = Wi-Fi (wireless), 15 = Personal (Bluetooth)"<br>
+      802.3 = 3 wires? Ethernet cable. 802.11 = 1+1 = wireless (2 radios). 802.15 = 1+5 = personal (PAN = 15m range).
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 10 ADVANCED VIVA QUESTIONS -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">&#9889;</span> Advanced Viva Questions (Teacher / Interview Level)</h2>
+
+    <div class="qa">
+      <strong>A1.</strong> <span class="q">"If a CRC remainder is non-zero at the receiver, can we be 100% sure an error exists? What about undetected errors?"</span><br>
+      <span class="a">Non-zero remainder = error detected with 100% certainty for any error burst of length &le; degree of polynomial. However, CRC has a probability (~2<sup>-r</sup>) of missing longer error bursts or specific patterns that are multiples of the generator polynomial. With CRC-32, undetected error probability is ~2 &times; 10<sup>-10</sup>.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A2.</strong> <span class="q">"Why can't Hamming code correct 2-bit errors with its standard construction? How would you extend it?"</span><br>
+      <span class="a">Standard Hamming code uses single parity per bit group — a 2-bit error flips two parities, giving a syndrome that points to a wrong bit or appears "correctable" but wrong. To correct 2-bit errors, use <strong>Hamming + extra overall parity</strong> (extended Hamming, SECDED — Single Error Correct, Double Error Detect), or use <strong>Reed-Solomon / BCH codes</strong>.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A3.</strong> <span class="q">"In Go-Back-N, maximum window size is 2<sup>n</sup>&minus;1, but in Selective Repeat it's 2<sup>n-1</sup>. Why the difference?"</span><br>
+      <span class="a">For GBN, if window exceeded 2<sup>n</sup>&minus;1, ACKs for all frames could be lost and the receiver couldn't distinguish a retransmission from a new frame. For SR, the receiver also has a window — limiting to 2<sup>n-1</sup> prevents seq number overlap between sender and receiver windows. Example: n=3 gives GBN max 7, SR max 4.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A4.</strong> <span class="q">"Explain how binary exponential backoff scales under high load. Why does it eventually fail?"</span><br>
+      <span class="a">After each collision, backoff range doubles. This spreads retransmissions over time, stabilizing the network. However, under extreme load (&gt;50% utilization), collision probability rises exponentially — the "Ethernet capture effect" can let one station dominate while others keep backing off. After 16 collisions, the frame is dropped entirely.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A5.</strong> <span class="q">"How does a switch learn MAC addresses? What happens during a CAM table overflow attack?"</span><br>
+      <span class="a">A switch learns by reading the source MAC of each incoming frame. It stores the MAC-port mapping in its CAM table. In a <strong>CAM overflow</strong> (macof tool), attacker floods thousands of fake MACs — the CAM table fills up and the switch reverts to hub mode (broadcasts all frames), letting the attacker sniff traffic.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A6.</strong> <span class="q">"What is the difference between bit stuffing and byte stuffing? Give real protocols using each."</span><br>
+      <span class="a"><strong>Bit stuffing:</strong> Insert a 0 after five consecutive 1s at bit level. Used in HDLC, USB, SDLC. <strong>Byte stuffing:</strong> Insert an escape byte before flag bytes in the payload. Used in PPP, SLIP. Bit stuffing is more efficient (no full byte overhead), byte stuffing is easier to implement in software.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A7.</strong> <span class="q">"Why does Ethernet have a minimum frame size of 64 bytes (46 bytes payload)?"</span><br>
+      <span class="a">The minimum frame size ensures that <strong>collision detection works</strong>. The round-trip time of the farthest station must be less than the transmission time of the minimum frame. If a frame is too short, a station could finish transmitting before detecting a collision from the far end. 64 bytes = 512 bits at 10 Mbps = 51.2 &mu;s RTT max for 2500m Ethernet.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A8.</strong> <span class="q">"In Wi-Fi (802.11), why is CSMA/CA used instead of CSMA/CD?"</span><br>
+      <span class="a">Wireless stations cannot simultaneously transmit and listen (half-duplex radio — the transmitted signal drowns out incoming signals). So collision detection is impossible. Instead, 802.11 uses <strong>Collision Avoidance</strong> with RTS/CTS (Request to Send / Clear to Send) handshake to reserve the medium before transmitting, plus random backoff.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A9.</strong> <span class="q">"What are the pros and cons of using a large window size in sliding window protocols?"</span><br>
+      <span class="a"><strong>Pros:</strong> Higher throughput on high-latency links (pipe stays full), better utilization. <strong>Cons:</strong> More buffer memory needed at both ends, larger retransmission cost on errors (especially GBN), sequence number space must be large enough to avoid wrap-around ambiguity. Optimal window = bandwidth &times; delay product.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A10.</strong> <span class="q">"How does VLAN tagging (802.1Q) work at the Data Link Layer? Can it be exploited?"</span><br>
+      <span class="a">802.1Q inserts a 4-byte VLAN tag between MAC source and EtherType fields. It identifies which VLAN the frame belongs to. <strong>Exploitation:</strong> <strong>VLAN hopping</strong> — double-tagging (QinQ) where attacker sends a frame with two VLAN tags — the first tag is stripped by the switch, the second tag gives access to another VLAN. Switches must strip outer tags carefully to prevent this.</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/VwN91x5i25g" target="_blank">&#9654; Top DLL Interview Questions</a>
+    <a class="video-link hindi" href="https://youtu.be/4D55Cmj2t-A" target="_blank">&#9654; DLL Advanced Hindi (Gate Smashers)</a>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- FINAL SUMMARY TABLE -->
+  <!-- ============================================================ -->
+  <div class="section" style="background: linear-gradient(135deg, #0f172a, #1e1b4b); border-color: #4338ca;">
+    <h2><span class="num">&#9733;</span> Unit 2 — Complete Summary Table</h2>
+
+    <table>
+      <tr><th>#</th><th>Topic</th><th>Key Takeaways</th></tr>
+      <tr><td>1</td><td><strong>DLL Design Issues</strong></td><td>Framing (byte/bit stuffing), Error Control (detect + ARQ), Flow Control (stop-and-wait / sliding window)</td></tr>
+      <tr><td>2</td><td><strong>Error Detection &amp; Correction</strong></td><td>Parity (weak), CRC-32 (strong, used in Ethernet), Checksum (TCP/IP), Hamming Code (1-bit correction, ECC memory)</td></tr>
+      <tr><td>3</td><td><strong>Elementary Protocols</strong></td><td>Simplex &rarr; Stop-and-Wait &rarr; Stop-and-Wait ARQ (seq numbers + timers + retransmission)</td></tr>
+      <tr><td>4</td><td><strong>Sliding Window</strong></td><td>GBN (retransmit all, simple), SR (retransmit one, efficient). Window max: GBN = 2<sup>n</sup>&minus;1, SR = 2<sup>n-1</sup></td></tr>
+      <tr><td>5</td><td><strong>MAC Sublayer</strong></td><td>Static (FDM/TDM) vs Dynamic (ALOHA, CSMA). Pure ALOHA 18%, Slotted ALOHA 37%, CSMA/CD with BEB</td></tr>
+      <tr><td>6</td><td><strong>Collision-Free &amp; IEEE 802</strong></td><td>Token Ring, Bit-Map. IEEE 802.3 (Ethernet), 802.11 (Wi-Fi), 802.15 (Bluetooth), 802.1Q (VLAN), 802.1X (Auth)</td></tr>
+    </table>
+
+    <div class="highlight" style="margin-top:16px;">
+      <strong>Real flow — You send a WhatsApp message:</strong> App creates data &rarr; TCP segments it &rarr; IP adds addresses &rarr; DLL frames it (Ethernet header + CRC-32) &rarr; Wi-Fi 802.11 uses CSMA/CA to access channel &rarr; frames travel through switches (learn MACs) &rarr; eventually to receiver. If a wireless frame is lost, 802.11 ACKs and retransmits. The entire DLL stack works silently to ensure your message arrives intact.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- QUICK RECAP TABLE -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">&#9889;</span> Quick Recap — One-Liners</h2>
+
+    <table>
+      <tr><th>Concept</th><th>One-Liner</th></tr>
+      <tr><td><strong>Framing</strong></td><td>Dividing bits into frames using delimiters (flag bytes, bit stuffing)</td></tr>
+      <tr><td><strong>CRC</strong></td><td>Polynomial division remainder appended to data; CRC-32 used in Ethernet</td></tr>
+      <tr><td><strong>Hamming Code</strong></td><td>Parity bits at power-of-2 positions correct single-bit errors</td></tr>
+      <tr><td><strong>Stop-and-Wait ARQ</strong></td><td>Send 1 frame, wait for ACK, retransmit on timeout</td></tr>
+      <tr><td><strong>Go-Back-N</strong></td><td>Send window of N frames; retransmit all from lost frame onward</td></tr>
+      <tr><td><strong>Selective Repeat</strong></td><td>Send window of N frames; retransmit only the lost frame</td></tr>
+      <tr><td><strong>Pure ALOHA</strong></td><td>Transmit anytime; max throughput 18.4%</td></tr>
+      <tr><td><strong>Slotted ALOHA</strong></td><td>Transmit at slot boundaries; max throughput 36.8%</td></tr>
+      <tr><td><strong>CSMA/CD</strong></td><td>Listen, transmit, detect collision, exponential backoff</td></tr>
+      <tr><td><strong>CSMA/CA</strong></td><td>Listen, RTS/CTS handshake, avoid collisions (Wi-Fi)</td></tr>
+      <tr><td><strong>Token Ring</strong></td><td>Only token holder transmits; no collisions</td></tr>
+      <tr><td><strong>IEEE 802.3</strong></td><td>Ethernet — dominant wired LAN standard</td></tr>
+      <tr><td><strong>IEEE 802.11</strong></td><td>Wi-Fi — dominant wireless LAN standard</td></tr>
+      <tr><td><strong>MAC Address</strong></td><td>48-bit unique hardware address burned into NIC</td></tr>
+      <tr><td><strong>Binary Exponential Backoff</strong></td><td>Double backoff range after each collision (CSMA/CD)</td></tr>
+    </table>
+  </div>
+
+  <div style="text-align:center; padding:20px; color:#475569; font-size:13px;">
+    End of Unit 2 — Data Link Layer | References: Tanenbaum (5th Ed), Forouzan (5th Ed), Kurose &amp; Ross (6th Ed) | IT3501 Computer Networks — B.Tech IT Semester 5
+  </div>
+</div>
+
+</body>
+</html>

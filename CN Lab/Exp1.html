@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment 01 — Campus Network Survey</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #e2e8f0; line-height: 1.7; min-height: 100vh;
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 40px 24px 80px; }
+  .header {
+    text-align: center; padding: 48px 0 32px;
+    border-bottom: 1px solid #334155; margin-bottom: 40px;
+  }
+  .header h1 {
+    font-size: 28px; font-weight: 800;
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .header p { color: #94a3b8; margin-top: 8px; }
+  .header .badge {
+    display: inline-block; background: #1e40af; color: #93c5fd;
+    padding: 4px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-top: 12px;
+  }
+  .section {
+    background: #1e293b; border: 1px solid #334155;
+    border-radius: 16px; padding: 32px; margin-bottom: 28px;
+    transition: box-shadow 0.2s;
+  }
+  .section:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+  .section h2 {
+    font-size: 22px; font-weight: 700; color: #60a5fa;
+    margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+  }
+  .section h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; background: #1e40af; border-radius: 8px;
+    font-size: 14px; color: #fff; flex-shrink: 0;
+  }
+  .section h3 {
+    font-size: 17px; font-weight: 600; color: #c7d2fe;
+    margin: 20px 0 10px;
+  }
+  .section h4 { font-size: 15px; font-weight: 600; color: #a5b4fc; margin: 14px 0 6px; }
+  .section p { color: #cbd5e1; margin-bottom: 10px; }
+  .section ul, .section ol { color: #cbd5e1; margin: 8px 0 12px 20px; }
+  .section li { margin: 4px 0; }
+  table {
+    width: 100%; border-collapse: collapse; margin: 14px 0;
+    border-radius: 10px; overflow: hidden; font-size: 14px;
+  }
+  th { background: #1e40af; color: #bfdbfe; font-weight: 600; padding: 10px 14px; text-align: left; }
+  td { padding: 9px 14px; border-bottom: 1px solid #334155; color: #cbd5e1; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #1a2a42; }
+  tr:nth-child(even) td { background: #1a2538; }
+  .example {
+    background: linear-gradient(135deg, #0f2e1a, #0a1f12);
+    border-left: 4px solid #22c55e; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .example strong { color: #86efac; }
+  .highlight {
+    background: linear-gradient(135deg, #2e1f0a, #1f1508);
+    border-left: 4px solid #f59e0b; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .highlight strong { color: #fcd34d; }
+  .hack {
+    background: linear-gradient(135deg, #2a0f0f, #1a0808);
+    border-left: 4px solid #ef4444; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .hack strong { color: #fca5a5; }
+  .qa {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-left: 4px solid #818cf8; padding: 14px 18px;
+    border-radius: 0 10px 10px 0; margin: 10px 0;
+  }
+  .qa strong { color: #a5b4fc; }
+  .qa .q { color: #fbbf24; font-weight: 600; }
+  .qa .a { color: #86efac; }
+  .trick-box {
+    background: linear-gradient(135deg, #1e1b4b, #172554);
+    border: 1px solid #4338ca; padding: 16px 20px;
+    border-radius: 10px; margin: 14px 0;
+  }
+  .trick-box strong { color: #a5b4fc; }
+  .trick-box ul { margin: 6px 0 0 16px; }
+  .trick-box li { color: #c7d2fe; }
+  .app-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px; margin: 14px 0;
+  }
+  .app-card {
+    background: #1a2538; border: 1px solid #334155;
+    border-radius: 10px; padding: 14px; text-align: center;
+  }
+  .app-card strong { color: #60a5fa; display: block; margin-bottom: 4px; }
+  .app-card span { color: #94a3b8; font-size: 13px; }
+
+  @media (max-width: 600px) {
+    .container { padding: 16px; }
+    .section { padding: 20px; }
+    table { font-size: 12px; }
+    th, td { padding: 6px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>Experiment 01: Survey of Campus-wide Networking &amp; Components</h1>
+    <p>Computer Networks Lab — B.Tech / BCA / MCA</p>
+    <span class="badge">&#x1F4E1; Experiment No. 01</span>
+  </div>
+
+  <!-- ============ TITLE ============ -->
+  <div class="section">
+    <h2><span class="num">T</span> Title</h2>
+    <p>Survey of Campus-wide Networking and Components in the Working Organization and Suggest Any One Improvement</p>
+  </div>
+
+  <!-- ============ THEORY ============ -->
+  <div class="section">
+    <h2><span class="num">1</span> Theory</h2>
+    <p>A <strong>Campus-wide Network (CWN)</strong> is a network infrastructure that interconnects multiple buildings and departments within a single campus or organizational premises.</p>
+    <h3>Typical Components Include:</h3>
+    <table>
+      <tr><th>Component</th><th>Description</th></tr>
+      <tr><td><strong>Core Switches &amp; Distribution Switches</strong></td><td>Handle high-speed data transfer between buildings and major network segments.</td></tr>
+      <tr><td><strong>Access Points (APs)</strong></td><td>Provide wireless connectivity for end-users.</td></tr>
+      <tr><td><strong>Routers</strong></td><td>Manage communication between the campus network and the internet or other external networks.</td></tr>
+      <tr><td><strong>Servers</strong></td><td>Host services like email, databases, intranet, and applications.</td></tr>
+      <tr><td><strong>Firewalls</strong></td><td>Protect against unauthorized access and threats.</td></tr>
+      <tr><td><strong>Cabling (Fiber Optic / Ethernet)</strong></td><td>Transmit data between network devices.</td></tr>
+      <tr><td><strong>Network Management Tools</strong></td><td>Monitor and troubleshoot network performance.</td></tr>
+    </table>
+
+    <h3>Applications of Campus-wide Network</h3>
+    <div class="app-grid">
+      <div class="app-card"><strong>Centralized Services</strong><span>Email, file sharing, printing from anywhere</span></div>
+      <div class="app-card"><strong>E-Learning</strong><span>Online classes, digital library access</span></div>
+      <div class="app-card"><strong>Security</strong><span>CCTV surveillance, access control</span></div>
+      <div class="app-card"><strong>Administration</strong><span>ERP, attendance, fee management</span></div>
+      <div class="app-card"><strong>Research</strong><span>High-speed access to cloud/lab resources</span></div>
+      <div class="app-card"><strong>Communication</strong><span>VoIP, intercom, video conferencing</span></div>
+    </div>
+  </div>
+
+  <!-- ============ PROCEDURE ============ -->
+  <div class="section">
+    <h2><span class="num">2</span> Procedure</h2>
+    <ol>
+      <li>Obtain permission from the IT/network administrator to conduct the survey.</li>
+      <li>Visit various locations in the campus to observe networking components.</li>
+      <li>Record the type, model, and placement of networking devices (switches, routers, APs, servers).</li>
+      <li>Identify the cabling types and note their connections between buildings.</li>
+      <li>Study the network topology (Star, Mesh, Hybrid, etc.).</li>
+      <li>Collect information on bandwidth availability, redundancy features, and security measures.</li>
+      <li>Draw a network diagram based on your observations.</li>
+      <li>Note strengths and limitations of the current setup.</li>
+      <li>Suggest one improvement with reasoning.</li>
+    </ol>
+  </div>
+
+  <!-- ============ OBSERVATIONS ============ -->
+  <div class="section">
+    <h2><span class="num">3</span> Observations Table</h2>
+    <table>
+      <tr><th>Component</th><th>Model/Type</th><th>Function</th><th>Location</th><th>Remarks</th></tr>
+      <tr>
+        <td><strong>Core Switch</strong></td>
+        <td>Cisco Catalyst 9500</td>
+        <td>High-speed backbone switching</td>
+        <td>Server Room</td>
+        <td>Good redundancy</td>
+      </tr>
+      <tr>
+        <td><strong>Wireless Access Point</strong></td>
+        <td>Aruba AP-515</td>
+        <td>Wi-Fi coverage for students/faculty</td>
+        <td>Labs / Classrooms</td>
+        <td>Signal drops in far corners</td>
+      </tr>
+      <tr>
+        <td><strong>Router</strong></td>
+        <td>Cisco ISR 4000</td>
+        <td>Internet and WAN routing</td>
+        <td>Network Room</td>
+        <td>Stable performance</td>
+      </tr>
+      <tr>
+        <td><strong>Firewall</strong></td>
+        <td>FortiGate 200E</td>
+        <td>Security against threats</td>
+        <td>Server Room</td>
+        <td>Updated regularly</td>
+      </tr>
+      <tr>
+        <td><strong>Cabling</strong></td>
+        <td>Fiber Optic</td>
+        <td>Building interconnection</td>
+        <td>Underground ducts</td>
+        <td>No visible damage</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ============ RESULT ============ -->
+  <div class="section">
+    <h2><span class="num">4</span> Result</h2>
+    <div class="example">
+      The survey successfully identified all major networking components, their placement, and roles in the organization's campus-wide network.
+    </div>
+  </div>
+
+  <!-- ============ CONCLUSION ============ -->
+  <div class="section">
+    <h2><span class="num">5</span> Conclusion</h2>
+    <div class="highlight">
+      The organization's campus-wide network is well-structured with high-speed backbone connections and reliable security. The recommended improvement will enhance wireless network coverage and ensure consistent service quality for all users.
+    </div>
+  </div>
+
+  <!-- ============ SUGGESTED IMPROVEMENT ============ -->
+  <div class="section">
+    <h2><span class="num">6</span> Suggested Improvement</h2>
+    <div class="hack">
+      <strong>Problem Identified:</strong> Aruba AP-515 signal drops in far corners of labs/classrooms.<br><br>
+      <strong>Proposed Solution:</strong> Deploy <strong>2 additional Aruba AP-515 units</strong> in the weak-signal zones (far corners) and enable <strong>mesh clustering</strong> between all APs. Configure <strong>band steering</strong> to push 5 GHz capable devices off the congested 2.4 GHz band for better throughput.<br><br>
+      <strong>Estimated Cost:</strong> ~$1,500–$2,000<br><br>
+      <strong>Reasoning:</strong> Adding APs eliminates dead zones without running new cabling (mesh uses wireless backhaul). Band steering balances load across frequencies. This ensures consistent connectivity for all users across the campus.
+    </div>
+  </div>
+
+  <!-- ============ Q&A ============ -->
+  <div class="section">
+    <h2><span class="num">&#10067;</span> Viva Questions &amp; Answers</h2>
+
+    <div class="qa">
+      <strong>Q1.</strong> <span class="q">What is a Campus-wide Network (CWN)?</span><br>
+      <span class="a">A CWN is a private network that interconnects multiple buildings within a campus (college, company, hospital). It typically uses fiber optic backbone + switches + APs + routers + firewalls.</span>
+    </div>
+    <div class="qa">
+      <strong>Q2.</strong> <span class="q">What are the key components of a campus network?</span><br>
+      <span class="a">Core/distribution switches, access points, routers, servers, firewalls, cabling (fiber/ethernet), and network management tools.</span>
+    </div>
+    <div class="qa">
+      <strong>Q3.</strong> <span class="q">Why is a core switch used instead of a normal switch?</span><br>
+      <span class="a">Core switches are more powerful — higher throughput, more ports, support for redundancy (stacking), faster forwarding (hardware-based), and features like VLAN routing, QoS, and link aggregation.</span>
+    </div>
+    <div class="qa">
+      <strong>Q4.</strong> <span class="q">What topology is commonly used in campus networks?</span><br>
+      <span class="a">Hybrid topology — Star (building-level: APs/switches connect to a distribution switch) + Mesh (backbone: core switches interconnect redundantly).</span>
+    </div>
+    <div class="qa">
+      <strong>Q5.</strong> <span class="q">Why is fiber optic preferred for building-to-building connections?</span><br>
+      <span class="a">Fiber supports high bandwidth (Gbps–Tbps), long distances (km), immune to electromagnetic interference, and harder to tap (more secure than copper).</span>
+    </div>
+    <div class="qa">
+      <strong>Q6.</strong> <span class="q">What is the role of a firewall in a campus network?</span><br>
+      <span class="a">A firewall filters incoming/outgoing traffic based on security rules. It blocks unauthorized access, prevents DDoS, and can do deep packet inspection (DPI).</span>
+    </div>
+    <div class="qa">
+      <strong>Q7.</strong> <span class="q">What improvement did you suggest and why?</span><br>
+      <span class="a">Adding more APs in weak-signal zones with mesh clustering + band steering. Because dead zones reduce productivity — mesh avoids new cabling cost, band steering improves per-user throughput.</span>
+    </div>
+    <div class="qa">
+      <strong>Q8.</strong> <span class="q">What is the difference between a switch and a router?</span><br>
+      <span class="a">Switch operates at L2 (Data Link) — forwards frames by MAC address within a LAN. Router operates at L3 (Network) — forwards packets by IP address between different networks.</span>
+    </div>
+  </div>
+
+  <!-- ============ TRICKS TO REMEMBER ============ -->
+  <div class="section">
+    <h2><span class="num">&#9889;</span> Tricks to Remember</h2>
+
+    <div class="trick-box">
+      <strong>Mnemonic — "CARS FM" for campus network components:</strong>
+      <ul>
+        <li><strong>C</strong> — Core switch / Cabling</li>
+        <li><strong>A</strong> — Access Points</li>
+        <li><strong>R</strong> — Router</li>
+        <li><strong>S</strong> — Servers</li>
+        <li><strong>F</strong> — Firewall</li>
+        <li><strong>M</strong> — Management tools</li>
+      </ul>
+    </div>
+
+    <div class="trick-box">
+      <strong>Survey Checklist — "PLAN & VERIFY":</strong>
+      <ul>
+        <li><strong>P</strong> — Permission (ask admin first)</li>
+        <li><strong>L</strong> — Locations (visit all buildings)</li>
+        <li><strong>A</strong> — Ask model numbers</li>
+        <li><strong>N</strong> — Note cabling type</li>
+        <li><strong>V</strong> — Validate topology</li>
+        <li><strong>E</strong> — Examine redundancy</li>
+        <li><strong>R</strong> — Record bandwidth</li>
+        <li><strong>I</strong> — Identify security measures</li>
+        <li><strong>F</strong> — Find weak spots</li>
+        <li><strong>Y</strong> — Your improvement suggestion</li>
+      </ul>
+    </div>
+
+    <div class="trick-box">
+      <strong>Speed Order (fastest → slowest media):</strong><br>
+      "Fiber &gt; Ethernet &gt; Wi-Fi 6 &gt; Wi-Fi 5 &gt; Cellular 4G"<br>
+      Remember: <strong>FEWC</strong> — Fiber, Ethernet, Wi-Fi, Cellular
+    </div>
+
+    <div class="trick-box">
+      <strong>Network Device Layers (OSI) — "RSNF":</strong>
+      <ul>
+        <li><strong>R</strong> — Router (Layer 3 — Network)</li>
+        <li><strong>S</strong> — Switch (Layer 2 — Data Link)</li>
+        <li><strong>N</strong> — NIC (Layers 1+2 — Physical + Data Link)</li>
+        <li><strong>F</strong> — Firewall (Layers 3+4 — Network + Transport)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============ FINAL SUMMARY ============ -->
+  <div class="section" style="background: linear-gradient(135deg, #0f172a, #1e1b4b); border-color: #4338ca;">
+    <h2><span class="num">&#9733;</span> Quick Recap</h2>
+    <table>
+      <tr><th>Component</th><th>Simple Role</th><th>Just Remember</th></tr>
+      <tr><td><strong>Switch</strong></td><td>Connects devices inside a building</td><td>Smart hub — knows MAC addresses</td></tr>
+      <tr><td><strong>Router</strong></td><td>Connects your network to internet</td><td>Post office — routes by IP</td></tr>
+      <tr><td><strong>AP</strong></td><td>Broadcasts Wi-Fi signal</td><td>Wireless extension of switch</td></tr>
+      <tr><td><strong>Firewall</strong></td><td>Blocks bad traffic</td><td>Security guard at gate</td></tr>
+      <tr><td><strong>Fiber</strong></td><td>High-speed backbone cable</td><td>Light through glass — super fast</td></tr>
+    </table>
+  </div>
+
+  <div style="text-align:center; padding:20px; color:#475569; font-size:13px;">
+    End of Experiment 01
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment 10 — Network Performance: Throughput and Delay</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Segoe UI',system-ui,-apple-system,sans-serif; background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%); color:#e2e8f0;line-height:1.7;min-height:100vh; }
+  .container { max-width:960px; margin:0 auto; padding:40px 24px 80px; }
+  .header { text-align:center; padding:48px 0 32px; border-bottom:1px solid #334155; margin-bottom:40px; }
+  .header h1 { font-size:28px; font-weight:800; background:linear-gradient(135deg,#60a5fa,#a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  .header p { color:#94a3b8; margin-top:8px; }
+  .header .badge { display:inline-block; background:#1e40af; color:#93c5fd; padding:4px 16px; border-radius:20px; font-size:13px; font-weight:600; margin-top:12px; }
+  .section { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:32px; margin-bottom:28px; transition:box-shadow 0.2s; }
+  .section:hover { box-shadow:0 8px 32px rgba(0,0,0,0.3); }
+  .section h2 { font-size:22px; font-weight:700; color:#60a5fa; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+  .section h2 .num { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; background:#1e40af; border-radius:8px; font-size:14px; color:#fff; flex-shrink:0; }
+  .section h3 { font-size:17px; font-weight:600; color:#c7d2fe; margin:20px 0 10px; }
+  .section h4 { font-size:15px; font-weight:600; color:#a5b4fc; margin:14px 0 6px; }
+  .section p { color:#cbd5e1; margin-bottom:10px; }
+  .section ul,.section ol { color:#cbd5e1; margin:8px 0 12px 20px; }
+  .section li { margin:4px 0; }
+  table { width:100%; border-collapse:collapse; margin:14px 0; border-radius:10px; overflow:hidden; font-size:14px; }
+  th { background:#1e40af; color:#bfdbfe; font-weight:600; padding:10px 14px; text-align:left; }
+  td { padding:9px 14px; border-bottom:1px solid #334155; color:#cbd5e1; }
+  tr:last-child td { border-bottom:none; }
+  tr:hover td { background:#1a2a42; }
+  tr:nth-child(even) td { background:#1a2538; }
+  .example { background:linear-gradient(135deg,#0f2e1a,#0a1f12); border-left:4px solid #22c55e; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+  .example strong { color:#86efac; }
+  .highlight { background:linear-gradient(135deg,#2e1f0a,#1f1508); border-left:4px solid #f59e0b; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+  .highlight strong { color:#fcd34d; }
+  .hack { background:linear-gradient(135deg,#2a0f0f,#1a0808); border-left:4px solid #ef4444; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+  .hack strong { color:#fca5a5; }
+  .qa { background:linear-gradient(135deg,#1a1a2e,#16213e); border-left:4px solid #818cf8; padding:14px 18px; border-radius:0 10px 10px 0; margin:10px 0; }
+  .qa strong { color:#a5b4fc; }
+  .qa .q { color:#fbbf24; font-weight:600; }
+  .qa .a { color:#86efac; }
+  .trick-box { background:linear-gradient(135deg,#1e1b4b,#172554); border:1px solid #4338ca; padding:16px 20px; border-radius:10px; margin:14px 0; }
+  .trick-box strong { color:#a5b4fc; }
+  .trick-box ul { margin:6px 0 0 16px; }
+  .trick-box li { color:#c7d2fe; }
+  .diagram { background:#0f172a; border:1px solid #334155; border-radius:12px; padding:20px; margin:14px 0; text-align:center; overflow-x:auto; }
+  .diagram pre { color:#22d3ee; font-size:13px; line-height:1.5; display:inline-block; text-align:left; }
+  .formula { font-family:'Courier New',monospace; color:#fbbf24; background:#0a0f1a; padding:10px 16px; border-radius:8px; margin:10px 0; font-size:15px; text-align:center; }
+  @media (max-width:600px) {
+    .container { padding:16px; }
+    .section { padding:20px; }
+    table { font-size:12px; }
+    th,td { padding:6px 8px; }
+    .diagram pre { font-size:9px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>Experiment 10: Understand Measures of Network Performance — Throughput and Delay</h1>
+    <p>Computer Networks Lab — B.Tech / BCA / MCA</p>
+    <span class="badge">Experiment No. 10</span>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">T</span> Title</h2>
+    <p>Understand Measures of Network Performance: Throughput and Delay</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">1</span> Theory</h2>
+    <p><strong>Network performance</strong> is measured by two primary metrics: <strong>throughput</strong> (how much data can be transferred per unit time) and <strong>delay</strong> (how long it takes for data to travel from source to destination).</p>
+
+    <h3>Throughput</h3>
+    <p>Throughput is the actual rate at which data is successfully transmitted over a network, measured in <strong>bits per second (bps)</strong>, Kbps, Mbps, or Gbps. It is affected by:</p>
+    <ul>
+      <li><strong>Bandwidth:</strong> Maximum capacity of the link.</li>
+      <li><strong>Congestion:</strong> Heavy traffic reduces throughput.</li>
+      <li><strong>Packet Loss:</strong> Lost packets require retransmission, reducing effective throughput.</li>
+      <li><strong>Protocol Overhead:</strong> Headers (TCP/IP) consume some bandwidth.</li>
+    </ul>
+    <div class="formula">Throughput = (Total Data Transferred) / (Time Taken)</div>
+
+    <h3>Delay (Latency)</h3>
+    <p>Delay is the total time taken for a packet to travel from source to destination. It has four components:</p>
+    <table>
+      <tr><th>Delay Type</th><th>Definition</th><th>Formula</th></tr>
+      <tr><td><strong>1. Transmission Delay</strong></td><td>Time to push all bits onto the link</td><td>Packet size (bits) / Bandwidth (bps)</td></tr>
+      <tr><td><strong>2. Propagation Delay</strong></td><td>Time for signal to travel the physical medium</td><td>Distance (m) / Propagation speed (m/s)</td></tr>
+      <tr><td><strong>3. Queuing Delay</strong></td><td>Time waiting in router queues</td><td>Depends on congestion (variable)</td></tr>
+      <tr><td><strong>4. Processing Delay</strong></td><td>Time to inspect header and decide next hop</td><td>Typically microseconds</td></tr>
+    </table>
+    <div class="formula">Total Delay = T<sub>trans</sub> + T<sub>prop</sub> + T<sub>queue</sub> + T<sub>proc</sub></div>
+
+    <div class="diagram">
+      <pre>
+      Delay Components in a Packet's Journey:
+
+      ┌───────┐     ┌───────┐     ┌───────┐     ┌───────┐
+      │  Src  │────►│Router1│────►│Router2│────►│  Dst  │
+      └───────┘     └───────┘     └───────┘     └───────┘
+          │            │            │
+          │  Proc      │  Proc      │  Proc
+          │  Queue     │  Queue     │  Queue
+          │  Trans     │  Trans     │  Trans
+          └───── Prop ─┴─── Prop ───┴─── Prop ──►
+
+      RTT (Round Trip Time) = Time for packet to go Src→Dst + back Dst→Src
+    </pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">2</span> Procedure</h2>
+    <ol>
+      <li>Set up a network path between two hosts (or use localhost loopback).</li>
+      <li>Send a known amount of data (e.g., 10 MB file) from sender to receiver.</li>
+      <li>Measure the total time taken using timestamps.</li>
+      <li>Calculate <strong>Throughput</strong> = Data size / Time taken.</li>
+      <li>Use <strong>ping</strong> to measure RTT (Round Trip Time) as a proxy for delay.</li>
+      <li>For each delay component:
+        <ul>
+          <li><strong>Transmission delay:</strong> packet size / link bandwidth.</li>
+          <li><strong>Propagation delay:</strong> distance / speed of light in medium.</li>
+          <li><strong>Queuing delay:</strong> observe variation in ping RTTs.</li>
+        </ul>
+      </li>
+      <li>Repeat with different packet sizes and network conditions to observe the effect.</li>
+    </ol>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">3</span> Calculation Examples</h2>
+
+    <h3>Example 1: Throughput Calculation</h3>
+    <p><strong>Given:</strong> 10 MB file transferred in 2 seconds over a 100 Mbps link.</p>
+    <ul>
+      <li>Data size = 10 MB = 10 × 10⁶ × 8 = 80,000,000 bits</li>
+      <li>Throughput = 80,000,000 / 2 = <strong>40 Mbps</strong></li>
+      <li>Efficiency = 40 / 100 = <strong>40%</strong> (remaining 60% is overhead + congestion)</li>
+    </ul>
+
+    <h3>Example 2: Delay Calculation</h3>
+    <p><strong>Scenario:</strong> Packet = 1500 bytes, Link = 10 Mbps, Distance = 1000 km, Propagation speed = 2×10⁸ m/s</p>
+    <table>
+      <tr><th>Component</th><th>Calculation</th><th>Value</th></tr>
+      <tr><td>Transmission Delay</td><td>1500 × 8 / (10×10⁶)</td><td>1.2 ms</td></tr>
+      <tr><td>Propagation Delay</td><td>1000×10³ / (2×10⁸)</td><td>5 ms</td></tr>
+      <tr><td>Total (without queue/proc)</td><td>1.2 + 5</td><td>6.2 ms</td></tr>
+    </table>
+
+    <h3>Example 3: RTT Measurement using ping</h3>
+    <div class="example">
+      <pre style="color:#86efac;font-size:13px;">
+$ ping -c 5 google.com
+PING google.com (142.250.67.78): 56 data bytes
+64 bytes from 142.250.67.78: icmp_seq=1 ttl=116 time=12.3 ms
+64 bytes from 142.250.67.78: icmp_seq=2 ttl=116 time=14.1 ms
+64 bytes from 142.250.67.78: icmp_seq=3 ttl=116 time=11.8 ms
+64 bytes from 142.250.67.78: icmp_seq=4 ttl=116 time=13.5 ms
+64 bytes from 142.250.67.78: icmp_seq=5 ttl=116 time=12.9 ms
+
+--- google.com ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss
+rtt min/avg/max/mdev = 11.8/12.9/14.1/0.9 ms
+</pre>
+    </div>
+    <p>Average RTT = 12.9 ms → One-way delay ≈ 6.45 ms</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">4</span> Python Throughput Test</h2>
+    <div class="example">
+      <pre style="color:#86efac;font-size:13px;overflow-x:auto;">
+import socket, time
+
+# Client (sender)
+def throughput_client(host='127.0.0.1', port=9999, size_mb=10):
+    data = b'x' * (size_mb * 1024 * 1024)  # 10 MB
+    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    sock.connect((host, port))
+    start = time.time()
+    sock.sendall(data)
+    sock.close()
+    end = time.time()
+    elapsed = end - start
+    throughput = (size_mb * 8) / elapsed  # Mbps
+    print(f"Sent {size_mb} MB in {elapsed:.2f}s → {throughput:.2f} Mbps")
+
+# Server (receiver)
+def throughput_server(port=9999):
+    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    sock.bind(('0.0.0.0', port))
+    sock.listen(1)
+    conn, addr = sock.accept()
+    total = 0
+    while True:
+        data = conn.recv(65536)
+        if not data: break
+        total += len(data)
+    print(f"Received {total/(1024*1024):.1f} MB")
+    conn.close()
+</pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">5</span> Observations Table</h2>
+    <table>
+      <tr><th>Packet Size</th><th>Bandwidth</th><th>Distance</th><th>Transmission Delay</th><th>Propagation Delay</th><th>Total Delay</th><th>Throughput</th></tr>
+      <tr><td>1500 B</td><td>10 Mbps</td><td>100 km</td><td>1.2 ms</td><td>0.5 ms</td><td>1.7 ms</td><td>—</td></tr>
+      <tr><td>1500 B</td><td>100 Mbps</td><td>1000 km</td><td>0.12 ms</td><td>5 ms</td><td>5.12 ms</td><td>—</td></tr>
+      <tr><td>10 MB</td><td>100 Mbps</td><td>—</td><td>—</td><td>—</td><td>2.0 s</td><td>40 Mbps</td></tr>
+      <tr><td>64 B (ping)</td><td>—</td><td>~local</td><td>—</td><td>—</td><td>0.5 ms</td><td>—</td></tr>
+      <tr><td>64 B (ping)</td><td>—</td><td>~internet</td><td>—</td><td>—</td><td>12.9 ms</td><td>—</td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">6</span> Result</h2>
+    <div class="example">
+      Successfully demonstrated network performance measures. Throughput was measured by transferring large files and dividing by transfer time. Delay was measured using ping (RTT) and calculated using transmission and propagation formulas. The four delay components were analyzed.
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">7</span> Conclusion</h2>
+    <div class="highlight">
+      Throughput and delay are the two most important network performance metrics. Throughput depends on bandwidth, congestion, and protocol overhead. Delay consists of transmission, propagation, queuing, and processing components. Understanding these helps in designing efficient networks and troubleshooting performance issues.
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">?</span> Viva Questions &amp; Answers</h2>
+    <div class="qa"><strong>Q1.</strong> <span class="q">What is the difference between bandwidth and throughput?</span><br><span class="a">Bandwidth is the maximum capacity of a link (theoretical). Throughput is the actual data transfer rate achieved (always ≤ bandwidth due to overhead, congestion, and losses).</span></div>
+    <div class="qa"><strong>Q2.</strong> <span class="q">What are the four components of delay?</span><br><span class="a">Transmission delay (push bits onto link), Propagation delay (signal travel time), Queuing delay (wait in buffers), Processing delay (header inspection).</span></div>
+    <div class="qa"><strong>Q3.</strong> <span class="q">What is the formula for transmission delay?</span><br><span class="a">T<sub>trans</sub> = Packet Size (bits) / Bandwidth (bps). E.g., 1500 bytes over 10 Mbps = (1500×8) / 10⁷ = 1.2 ms.</span></div>
+    <div class="qa"><strong>Q4.</strong> <span class="q">What is the formula for propagation delay?</span><br><span class="a">T<sub>prop</sub> = Distance (m) / Propagation Speed (m/s). Propagation speed ≈ 2×10⁸ m/s in copper/fiber.</span></div>
+    <div class="qa"><strong>Q5.</strong> <span class="q">What is RTT and how is it measured?</span><br><span class="a">Round Trip Time: time for packet to go from source to destination and back. Measured using ping (ICMP Echo Request/Reply).</span></div>
+    <div class="qa"><strong>Q6.</strong> <span class="q">What causes queuing delay?</span><br><span class="a">When multiple packets arrive at a router faster than it can forward them, they wait in a queue. High traffic → longer queues → more queuing delay.</span></div>
+    <div class="qa"><strong>Q7.</strong> <span class="q">How does packet loss affect throughput?</span><br><span class="a">Lost packets must be retransmitted (TCP), reducing effective throughput. Throughput ≈ (window size) / RTT — loss reduces window size.</span></div>
+    <div class="qa"><strong>Q8.</strong> <span class="q">What is the difference between one-way delay and RTT?</span><br><span class="a">One-way delay is Src→Dst only. RTT is Src→Dst→Src. RTT is easier to measure (ping) but may differ from 2× one-way delay in asymmetric links.</span></div>
+    <div class="qa"><strong>Q9.</strong> <span class="q">What is jitter?</span><br><span class="a">Jitter is the variation in delay over time — the difference between consecutive packet delays. High jitter affects real-time applications like VoIP and streaming.</span></div>
+    <div class="qa"><strong>Q10.</strong> <span class="q">How can you improve throughput?</span><br><span class="a">Increase bandwidth, reduce congestion, use compression, reduce protocol overhead (e.g., jumbo frames), optimize TCP window size, and minimize packet loss.</span></div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">⚡</span> Tricks to Remember</h2>
+    <div class="trick-box">
+      <strong>Mnemonic — "T P Q P" for 4 delay types:</strong>
+      <ul><li><strong>T</strong>ransmission — packet size / bandwidth</li><li><strong>P</strong>ropagation — distance / speed</li><li><strong>Q</strong>ueuing — congestion dependent</li><li><strong>P</strong>rocessing — router CPU time</li></ul>
+    </div>
+    <div class="trick-box">
+      <strong>Throughput vs Bandwidth — Simple Analogy:</strong>
+      <ul>
+        <li><strong>Bandwidth:</strong> Width of a pipe (maximum water flow possible)</li>
+        <li><strong>Throughput:</strong> Actual water flowing (reduced by leaks/obstructions)</li>
+      </ul>
+    </div>
+    <div class="trick-box">
+      <strong>Key Formulas:</strong>
+      <ul>
+        <li>Throughput = Data / Time</li>
+        <li>T<sub>trans</sub> = L / R (packet length / rate)</li>
+        <li>T<sub>prop</sub> = D / S (distance / speed)</li>
+        <li>Total Delay = T<sub>trans</sub> + T<sub>prop</sub> + T<sub>queue</sub> + T<sub>proc</sub></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" style="background:linear-gradient(135deg,#0f172a,#1e1b4b);border-color:#4338ca;">
+    <h2><span class="num">★</span> Quick Recap</h2>
+    <table>
+      <tr><th>Metric</th><th>Definition</th><th>Measurement</th></tr>
+      <tr><td><strong>Throughput</strong></td><td>Actual data transfer rate</td><td>Data size / transfer time (Mbps)</td></tr>
+      <tr><td><strong>Bandwidth</strong></td><td>Maximum link capacity</td><td>Physical layer specification</td></tr>
+      <tr><td><strong>RTT</strong></td><td>Round Trip Time</td><td>ping command</td></tr>
+      <tr><td><strong>Transmission Delay</strong></td><td>Time to push bits onto wire</td><td>L / R</td></tr>
+      <tr><td><strong>Propagation Delay</strong></td><td>Signal travel time</td><td>D / S</td></tr>
+      <tr><td><strong>Jitter</strong></td><td>Variation in delay</td><td>Std dev of RTT samples</td></tr>
+    </table>
+  </div>
+
+  <div style="text-align:center;padding:20px;color:#475569;font-size:13px;">End of Experiment 10</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment 04 — Error Detection (Hamming Code) & Error Correction (CRC)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #e2e8f0; line-height: 1.7; min-height: 100vh;
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 40px 24px 80px; }
+  .header {
+    text-align: center; padding: 48px 0 32px;
+    border-bottom: 1px solid #334155; margin-bottom: 40px;
+  }
+  .header h1 {
+    font-size: 28px; font-weight: 800;
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .header p { color: #94a3b8; margin-top: 8px; }
+  .header .badge {
+    display: inline-block; background: #1e40af; color: #93c5fd;
+    padding: 4px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-top: 12px;
+  }
+  .section {
+    background: #1e293b; border: 1px solid #334155;
+    border-radius: 16px; padding: 32px; margin-bottom: 28px;
+    transition: box-shadow 0.2s;
+  }
+  .section:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+  .section h2 {
+    font-size: 22px; font-weight: 700; color: #60a5fa;
+    margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+  }
+  .section h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; background: #1e40af; border-radius: 8px;
+    font-size: 14px; color: #fff; flex-shrink: 0;
+  }
+  .section h3 {
+    font-size: 17px; font-weight: 600; color: #c7d2fe;
+    margin: 20px 0 10px;
+  }
+  .section h4 { font-size: 15px; font-weight: 600; color: #a5b4fc; margin: 14px 0 6px; }
+  .section p { color: #cbd5e1; margin-bottom: 10px; }
+  .section ul, .section ol { color: #cbd5e1; margin: 8px 0 12px 20px; }
+  .section li { margin: 4px 0; }
+  table {
+    width: 100%; border-collapse: collapse; margin: 14px 0;
+    border-radius: 10px; overflow: hidden; font-size: 14px;
+  }
+  th { background: #1e40af; color: #bfdbfe; font-weight: 600; padding: 10px 14px; text-align: left; }
+  td { padding: 9px 14px; border-bottom: 1px solid #334155; color: #cbd5e1; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #1a2a42; }
+  tr:nth-child(even) td { background: #1a2538; }
+  .example {
+    background: linear-gradient(135deg, #0f2e1a, #0a1f12);
+    border-left: 4px solid #22c55e; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .example strong { color: #86efac; }
+  .highlight {
+    background: linear-gradient(135deg, #2e1f0a, #1f1508);
+    border-left: 4px solid #f59e0b; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .highlight strong { color: #fcd34d; }
+  .hack {
+    background: linear-gradient(135deg, #2a0f0f, #1a0808);
+    border-left: 4px solid #ef4444; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .hack strong { color: #fca5a5; }
+  .qa {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-left: 4px solid #818cf8; padding: 14px 18px;
+    border-radius: 0 10px 10px 0; margin: 10px 0;
+  }
+  .qa strong { color: #a5b4fc; }
+  .qa .q { color: #fbbf24; font-weight: 600; }
+  .qa .a { color: #86efac; }
+  .trick-box {
+    background: linear-gradient(135deg, #1e1b4b, #172554);
+    border: 1px solid #4338ca; padding: 16px 20px;
+    border-radius: 10px; margin: 14px 0;
+  }
+  .trick-box strong { color: #a5b4fc; }
+  .trick-box ul { margin: 6px 0 0 16px; }
+  .trick-box li { color: #c7d2fe; }
+  .diagram {
+    background: #0f172a; border: 1px solid #334155; border-radius: 12px;
+    padding: 20px; margin: 14px 0; text-align: center; overflow-x: auto;
+  }
+  .diagram pre { color: #22d3ee; font-size: 13px; line-height: 1.5; display: inline-block; text-align: left; }
+  .bit-stream {
+    font-family: 'Courier New', monospace; color: #fbbf24; letter-spacing: 2px;
+    background: #0f172a; padding: 10px 14px; border-radius: 8px; margin: 8px 0;
+    word-break: break-all;
+  }
+  .highlight-bit { color: #22c55e; font-weight: 700; }
+  .error-bit { color: #ef4444; font-weight: 700; }
+  .parity-bit { color: #60a5fa; font-weight: 700; }
+  @media (max-width: 600px) {
+    .container { padding: 16px; }
+    .section { padding: 20px; }
+    table { font-size: 12px; }
+    th, td { padding: 6px 8px; }
+    .diagram pre { font-size: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>Experiment 04: Error Detection (Hamming Code) &amp; Error Correction (CRC)</h1>
+    <p>Computer Networks Lab — B.Tech / BCA / MCA</p>
+    <span class="badge">Experiment No. 04</span>
+  </div>
+
+  <!-- ============ TITLE ============ -->
+  <div class="section">
+    <h2><span class="num">T</span> Title</h2>
+    <p>Error Detection Methods (Hamming Code) and Error Correction Methods (CRC)</p>
+  </div>
+
+  <!-- ============ THEORY ============ -->
+  <div class="section">
+    <h2><span class="num">1</span> Theory</h2>
+
+    <h3>Hamming Code (Error Detection &amp; Correction)</h3>
+    <p>Hamming Code is an error-detecting and error-correcting code invented by Richard Hamming. It adds redundant <strong>parity bits</strong> to data so that single-bit errors can be detected and corrected.</p>
+    <p><strong>Key Formula:</strong> For m data bits, r parity bits are needed such that: <strong>2<sup>r</sup> ≥ m + r + 1</strong></p>
+    <p>Parity bits are placed at positions that are powers of 2 (1, 2, 4, 8, ...). Each parity bit checks specific bit positions:</p>
+    <ul>
+      <li>P1 (pos 1): checks bits 1, 3, 5, 7, 9, 11, 13, 15...</li>
+      <li>P2 (pos 2): checks bits 2, 3, 6, 7, 10, 11, 14, 15...</li>
+      <li>P4 (pos 4): checks bits 4, 5, 6, 7, 12, 13, 14, 15...</li>
+      <li>P8 (pos 8): checks bits 8, 9, 10, 11, 12, 13, 14, 15...</li>
+    </ul>
+    <p>On receiving, the receiver recalculates parity bits. If all are 0 → no error. If non-zero, the binary value indicates the erroneous bit position.</p>
+
+    <h3>CRC (Cyclic Redundancy Check) — Error Correction</h3>
+    <p>CRC is a powerful error-detecting code used in Ethernet, Wi-Fi, and storage devices. It treats data as a binary polynomial and divides it by a fixed <strong>generator polynomial</strong>. The remainder (CRC checksum) is appended to the data.</p>
+    <p><strong>Process:</strong></p>
+    <ul>
+      <li><strong>Sender:</strong> Data × 2<sup>degree</sup> → Divide by generator → Append remainder (CRC).</li>
+      <li><strong>Receiver:</strong> Divide received data by same generator. If remainder is 0 → no error. Non-zero → error detected.</li>
+    </ul>
+    <p>Common generator polynomials: CRC-8, CRC-16 (x<sup>16</sup> + x<sup>15</sup> + x<sup>2</sup> + 1), CRC-32 (Ethernet).</p>
+
+    <div class="diagram">
+      <pre>
+      Hamming Code — Parity Bit Coverage:
+      Bit Position: 1  2  3  4  5  6  7  8  9  10 11
+      Type:         P1 P2 D1 P4 D2 D3 D4 P8 D5 D6 D7
+
+      CRC Process:
+      ┌──────────┐    ┌─────────────┐    ┌───────────┐
+      │ Data     │───►│ Divide by   │───►│ Remainder │
+      │ × 2^deg  │    │ Generator   │    │ = CRC     │
+      └──────────┘    └─────────────┘    └─────┬─────┘
+                                              │
+                          ┌───────────────────┘
+                          ▼
+                  ┌───────────────┐
+                  │ Transmitted:  │
+                  │ Data || CRC   │
+                  └───────────────┘
+    </pre>
+    </div>
+  </div>
+
+  <!-- ============ PROCEDURE ============ -->
+  <div class="section">
+    <h2><span class="num">2</span> Procedure</h2>
+
+    <h3>Hamming Code (Encoding)</h3>
+    <ol>
+      <li>Determine the number of parity bits (r) needed using 2<sup>r</sup> ≥ m + r + 1.</li>
+      <li>Place data bits in non-power-of-2 positions (3, 5, 6, 7, 9, 10, 11...).</li>
+      <li>Calculate each parity bit using even/odd parity over the bits it covers.</li>
+      <li>Insert parity bits at positions 1, 2, 4, 8...</li>
+      <li>Transmit the codeword.</li>
+    </ol>
+
+    <h3>Hamming Code (Decoding &amp; Error Correction)</h3>
+    <ol>
+      <li>Recalculate parity bits at the receiver.</li>
+      <li>If all parity bits are 0 → no error.</li>
+      <li>If non-zero, read the parity bits (P8 P4 P2 P1) as a binary number — that is the erroneous bit position.</li>
+      <li>Flip the erroneous bit to correct it.</li>
+    </ol>
+
+    <h3>CRC (Encoding)</h3>
+    <ol>
+      <li>Choose a generator polynomial (e.g., x³ + x + 1 → 1011).</li>
+      <li>Append r zeros (degree of polynomial) to the data.</li>
+      <li>Divide the augmented data by the generator using binary XOR division.</li>
+      <li>The remainder is the CRC checksum. Append it to the original data.</li>
+    </ol>
+
+    <h3>CRC (Decoding)</h3>
+    <ol>
+      <li>Divide the entire received message (data + CRC) by the generator polynomial.</li>
+      <li>If remainder is 0 → data is correct. Otherwise → error detected.</li>
+    </ol>
+  </div>
+
+  <!-- ============ EXAMPLES ============ -->
+  <div class="section">
+    <h2><span class="num">3</span> Worked Examples</h2>
+
+    <h3>Hamming Code Example</h3>
+    <p><strong>Data:</strong> 1011 (m=4 bits)</p>
+    <p><strong>2<sup>r</sup> ≥ 4 + r + 1 →</strong> r = 3 (2³ = 8 ≥ 7)</p>
+    <p><strong>Bit Positions:</strong></p>
+    <div class="bit-stream">P1 P2 D1 P4 D2 D3 D4</div>
+    <div class="bit-stream">1  2  3  4  5  6  7</div>
+    <p><strong>Placing data (D1=1, D2=0, D3=1, D4=1):</strong></p>
+    <div class="bit-stream"><span class="parity-bit">P1</span> <span class="parity-bit">P2</span> 1 <span class="parity-bit">P4</span> 0 1 1</div>
+    <p><strong>Calculating Parity Bits (even parity):</strong></p>
+    <ul>
+      <li>P1 checks bits 1,3,5,7 → P1 ⊕ 1 ⊕ 0 ⊕ 1 = 0 → P1 = <strong>0</strong></li>
+      <li>P2 checks bits 2,3,6,7 → P2 ⊕ 1 ⊕ 1 ⊕ 1 = 1 → P2 = <strong>1</strong></li>
+      <li>P4 checks bits 4,5,6,7 → P4 ⊕ 0 ⊕ 1 ⊕ 1 = 0 → P4 = <strong>0</strong></li>
+    </ul>
+    <p><strong>Transmitted Codeword:</strong></p>
+    <div class="bit-stream"><span class="parity-bit">0</span> <span class="parity-bit">1</span> 1 <span class="parity-bit">0</span> 0 1 1</div>
+    <p><strong>If error at bit 5 (data bit D2 flips 0→1):</strong></p>
+    <div class="bit-stream">0 1 1 0 <span class="error-bit">1</span> 1 1</div>
+    <p><strong>Recalculate parity at receiver:</strong></p>
+    <ul>
+      <li>P1: 0⊕1⊕1⊕1 = 1 (error!)</li>
+      <li>P2: 1⊕1⊕1⊕1 = 0</li>
+      <li>P4: 0⊕1⊕1⊕1 = 1 (error!)</li>
+    </ul>
+    <p><strong>Syndrome:</strong> P4 P2 P1 = <strong>101</strong> = decimal 5 → Error at bit position 5. Flip it: 1→0 → data corrected to 1011.</p>
+
+    <h3>CRC Example</h3>
+    <p><strong>Data:</strong> 1101 &nbsp; <strong>Generator:</strong> 1011 (x³+x+1, r=3)</p>
+    <p><strong>Step 1:</strong> Append r=3 zeros → 1101000</p>
+    <p><strong>Step 2:</strong> Binary division (XOR):</p>
+    <div class="bit-stream">
+      1011 ) 1101000
+            1011
+            ----
+             1100
+             1011
+             ----
+              1110
+              1011
+              ----
+               1010
+               1011
+               ----
+                0010  → Remainder = 010
+    </div>
+    <p><strong>Step 3:</strong> Transmitted: Data + CRC = 1101 <span class="highlight-bit">010</span></p>
+    <p><strong>At Receiver:</strong> Divide 1101010 by 1011 → remainder = 0 → no error.</p>
+  </div>
+
+  <!-- ============ OBSERVATIONS ============ -->
+  <div class="section">
+    <h2><span class="num">4</span> Observations Table</h2>
+
+    <h3>Hamming Code</h3>
+    <table>
+      <tr><th>Data Bits</th><th>Generated Codeword</th><th>Introduced Error</th><th>Syndrome</th><th>Corrected</th></tr>
+      <tr><td>1011</td><td>0110011</td><td>Bit 5 flipped</td><td>101 (pos 5)</td><td>1011</td></tr>
+      <tr><td>1100</td><td>0011100</td><td>Bit 3 flipped</td><td>011 (pos 3)</td><td>1100</td></tr>
+      <tr><td>1111</td><td>1001111</td><td>No error</td><td>000</td><td>1111</td></tr>
+    </table>
+
+    <h3>CRC</h3>
+    <table>
+      <tr><th>Data</th><th>Generator</th><th>CRC Remainder</th><th>Transmitted</th><th>Error?</th></tr>
+      <tr><td>1101</td><td>1011</td><td>010</td><td>1101010</td><td>No</td></tr>
+      <tr><td>1001</td><td>1101</td><td>001</td><td>1001001</td><td>No</td></tr>
+      <tr><td>1010</td><td>1011</td><td>011</td><td>1010011</td><td>No</td></tr>
+    </table>
+  </div>
+
+  <!-- ============ RESULT ============ -->
+  <div class="section">
+    <h2><span class="num">5</span> Result</h2>
+    <div class="example">
+      Successfully demonstrated Hamming Code for single-bit error detection/correction and CRC for burst error detection. Hamming Code can locate and fix any single-bit error, while CRC reliably detects errors with a high probability.
+    </div>
+  </div>
+
+  <!-- ============ CONCLUSION ============ -->
+  <div class="section">
+    <h2><span class="num">6</span> Conclusion</h2>
+    <div class="highlight">
+      Hamming Code is suitable for applications requiring error correction (e.g., memory ECC). CRC is widely used in networking (Ethernet, Wi-Fi) because it detects burst errors efficiently with minimal overhead. While Hamming Code can correct errors, CRC primarily detects them — requiring retransmission on error.
+    </div>
+  </div>
+
+  <!-- ============ Q&A ============ -->
+  <div class="section">
+    <h2><span class="num">?</span> Viva Questions &amp; Answers</h2>
+
+    <div class="qa">
+      <strong>Q1.</strong> <span class="q">What is the difference between error detection and error correction?</span><br>
+      <span class="a">Error detection only identifies that an error occurred. Error correction identifies the exact erroneous bits and fixes them. CRC detects errors; Hamming Code can both detect and correct single-bit errors.</span>
+    </div>
+    <div class="qa">
+      <strong>Q2.</strong> <span class="q">What is the formula for number of parity bits in Hamming Code?</span><br>
+      <span class="a">2<sup>r</sup> ≥ m + r + 1, where m = number of data bits and r = number of parity bits.</span>
+    </div>
+    <div class="qa">
+      <strong>Q3.</strong> <span class="q">At which positions are parity bits placed in Hamming Code?</span><br>
+      <span class="a">At positions that are powers of 2: 1, 2, 4, 8, 16, etc. These are called parity bit positions.</span>
+    </div>
+    <div class="qa">
+      <strong>Q4.</strong> <span class="q">How does CRC detect errors?</span><br>
+      <span class="a">The receiver divides the received message (data + CRC) by the same generator polynomial. If the remainder is non-zero, an error is detected.</span>
+    </div>
+    <div class="qa">
+      <strong>Q5.</strong> <span class="q">What is a generator polynomial in CRC?</span><br>
+      <span class="a">A fixed binary divisor (polynomial) agreed upon by sender and receiver. Common ones: CRC-8, CRC-16 (x¹⁶+x¹⁵+x²+1), CRC-32 (used in Ethernet).</span>
+    </div>
+    <div class="qa">
+      <strong>Q6.</strong> <span class="q">Can Hamming Code detect double-bit errors?</span><br>
+      <span class="a">Basic Hamming Code can only correct single-bit errors. With an extra parity bit (extended Hamming Code), it can detect (but not correct) double-bit errors.</span>
+    </div>
+    <div class="qa">
+      <strong>Q7.</strong> <span class="q">What is a syndrome in Hamming Code?</span><br>
+      <span class="a">The syndrome is the value formed by the recalculated parity bits at the receiver. If non-zero, its decimal value indicates the position of the erroneous bit.</span>
+    </div>
+    <div class="qa">
+      <strong>Q8.</strong> <span class="q">What type of errors can CRC detect?</span><br>
+      <span class="a">CRC can detect all single-bit errors, all double-bit errors, all odd-numbered errors, all burst errors of length ≤ r (degree of polynomial), and most longer burst errors.</span>
+    </div>
+    <div class="qa">
+      <strong>Q9.</strong> <span class="q">What is the Hamming distance?</span><br>
+      <span class="a">The minimum number of bit flips needed to convert one valid codeword into another. For Hamming Code with t-bit correction, d<sub>min</sub> ≥ 2t + 1.</span>
+    </div>
+    <div class="qa">
+      <strong>Q10.</strong> <span class="q">Why is CRC preferred over simple checksum in networking?</span><br>
+      <span class="a">CRC is more robust — it detects burst errors that simple checksums (like XOR or sum-based) miss. CRC-32 is industry standard for Ethernet and has very low error probability.</span>
+    </div>
+  </div>
+
+  <!-- ============ TRICKS TO REMEMBER ============ -->
+  <div class="section">
+    <h2><span class="num">⚡</span> Tricks to Remember</h2>
+
+    <div class="trick-box">
+      <strong>Mnemonic — "P² D²" for Hamming Parity Positions:</strong>
+      <ul>
+        <li>P1 (pos 1) — check <strong>1</strong>, skip 1: bits 1,3,5,7,9,11...</li>
+        <li>P2 (pos 2) — check <strong>2</strong>, skip 2: bits 2,3,6,7,10,11...</li>
+        <li>P4 (pos 4) — check <strong>4</strong>, skip 4: bits 4,5,6,7,12,13...</li>
+        <li>P8 (pos 8) — check <strong>8</strong>, skip 8: bits 8,9,10,11,12,13...</li>
+      </ul>
+    </div>
+
+    <div class="trick-box">
+      <strong>CRC Memory Aid — "DAD R" (Divide, Append, Detect, Receive):</strong>
+      <ul>
+        <li><strong>D</strong> — Divide data×2ʳ by generator</li>
+        <li><strong>A</strong> — Append remainder to data</li>
+        <li><strong>D</strong> — Detect errors by dividing at receiver</li>
+        <li><strong>R</strong> — Remainder zero = no error</li>
+      </ul>
+    </div>
+
+    <div class="trick-box">
+      <strong>Quick comparison:</strong>
+      <ul>
+        <li><strong>Hamming:</strong> Corrects 1-bit errors. Parity at positions 1,2,4,8...</li>
+        <li><strong>CRC:</strong> Detects burst errors. Uses polynomial division.</li>
+        <li>Remember: <strong>"Hamming heals; CRC catches"</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============ FINAL SUMMARY ============ -->
+  <div class="section" style="background: linear-gradient(135deg, #0f172a, #1e1b4b); border-color: #4338ca;">
+    <h2><span class="num">★</span> Quick Recap</h2>
+    <table>
+      <tr><th>Aspect</th><th>Hamming Code</th><th>CRC</th></tr>
+      <tr><td><strong>Purpose</strong></td><td>Detection + Correction</td><td>Detection only</td></tr>
+      <tr><td><strong>Mechanism</strong></td><td>Parity bits at power-of-2 positions</td><td>Polynomial division</td></tr>
+      <tr><td><strong>Error Handling</strong></td><td>Fixes single-bit errors</td><td>Detects burst errors</td></tr>
+      <tr><td><strong>Overhead</strong></td><td>log₂(n) bits</td><td>r bits (degree of polynomial)</td></tr>
+      <tr><td><strong>Used in</strong></td><td>ECC Memory, DRAM</td><td>Ethernet, Wi-Fi, Storage</td></tr>
+    </table>
+  </div>
+
+  <div style="text-align:center; padding:20px; color:#475569; font-size:13px;">
+    End of Experiment 04
+  </div>
+</div>
+
+</body>
+</html>

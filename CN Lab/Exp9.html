@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment 09 — Network Packet Capturing & Analysis (Wireshark)</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);
+    color:#e2e8f0;line-height:1.7;min-height:100vh;
+  }
+  .container { max-width:960px; margin:0 auto; padding:40px 24px 80px; }
+  .header { text-align:center; padding:48px 0 32px; border-bottom:1px solid #334155; margin-bottom:40px; }
+  .header h1 {
+    font-size:28px; font-weight:800;
+    background:linear-gradient(135deg,#60a5fa,#a78bfa);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    background-clip:text;
+  }
+  .header p { color:#94a3b8; margin-top:8px; }
+  .header .badge { display:inline-block; background:#1e40af; color:#93c5fd; padding:4px 16px; border-radius:20px; font-size:13px; font-weight:600; margin-top:12px; }
+  .section { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:32px; margin-bottom:28px; transition:box-shadow 0.2s; }
+  .section:hover { box-shadow:0 8px 32px rgba(0,0,0,0.3); }
+  .section h2 { font-size:22px; font-weight:700; color:#60a5fa; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+  .section h2 .num { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; background:#1e40af; border-radius:8px; font-size:14px; color:#fff; flex-shrink:0; }
+  .section h3 { font-size:17px; font-weight:600; color:#c7d2fe; margin:20px 0 10px; }
+  .section h4 { font-size:15px; font-weight:600; color:#a5b4fc; margin:14px 0 6px; }
+  .section p { color:#cbd5e1; margin-bottom:10px; }
+  .section ul,.section ol { color:#cbd5e1; margin:8px 0 12px 20px; }
+  .section li { margin:4px 0; }
+  table { width:100%; border-collapse:collapse; margin:14px 0; border-radius:10px; overflow:hidden; font-size:14px; }
+  th { background:#1e40af; color:#bfdbfe; font-weight:600; padding:10px 14px; text-align:left; }
+  td { padding:9px 14px; border-bottom:1px solid #334155; color:#cbd5e1; }
+  tr:last-child td { border-bottom:none; }
+  tr:hover td { background:#1a2a42; }
+  tr:nth-child(even) td { background:#1a2538; }
+  .example { background:linear-gradient(135deg,#0f2e1a,#0a1f12); border-left:4px solid #22c55e; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+  .example strong { color:#86efac; }
+  .highlight { background:linear-gradient(135deg,#2e1f0a,#1f1508); border-left:4px solid #f59e0b; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+  .highlight strong { color:#fcd34d; }
+  .hack { background:linear-gradient(135deg,#2a0f0f,#1a0808); border-left:4px solid #ef4444; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+  .hack strong { color:#fca5a5; }
+  .qa { background:linear-gradient(135deg,#1a1a2e,#16213e); border-left:4px solid #818cf8; padding:14px 18px; border-radius:0 10px 10px 0; margin:10px 0; }
+  .qa strong { color:#a5b4fc; }
+  .qa .q { color:#fbbf24; font-weight:600; }
+  .qa .a { color:#86efac; }
+  .trick-box { background:linear-gradient(135deg,#1e1b4b,#172554); border:1px solid #4338ca; padding:16px 20px; border-radius:10px; margin:14px 0; }
+  .trick-box strong { color:#a5b4fc; }
+  .trick-box ul { margin:6px 0 0 16px; }
+  .trick-box li { color:#c7d2fe; }
+  .diagram { background:#0f172a; border:1px solid #334155; border-radius:12px; padding:20px; margin:14px 0; text-align:center; overflow-x:auto; }
+  .diagram pre { color:#22d3ee; font-size:13px; line-height:1.5; display:inline-block; text-align:left; }
+  .packet { font-family:'Courier New',monospace; color:#fbbf24; background:#0a0f1a; padding:8px 12px; border-radius:6px; margin:6px 0; font-size:12px; word-break:break-all; }
+  .field-name { color:#60a5fa; }
+  .field-val { color:#86efac; }
+  @media (max-width:600px) {
+    .container { padding:16px; }
+    .section { padding:20px; }
+    table { font-size:12px; }
+    th,td { padding:6px 8px; }
+    .diagram pre { font-size:9px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>Experiment 09: Network Packet Capturing &amp; Analysis (Wireshark)</h1>
+    <p>Computer Networks Lab — B.Tech / BCA / MCA</p>
+    <span class="badge">Experiment No. 09</span>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">T</span> Title</h2>
+    <p>Demonstration of Network Packet Capturing and Analysis Tool (Wireshark)</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">1</span> Theory</h2>
+    <p><strong>Wireshark</strong> is the world's most widely used network protocol analyzer. It captures live network traffic and displays it in human-readable format, allowing analysis of individual packets at all OSI layers.</p>
+
+    <h3>Key Features</h3>
+    <ul>
+      <li>Live packet capture from any network interface.</li>
+      <li>Deep inspection of hundreds of protocols (HTTP, TCP, IP, DNS, ARP, etc.).</li>
+      <li><strong>Display filters</strong> for filtering traffic: <code>tcp.port==80</code>, <code>http</code>, <code>ip.addr==192.168.1.1</code>.</li>
+      <li><strong>Capture filters</strong> using BPF (Berkeley Packet Filter) syntax.</li>
+      <li>Follow TCP/UDP streams (reconstruct application data).</li>
+      <li>Statistics: protocol hierarchy, conversations, IO graphs.</li>
+      <li>Color-coded packets for quick identification.</li>
+    </ul>
+
+    <h3>Wireshark Interface</h3>
+    <div class="diagram">
+      <pre>
+      ┌─────────────────────────────────────────────────────┐
+      │  📁 File  ✏️ Edit  👁 View  📡 Capture  🔍 Analyze  │
+      ├─────────────────────────────────────────────────────┤
+      │ 🔎 Display Filter:  [http or tcp.port==80       ]  │
+      ├──────────┬──────────────────────────────────────────┤
+      │ No.│Time │ Source         │ Dest.      │ Protocol  │
+      ├──────────┼──────────────────────────────────────────┤
+      │ 1 │ 0.00 │ 192.168.1.10  │ 142.250..  │ TCP SYN   │
+      │ 2 │ 0.01 │ 142.250..     │ 192.168.1. │ TCP SYN-ACK│
+      │ 3 │ 0.02 │ 192.168.1.10  │ 142.250..  │ HTTP GET  │
+      │ 4 │ 0.15 │ 142.250..     │ 192.168.1. │ HTTP 200  │
+      ├──────────┴──────────────────────────────────────────┤
+      │ 📋 Frame 3: 74 bytes on wire                        │
+      │ ├─ Ethernet II: Src: 00:1a:2b:3c:4d:5e            │
+      │ ├─ Internet Protocol: Src: 192.168.1.10             │
+      │ ├─ Transmission Control Protocol: Port: 52341→80   │
+      │ └─ Hypertext Transfer Protocol: GET /index.html     │
+      └─────────────────────────────────────────────────────┘
+    </pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">2</span> Procedure</h2>
+    <ol>
+      <li>Install Wireshark from <a href="https://wireshark.org" style="color:#60a5fa;">wireshark.org</a> or using your package manager (e.g., <code>sudo apt install wireshark</code>).</li>
+      <li>Open Wireshark with appropriate privileges (sudo or admin).</li>
+      <li>Select the network interface to capture (e.g., eth0, wlan0).</li>
+      <li>Click the <strong>Start Capture</strong> button (shark fin icon).</li>
+      <li>Generate network traffic: open a browser, ping a website, or use nslookup.</li>
+      <li>Click <strong>Stop Capture</strong> (red square).</li>
+      <li>Use <strong>display filters</strong> to analyze specific protocols (e.g., <code>http</code>, <code>dns</code>, <code>icmp</code>).</li>
+      <li>Click on any packet to see its details in the middle pane.</li>
+      <li>Analyze the Ethernet, IP, TCP/UDP, and Application layer headers.</li>
+      <li>Use <strong>Follow → TCP Stream</strong> to reconstruct application data.</li>
+      <li>Save the capture as a .pcapng file for later analysis.</li>
+    </ol>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">3</span> Packet Analysis — Layer by Layer</h2>
+
+    <h3>Frame 1: ICMP Ping Request</h3>
+    <div class="packet">
+      <span class="field-name">Frame:</span> <span class="field-val">74 bytes on wire, 74 bytes captured</span><br>
+      <span class="field-name">Ethernet II:</span> <span class="field-val">Src: 00:1a:2b:3c:4d:5e, Dst: 00:aa:bb:cc:dd:ee, Type: IPv4 (0x0800)</span><br>
+      <span class="field-name">Internet Protocol:</span> <span class="field-val">Src: 192.168.1.10, Dst: 8.8.8.8, TTL: 64, Protocol: ICMP (1)</span><br>
+      <span class="field-name">ICMP:</span> <span class="field-val">Type: 8 (Echo Request), Code: 0, ID: 0x0001, Seq: 1</span>
+    </div>
+
+    <h3>Frame 2: HTTP GET Request</h3>
+    <div class="packet">
+      <span class="field-name">Frame:</span> <span class="field-val">421 bytes on wire</span><br>
+      <span class="field-name">Ethernet II:</span> <span class="field-val">Src: 00:1a:2b:3c:4d:5e → Dst: Router MAC</span><br>
+      <span class="field-name">IP:</span> <span class="field-val">Src: 192.168.1.10, Dst: 142.250.67.78, TTL: 64, Protocol: TCP (6)</span><br>
+      <span class="field-name">TCP:</span> <span class="field-val">Src Port: 52341, Dst Port: 80 (HTTP), Flags: [PSH, ACK], Seq: 101, Ack: 202</span><br>
+      <span class="field-name">HTTP:</span> <span class="field-val">GET /index.html HTTP/1.1\r\nHost: www.google.com\r\n...</span>
+    </div>
+
+    <h3>Frame 3: DNS Query</h3>
+    <div class="packet">
+      <span class="field-name">Frame:</span> <span class="field-val">82 bytes on wire</span><br>
+      <span class="field-name">Ethernet II:</span> <span class="field-val">Src: 00:1a:2b:3c:4d:5e → Dst: Router MAC</span><br>
+      <span class="field-name">IP:</span> <span class="field-val">Src: 192.168.1.10, Dst: 8.8.8.8, Protocol: UDP (17)</span><br>
+      <span class="field-name">UDP:</span> <span class="field-val">Src Port: 54321, Dst Port: 53 (DNS), Length: 52</span><br>
+      <span class="field-name">DNS:</span> <span class="field-val">Standard query: 0x1234 A google.com</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">4</span> Common Display Filters</h2>
+    <table>
+      <tr><th>Filter</th><th>Purpose</th></tr>
+      <tr><td><code>http</code></td><td>Show only HTTP packets</td></tr>
+      <tr><td><code>dns</code></td><td>Show only DNS packets</td></tr>
+      <tr><td><code>icmp</code></td><td>Show only ICMP (ping) packets</td></tr>
+      <tr><td><code>tcp.port==80</code></td><td>Show packets with TCP port 80 (HTTP)</td></tr>
+      <tr><td><code>ip.addr==192.168.1.1</code></td><td>Show packets to/from a specific IP</td></tr>
+      <tr><td><code>arp</code></td><td>Show only ARP packets</td></tr>
+      <tr><td><code>tcp.flags.syn==1</code></td><td>Show TCP SYN packets (connection attempts)</td></tr>
+      <tr><td><code>http.request.method=="GET"</code></td><td>Show only HTTP GET requests</td></tr>
+      <tr><td><code>!arp</code></td><td>Exclude ARP packets</td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">5</span> Observations Table</h2>
+    <table>
+      <tr><th>Packet #</th><th>Protocol</th><th>Source</th><th>Destination</th><th>Length</th><th>Info</th></tr>
+      <tr><td>1</td><td>ICMP</td><td>192.168.1.10</td><td>8.8.8.8</td><td>74</td><td>Echo (ping) request</td></tr>
+      <tr><td>2</td><td>ICMP</td><td>8.8.8.8</td><td>192.168.1.10</td><td>74</td><td>Echo reply</td></tr>
+      <tr><td>3</td><td>DNS</td><td>192.168.1.10</td><td>8.8.8.8</td><td>82</td><td>Standard query A google.com</td></tr>
+      <tr><td>4</td><td>DNS</td><td>8.8.8.8</td><td>192.168.1.10</td><td>135</td><td>Standard query response A 142.250.67.78</td></tr>
+      <tr><td>5</td><td>TCP</td><td>192.168.1.10</td><td>142.250.67.78</td><td>66</td><td>SYN (3-way handshake begin)</td></tr>
+      <tr><td>6</td><td>TCP</td><td>142.250.67.78</td><td>192.168.1.10</td><td>66</td><td>SYN-ACK</td></tr>
+      <tr><td>7</td><td>TCP</td><td>192.168.1.10</td><td>142.250.67.78</td><td>60</td><td>ACK (handshake complete)</td></tr>
+      <tr><td>8</td><td>HTTP</td><td>192.168.1.10</td><td>142.250.67.78</td><td>421</td><td>GET /index.html</td></tr>
+      <tr><td>9</td><td>HTTP</td><td>142.250.67.78</td><td>192.168.1.10</td><td>1450</td><td>HTTP/1.1 200 OK</td></tr>
+      <tr><td>10</td><td>ARP</td><td>00:1a:2b:3c:4d:5e</td><td>Broadcast</td><td>42</td><td>Who has 192.168.1.1?</td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">6</span> Result</h2>
+    <div class="example">
+      Successfully captured and analyzed network packets using Wireshark. Observed ICMP ping requests/replies, DNS queries/responses, TCP 3-way handshake, HTTP request/response, and ARP broadcasts. Each layer (Ethernet, IP, TCP/UDP, Application) was inspected.
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">7</span> Conclusion</h2>
+    <div class="highlight">
+      Wireshark is an essential tool for understanding network protocols at a granular level. By capturing live traffic, we can observe exactly how protocols like TCP, UDP, DNS, HTTP, and ARP work in practice. This analysis is crucial for network troubleshooting, security analysis, and protocol learning.
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">?</span> Viva Questions &amp; Answers</h2>
+    <div class="qa"><strong>Q1.</strong> <span class="q">What is Wireshark used for?</span><br><span class="a">Wireshark captures and analyzes network packets in real-time. It allows deep inspection of hundreds of protocols for troubleshooting, security analysis, and learning.</span></div>
+    <div class="qa"><strong>Q2.</strong> <span class="q">What is the difference between capture filter and display filter?</span><br><span class="a">Capture filter (BPF syntax) discards unwanted packets at the driver level — they are never stored. Display filter hides packets from view but they remain in the capture file. Display filters are more flexible.</span></div>
+    <div class="qa"><strong>Q3.</strong> <span class="q">What does the TCP 3-way handshake look like in Wireshark?</span><br><span class="a">Three packets: [SYN] → [SYN, ACK] → [ACK]. Client sends SYN, server responds with SYN-ACK, client sends final ACK.</span></div>
+    <div class="qa"><strong>Q4.</strong> <span class="q">How can you follow an HTTP conversation in Wireshark?</span><br><span class="a">Right-click an HTTP packet → Follow → TCP Stream. Wireshark reconstructs the entire HTTP request and response in a single window.</span></div>
+    <div class="qa"><strong>Q5.</strong> <span class="q">What is the purpose of the color coding in Wireshark?</span><br><span class="a">Colors help quickly identify packet types: light blue = DNS, green = HTTP, pink = TCP, yellow = ARP, dark blue = ICMP.</span></div>
+    <div class="qa"><strong>Q6.</strong> <span class="q">What information is shown in the Ethernet II header?</span><br><span class="a">Source MAC, destination MAC, and EtherType (e.g., 0x0800 for IPv4, 0x0806 for ARP).</span></div>
+    <div class="qa"><strong>Q7.</strong> <span class="q">Can Wireshark capture wireless traffic?</span><br><span class="a">Yes, if the wireless NIC supports monitor mode. However, capturing encrypted Wi-Fi traffic requires knowing the encryption key.</span></div>
+    <div class="qa"><strong>Q8.</strong> <span class="q">What is the difference between TCP and UDP traffic in Wireshark?</span><br><span class="a">TCP shows sequence/acknowledgment numbers, flags (SYN, ACK, FIN), and window size. UDP shows only source/dest ports and length — no reliability fields.</span></div>
+    <div class="qa"><strong>Q9.</strong> <span class="q">How do you filter for only packets containing errors?</span><br><span class="a">Use display filters like <code>tcp.analysis.flags</code> (retransmissions, dup ACKs) or <code>icmp.type==3</code> (destination unreachable).</span></div>
+    <div class="qa"><strong>Q10.</strong> <span class="q">What is a .pcapng file?</span><br><span class="a">The native file format for Wireshark captures. It stores all captured packets with full metadata. Can be opened and analyzed later.</span></div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">⚡</span> Tricks to Remember</h2>
+    <div class="trick-box">
+      <strong>Wireshark Workflow — "C A F S":</strong>
+      <ul><li><strong>C</strong> — Capture (select interface → start)</li><li><strong>A</strong> — Analyze (apply filters, inspect packets)</li><li><strong>F</strong> — Follow (TCP/UDP stream reconstruction)</li><li><strong>S</strong> — Save (.pcapng for later)</li></ul>
+    </div>
+    <div class="trick-box">
+      <strong>Common Display Filters — Quick reference:</strong>
+      <ul>
+        <li><code>http</code> or <code>dns</code> or <code>icmp</code> — protocol-specific</li>
+        <li><code>ip.addr == 8.8.8.8</code> — specific IP</li>
+        <li><code>tcp.port == 443</code> — specific port</li>
+        <li><code>arp</code> — see LAN discovery</li>
+      </ul>
+    </div>
+    <div class="trick-box">
+      <strong>OSI Layers in Wireshark (bottom to top in packet details):</strong>
+      <ul>
+        <li>Frame → Physical (bit-level details)</li>
+        <li>Ethernet → Data Link (MAC addresses)</li>
+        <li>Internet Protocol → Network (IP addresses)</li>
+        <li>TCP/UDP → Transport (ports, seq/ack)</li>
+        <li>HTTP/DNS → Application (actual data)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" style="background:linear-gradient(135deg,#0f172a,#1e1b4b);border-color:#4338ca;">
+    <h2><span class="num">★</span> Quick Recap</h2>
+    <table>
+      <tr><th>Packet Layer</th><th>Visible Fields</th><th>Filter Example</th></tr>
+      <tr><td><strong>Ethernet</strong></td><td>Src/Dst MAC, Type</td><td><code>eth.addr==00:1a:2b:3c:4d:5e</code></td></tr>
+      <tr><td><strong>IP</strong></td><td>Src/Dst IP, TTL, Protocol</td><td><code>ip.addr==192.168.1.10</code></td></tr>
+      <tr><td><strong>TCP</strong></td><td>Ports, Seq, Ack, Flags</td><td><code>tcp.port==80</code></td></tr>
+      <tr><td><strong>UDP</strong></td><td>Ports, Length</td><td><code>udp.port==53</code></td></tr>
+      <tr><td><strong>Application</strong></td><td>HTTP, DNS, etc.</td><td><code>http.request</code></td></tr>
+    </table>
+  </div>
+
+  <div style="text-align:center;padding:20px;color:#475569;font-size:13px;">End of Experiment 09</div>
+</div>
+</body>
+</html>

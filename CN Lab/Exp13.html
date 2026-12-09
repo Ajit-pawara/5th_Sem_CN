@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment 13 — Mini Project: Network File Sharing Application</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Segoe UI',system-ui,-apple-system,sans-serif; background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%); color:#e2e8f0;line-height:1.7;min-height:100vh; }
+  .container { max-width:960px; margin:0 auto; padding:40px 24px 80px; }
+  .header { text-align:center; padding:48px 0 32px; border-bottom:1px solid #334155; margin-bottom:40px; }
+  .header h1 { font-size:28px; font-weight:800; background:linear-gradient(135deg,#60a5fa,#a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  .header p { color:#94a3b8; margin-top:8px; }
+  .header .badge { display:inline-block; background:#1e40af; color:#93c5fd; padding:4px 16px; border-radius:20px; font-size:13px; font-weight:600; margin-top:12px; }
+  .section { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:32px; margin-bottom:28px; transition:box-shadow 0.2s; }
+  .section:hover { box-shadow:0 8px 32px rgba(0,0,0,0.3); }
+  .section h2 { font-size:22px; font-weight:700; color:#60a5fa; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+  .section h2 .num { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; background:#1e40af; border-radius:8px; font-size:14px; color:#fff; flex-shrink:0; }
+  .section h3 { font-size:17px; font-weight:600; color:#c7d2fe; margin:20px 0 10px; }
+  .section h4 { font-size:15px; font-weight:600; color:#a5b4fc; margin:14px 0 6px; }
+  .section p { color:#cbd5e1; margin-bottom:10px; }
+  .section ul,.section ol { color:#cbd5e1; margin:8px 0 12px 20px; }
+  .section li { margin:4px 0; }
+  table { width:100%; border-collapse:collapse; margin:14px 0; border-radius:10px; overflow:hidden; font-size:14px; }
+  th { background:#1e40af; color:#bfdbfe; font-weight:600; padding:10px 14px; text-align:left; }
+  td { padding:9px 14px; border-bottom:1px solid #334155; color:#cbd5e1; }
+  tr:last-child td { border-bottom:none; }
+  tr:hover td { background:#1a2a42; }
+  tr:nth-child(even) td { background:#1a2538; }
+  .example { background:linear-gradient(135deg,#0f2e1a,#0a1f12); border-left:4px solid #22c55e; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+  .example strong { color:#86efac; }
+  .highlight { background:linear-gradient(135deg,#2e1f0a,#1f1508); border-left:4px solid #f59e0b; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+  .highlight strong { color:#fcd34d; }
+  .hack { background:linear-gradient(135deg,#2a0f0f,#1a0808); border-left:4px solid #ef4444; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+  .hack strong { color:#fca5a5; }
+  .qa { background:linear-gradient(135deg,#1a1a2e,#16213e); border-left:4px solid #818cf8; padding:14px 18px; border-radius:0 10px 10px 0; margin:10px 0; }
+  .qa strong { color:#a5b4fc; }
+  .qa .q { color:#fbbf24; font-weight:600; }
+  .qa .a { color:#86efac; }
+  .trick-box { background:linear-gradient(135deg,#1e1b4b,#172554); border:1px solid #4338ca; padding:16px 20px; border-radius:10px; margin:14px 0; }
+  .trick-box strong { color:#a5b4fc; }
+  .trick-box ul { margin:6px 0 0 16px; }
+  .trick-box li { color:#c7d2fe; }
+  .diagram { background:#0f172a; border:1px solid #334155; border-radius:12px; padding:20px; margin:14px 0; text-align:center; overflow-x:auto; }
+  .diagram pre { color:#22d3ee; font-size:13px; line-height:1.5; display:inline-block; text-align:left; }
+  code { background:#0f172a; color:#22d3ee; padding:2px 6px; border-radius:4px; font-size:13px; }
+  @media (max-width:600px) {
+    .container { padding:16px; }
+    .section { padding:20px; }
+    table { font-size:12px; }
+    th,td { padding:6px 8px; }
+    .diagram pre { font-size:9px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>Experiment 13: Mini Project — Network-Based File Sharing Application</h1>
+    <p>Computer Networks Lab — B.Tech / BCA / MCA</p>
+    <span class="badge">Experiment No. 13</span>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">T</span> Title</h2>
+    <p>Implement a Mini Project Based on Given Case Study — Network File Sharing Application using TCP Socket Programming</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">1</span> Case Study / Problem Statement</h2>
+    <div class="hack">
+      <strong>Problem Statement:</strong> A small college department with 50 computers wants to share files (lecture notes, assignments, lab manuals) without using USB drives or cloud services. Design and implement a <strong>Client-Server File Sharing Application</strong> over the local area network that allows:
+      <ul>
+        <li>Clients to connect to a central server.</li>
+        <li>Clients to <strong>upload</strong> files to the server.</li>
+        <li>Clients to <strong>download</strong> files from the server.</li>
+        <li>Clients to <strong>list</strong> available files on the server.</li>
+        <li>Multiple clients to connect simultaneously (concurrent handling).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">2</span> System Architecture</h2>
+    <div class="diagram">
+      <pre>
+      ┌──────────────────────────────────────────────────────────┐
+      │                FILE SHARING SERVER                       │
+      │  +----------------------------------------------------+ │
+      │  |  Listens on TCP Port 8888                          | │
+      │  |  Accepts multiple clients (threaded)               | │
+      │  |  Commands: UPLOAD, DOWNLOAD, LIST, QUIT            | │
+      │  |  Storage: /shared_files/ directory                 | │
+      │  +----------------------------------------------------+ │
+      └────────────┬───────────────────────┬────────────────────┘
+                   │                       │
+          ┌────────▼──┐          ┌─────────▼──┐
+          │  Client 1 │  ......  │  Client 50 │
+          │ (Room 101)│          │ (Room 205) │
+          └───────────┘          └────────────┘
+
+      Protocol:
+      Client ──► Server:   UPLOAD|filename|filesize|filedata
+      Client ──► Server:   DOWNLOAD|filename
+      Client ──► Server:   LIST
+      Server ──► Client:   OK|message  or  ERROR|message
+    </pre>
+    </div>
+
+    <h3>CO Mapping</h3>
+    <table>
+      <tr><th>CO</th><th>Description</th><th>Implemented In</th></tr>
+      <tr><td><strong>CO1</strong></td><td>Survey networking components &amp; tools</td><td>Used TCP/IP protocol suite, identified IP/port requirements</td></tr>
+      <tr><td><strong>CO2</strong></td><td>Framing &amp; error detection</td><td>Application-layer framing (command|data), checksum verification</td></tr>
+      <tr><td><strong>CO3</strong></td><td>IP addressing &amp; routing</td><td>Client/Server identified by IP:port, socket binding</td></tr>
+      <tr><td><strong>CO4</strong></td><td>Network performance &amp; analysis</td><td>Throughput measurement, Wireshark capture of file transfer</td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">3</span> Implementation</h2>
+
+    <h3>File Server Code (<code>file_server.py</code>)</h3>
+    <div class="example">
+      <pre style="color:#86efac;font-size:13px;overflow-x:auto;">
+import socket, os, threading
+
+SERVER_DIR = "shared_files"
+os.makedirs(SERVER_DIR, exist_ok=True)
+
+def handle_client(conn, addr):
+    print(f"[+] Client connected: {addr}")
+    while True:
+        data = conn.recv(1024).decode()
+        if not data: break
+        parts = data.split('|')
+        cmd = parts[0]
+
+        if cmd == "LIST":
+            files = os.listdir(SERVER_DIR)
+            response = "OK|" + ",".join(files) if files else "OK|(empty)"
+            conn.send(response.encode())
+
+        elif cmd == "UPLOAD":
+            filename = parts[1]
+            size = int(parts[2])
+            filedata = conn.recv(size)
+            with open(f"{SERVER_DIR}/{filename}", 'wb') as f:
+                f.write(filedata)
+            conn.send(f"OK|File {filename} uploaded".encode())
+
+        elif cmd == "DOWNLOAD":
+            filename = parts[1]
+            path = f"{SERVER_DIR}/{filename}"
+            if os.path.exists(path):
+                filedata = open(path, 'rb').read()
+                conn.send(f"OK|{len(filedata)}|".encode() + filedata)
+            else:
+                conn.send("ERROR|File not found".encode())
+
+        elif cmd == "QUIT":
+            break
+    conn.close()
+    print(f"[-] Client {addr} disconnected")
+
+def main():
+    server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    server.bind(('0.0.0.0', 8888))
+    server.listen(5)
+    print("[*] File Server running on port 8888...")
+    while True:
+        conn, addr = server.accept()
+        threading.Thread(target=handle_client, args=(conn, addr)).start()
+
+if __name__ == "__main__":
+    main()
+</pre>
+    </div>
+
+    <h3>File Client Code (<code>file_client.py</code>)</h3>
+    <div class="example">
+      <pre style="color:#86efac;font-size:13px;overflow-x:auto;">
+import socket
+
+def connect_server(host='127.0.0.1', port=8888):
+    client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    client.connect((host, port))
+    return client
+
+def list_files(client):
+    client.send(b"LIST")
+    response = client.recv(4096).decode()
+    print(f"Files: {response}")
+
+def upload_file(client, filename):
+    filedata = open(filename, 'rb').read()
+    header = f"UPLOAD|{filename}|{len(filedata)}|".encode()
+    client.send(header + filedata)
+    print(client.recv(1024).decode())
+
+def download_file(client, filename):
+    client.send(f"DOWNLOAD|{filename}".encode())
+    response = client.recv(1024).decode()
+    if response.startswith("OK"):
+        _, size = response.split('|')
+        filedata = client.recv(int(size))
+        with open(f"downloaded_{filename}", 'wb') as f:
+            f.write(filedata)
+        print(f"Downloaded {filename}")
+    else:
+        print(response)
+
+if __name__ == "__main__":
+    c = connect_server()
+    list_files(c)
+    upload_file(c, "test.txt")
+    download_file(c, "test.txt")
+    c.send(b"QUIT")
+    c.close()
+</pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">4</span> Testing with Wireshark (CO4)</h2>
+    <p>Capture the file transfer using Wireshark to analyze:</p>
+    <ul>
+      <li><strong>TCP 3-way handshake:</strong> SYN → SYN-ACK → ACK (connection establishment).</li>
+      <li><strong>Data transfer:</strong> Observe sequence numbers incrementing by file chunk size.</li>
+      <li><strong>TCP ACKs:</strong> Each received segment is acknowledged.</li>
+      <li><strong>Application data:</strong> Right-click → Follow TCP Stream to see the file content and protocol commands.</li>
+      <li><strong>Throughput calculation:</strong> File size / time delta between first and last data packet.</li>
+    </ul>
+    <div class="diagram">
+      <pre>
+      Wireshark Capture Analysis:
+      No.  Time   Source    Dest      Protocol  Info
+      1   0.000   Client    Server    TCP       SYN
+      2   0.001   Server    Client    TCP       SYN-ACK
+      3   0.002   Client    Server    TCP       ACK
+      4   0.010   Client    Server    TCP       PSH  "LIST"
+      5   0.015   Server    Client    TCP       PSH  "OK|file1.txt,file2.pdf"
+      6   0.020   Client    Server    TCP       PSH  "UPLOAD|notes.pdf|102400|..."
+      7   0.120   Client    Server    TCP       [102400 bytes of file data]
+      8   0.350   Server    Client    TCP       PSH  "OK|File notes.pdf uploaded"
+    </pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">5</span> Observations Table</h2>
+    <table>
+      <tr><th>Test Case</th><th>Command</th><th>Result</th><th>CO</th></tr>
+      <tr><td>Connect to server</td><td>connect('127.0.0.1', 8888)</td><td>TCP connection established</td><td>CO1, CO3</td></tr>
+      <tr><td>List files</td><td>LIST</td><td>Server returns file list</td><td>CO2</td></tr>
+      <tr><td>Upload 1 MB file</td><td>UPLOAD|report.pdf</td><td>OK — File stored on server</td><td>CO2, CO4</td></tr>
+      <tr><td>Download file</td><td>DOWNLOAD|report.pdf</td><td>OK — File transferred to client</td><td>CO2, CO3</td></tr>
+      <tr><td>Download non-existent</td><td>DOWNLOAD|xyz.txt</td><td>ERROR — File not found</td><td>CO2</td></tr>
+      <tr><td>Multiple clients</td><td>3 concurrent connections</td><td>All handled (threaded server)</td><td>CO3</td></tr>
+      <tr><td>Wireshark capture</td><td>Filter: tcp.port==8888</td><td>Full handshake + data visible</td><td>CO4</td></tr>
+      <tr><td>Throughput test</td><td>10 MB file transfer</td><td>~45 Mbps over localhost</td><td>CO4</td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">6</span> Result</h2>
+    <div class="example">
+      Successfully implemented a multi-threaded File Sharing Application using TCP socket programming. The server handles multiple clients concurrently for LIST, UPLOAD, DOWNLOAD, and QUIT operations. Wireshark analysis confirmed proper TCP handshake, data transfer, and protocol behavior. All COs (1–4) are addressed.
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">7</span> Conclusion</h2>
+    <div class="highlight">
+      This mini project integrates concepts from all four COs: networking components (TCP/IP), application-layer framing (CO2), IP addressing and sockets (CO3), and performance analysis via Wireshark (CO4). The threaded server design ensures scalability, and the simple text-based protocol makes it easy to test and extend. The application is fully functional for file sharing within a college lab environment.
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">8</span> Future Enhancements</h2>
+    <div class="hack">
+      <ul>
+        <li><strong>Encryption:</strong> Add TLS/SSL for secure file transfer.</li>
+        <li><strong>Authentication:</strong> Login system with usernames/passwords.</li>
+        <li><strong>GUI:</strong> Tkinter or web-based interface.</li>
+        <li><strong>Chunking &amp; Resume:</strong> Support large file uploads with progress and resume.</li>
+        <li><strong>Peer-to-Peer:</strong> Allow direct client-to-client transfers after discovery.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">?</span> Viva Questions &amp; Answers</h2>
+    <div class="qa"><strong>Q1.</strong> <span class="q">What is the purpose of this mini project?</span><br><span class="a">To implement a client-server file sharing application that allows multiple users to upload/download files over a LAN, integrating all COs learned in the course.</span></div>
+    <div class="qa"><strong>Q2.</strong> <span class="q">Which transport protocol is used and why?</span><br><span class="a">TCP (SOCK_STREAM) — because file transfer requires reliable, ordered delivery. If a packet is lost, the file would be corrupted. UDP is not suitable.</span></div>
+    <div class="qa"><strong>Q3.</strong> <span class="q">How does the server handle multiple clients?</span><br><span class="a">Each client connection is handled by a separate thread (threading.Thread). This allows concurrent file transfers without blocking.</span></div>
+    <div class="qa"><strong>Q4.</strong> <span class="q">What is the protocol used between client and server?</span><br><span class="a">A simple text-based protocol: COMMAND|arg1|arg2|... Commands: LIST, UPLOAD|filename|size|data, DOWNLOAD|filename, QUIT.</span></div>
+    <div class="qa"><strong>Q5.</strong> <span class="q">How does the server know the file size during upload?</span><br><span class="a">The client sends the file size in the header (UPLOAD|filename|size|), then sends exactly that many bytes. The server reads size bytes after the header.</span></div>
+    <div class="qa"><strong>Q6.</strong> <span class="q">How does this project relate to CO1?</span><br><span class="a">CO1 covers networking components — the project uses TCP/IP protocol stack, Ethernet, and Wi-Fi for communication between client and server computers.</span></div>
+    <div class="qa"><strong>Q7.</strong> <span class="q">How does this project relate to CO4?</span><br><span class="a">CO4 covers network performance — we can use Wireshark to capture packets, measure throughput (data/time), and observe delay during file transfer.</span></div>
+    <div class="qa"><strong>Q8.</strong> <span class="q">What is the purpose of the LIST command?</span><br><span class="a">LIST allows clients to see available files on the server before downloading. The server reads the directory and returns filenames.</span></div>
+    <div class="qa"><strong>Q9.</strong> <span class="q">Can this work over the internet?</span><br><span class="a">Yes, if the server has a public IP and the firewall allows port 8888. However, for security, it should use VPN or SSH tunneling over the internet.</span></div>
+    <div class="qa"><strong>Q10.</strong> <span class="q">How would you add error detection to this protocol?</span><br><span class="a">Add a checksum (e.g., SHA256 or CRC32) in the header. The receiver verifies the checksum after receiving the file and requests retransmission on mismatch.</span></div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">⚡</span> Tricks to Remember</h2>
+    <div class="trick-box">
+      <strong>Mini Project Checklist — "S C U D":</strong>
+      <ul><li><strong>S</strong> — Server: bind, listen, accept (threaded)</li><li><strong>C</strong> — Client: connect, send commands</li><li><strong>U</strong> — Upload: header + data, server writes to file</li><li><strong>D</strong> — Download: request filename, server sends file data</li></ul>
+    </div>
+    <div class="trick-box">
+      <strong>CO Integration — "1-2-3-4":</strong>
+      <ul>
+        <li><strong>CO1</strong> — Network survey → we use TCP/IP, Ethernet</li>
+        <li><strong>CO2</strong> — Framing → our command|data format is application-layer framing</li>
+        <li><strong>CO3</strong> — IP addressing → each host identified by IP:port</li>
+        <li><strong>CO4</strong> — Performance → Wireshark + throughput calculation</li>
+      </ul>
+    </div>
+    <div class="trick-box">
+      <strong>Testing flow: "Connect → List → Upload → Download → Verify"</strong>
+    </div>
+  </div>
+
+  <div class="section" style="background:linear-gradient(135deg,#0f172a,#1e1b4b);border-color:#4338ca;">
+    <h2><span class="num">★</span> Quick Recap</h2>
+    <table>
+      <tr><th>Component</th><th>Technology</th><th>CO</th></tr>
+      <tr><td><strong>Transport</strong></td><td>TCP (reliable, ordered)</td><td>CO1</td></tr>
+      <tr><td><strong>Protocol Format</strong></td><td>COMMAND|arg1|arg2|...</td><td>CO2</td></tr>
+      <tr><td><strong>Addressing</strong></td><td>IP:port (127.0.0.1:8888)</td><td>CO3</td></tr>
+      <tr><td><strong>Testing Tool</strong></td><td>Wireshark, throughput calc</td><td>CO4</td></tr>
+      <tr><td><strong>Concurrency</strong></td><td>Threading (multi-client)</td><td>CO3</td></tr>
+      <tr><td><strong>Storage</strong></td><td>Server filesystem</td><td>CO2</td></tr>
+    </table>
+  </div>
+
+  <div style="text-align:center;padding:20px;color:#475569;font-size:13px;">End of Experiment 13 — Mini Project</div>
+</div>
+</body>
+</html>

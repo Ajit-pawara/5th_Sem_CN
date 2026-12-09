@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment 03 — Framing Methods (Bit Stuffing & Character Stuffing)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #e2e8f0; line-height: 1.7; min-height: 100vh;
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 40px 24px 80px; }
+  .header {
+    text-align: center; padding: 48px 0 32px;
+    border-bottom: 1px solid #334155; margin-bottom: 40px;
+  }
+  .header h1 {
+    font-size: 28px; font-weight: 800;
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .header p { color: #94a3b8; margin-top: 8px; }
+  .header .badge {
+    display: inline-block; background: #1e40af; color: #93c5fd;
+    padding: 4px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-top: 12px;
+  }
+  .section {
+    background: #1e293b; border: 1px solid #334155;
+    border-radius: 16px; padding: 32px; margin-bottom: 28px;
+    transition: box-shadow 0.2s;
+  }
+  .section:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+  .section h2 {
+    font-size: 22px; font-weight: 700; color: #60a5fa;
+    margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+  }
+  .section h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; background: #1e40af; border-radius: 8px;
+    font-size: 14px; color: #fff; flex-shrink: 0;
+  }
+  .section h3 {
+    font-size: 17px; font-weight: 600; color: #c7d2fe;
+    margin: 20px 0 10px;
+  }
+  .section h4 { font-size: 15px; font-weight: 600; color: #a5b4fc; margin: 14px 0 6px; }
+  .section p { color: #cbd5e1; margin-bottom: 10px; }
+  .section ul, .section ol { color: #cbd5e1; margin: 8px 0 12px 20px; }
+  .section li { margin: 4px 0; }
+  table {
+    width: 100%; border-collapse: collapse; margin: 14px 0;
+    border-radius: 10px; overflow: hidden; font-size: 14px;
+  }
+  th { background: #1e40af; color: #bfdbfe; font-weight: 600; padding: 10px 14px; text-align: left; }
+  td { padding: 9px 14px; border-bottom: 1px solid #334155; color: #cbd5e1; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #1a2a42; }
+  tr:nth-child(even) td { background: #1a2538; }
+  .example {
+    background: linear-gradient(135deg, #0f2e1a, #0a1f12);
+    border-left: 4px solid #22c55e; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .example strong { color: #86efac; }
+  .highlight {
+    background: linear-gradient(135deg, #2e1f0a, #1f1508);
+    border-left: 4px solid #f59e0b; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .highlight strong { color: #fcd34d; }
+  .hack {
+    background: linear-gradient(135deg, #2a0f0f, #1a0808);
+    border-left: 4px solid #ef4444; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .hack strong { color: #fca5a5; }
+  .qa {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-left: 4px solid #818cf8; padding: 14px 18px;
+    border-radius: 0 10px 10px 0; margin: 10px 0;
+  }
+  .qa strong { color: #a5b4fc; }
+  .qa .q { color: #fbbf24; font-weight: 600; }
+  .qa .a { color: #86efac; }
+  .trick-box {
+    background: linear-gradient(135deg, #1e1b4b, #172554);
+    border: 1px solid #4338ca; padding: 16px 20px;
+    border-radius: 10px; margin: 14px 0;
+  }
+  .trick-box strong { color: #a5b4fc; }
+  .trick-box ul { margin: 6px 0 0 16px; }
+  .trick-box li { color: #c7d2fe; }
+  .diagram {
+    background: #0f172a; border: 1px solid #334155; border-radius: 12px;
+    padding: 20px; margin: 14px 0; text-align: center; overflow-x: auto;
+  }
+  .diagram pre { color: #22d3ee; font-size: 13px; line-height: 1.5; display: inline-block; text-align: left; }
+  .bit-stream {
+    font-family: 'Courier New', monospace; color: #fbbf24; letter-spacing: 2px;
+    background: #0f172a; padding: 10px 14px; border-radius: 8px; margin: 8px 0;
+    word-break: break-all;
+  }
+  .stuffed { color: #22c55e; font-weight: 700; }
+  @media (max-width: 600px) {
+    .container { padding: 16px; }
+    .section { padding: 20px; }
+    table { font-size: 12px; }
+    th, td { padding: 6px 8px; }
+    .diagram pre { font-size: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>Experiment 03: Framing Methods — Bit Stuffing &amp; Character Stuffing</h1>
+    <p>Computer Networks Lab — B.Tech / BCA / MCA</p>
+    <span class="badge">Experiment No. 03</span>
+  </div>
+
+  <!-- ============ TITLE ============ -->
+  <div class="section">
+    <h2><span class="num">T</span> Title</h2>
+    <p>Framing Methods — Bit Stuffing and Character Stuffing</p>
+  </div>
+
+  <!-- ============ THEORY ============ -->
+  <div class="section">
+    <h2><span class="num">1</span> Theory</h2>
+    <p>Framing is the process of dividing a stream of bits/characters into manageable data units called <strong>frames</strong> at the Data Link Layer (Layer 2). The receiver must be able to identify where a frame starts and ends. Two common framing methods are:</p>
+
+    <h3>Character Stuffing (Byte Stuffing)</h3>
+    <p>Used in byte-oriented protocols (e.g., BISYNC, PPP). Special flag bytes mark frame boundaries:</p>
+    <ul>
+      <li><strong>DLE STX</strong> (Data Link Escape — Start of Text) marks the start of a frame.</li>
+      <li><strong>DLE ETX</strong> (Data Link Escape — End of Text) marks the end of a frame.</li>
+    </ul>
+    <p>If the data itself contains a DLE byte, it is <strong>stuffed</strong> with an extra DLE (i.e., DLE DLE) before transmission. The receiver removes the extra DLE after detecting the flag.</p>
+
+    <h3>Bit Stuffing</h3>
+    <p>Used in bit-oriented protocols (e.g., HDLC, SDLC). A unique flag pattern <strong>01111110</strong> (6 consecutive 1s) marks frame boundaries. To avoid confusion with data containing five 1s in a row:</p>
+    <ul>
+      <li><strong>Sender:</strong> After any five consecutive 1s, insert a 0 (stuff bit).</li>
+      <li><strong>Receiver:</strong> After five consecutive 1s, if next bit is 0, remove it (de-stuff). If next bit is 1 and then 0, it is a flag.</li>
+    </ul>
+
+    <div class="diagram">
+      <pre>
+    Character Stuffing:
+    ┌────────┬─────────────────────────────────┬────────┐
+    │ DLE STX │   Original Data (with escaping) │ DLE ETX│
+    └────────┴─────────────────────────────────┴────────┘
+             Every DLE in data → becomes DLE DLE
+
+    Bit Stuffing:
+    Flag: 01111110
+    Data: ... 011111 0 010 ...  (after five 1s → insert 0)
+    Receiver: after five 1s + 0 → remove the 0
+              after five 1s + 10 → it's a flag (01111110)
+    </pre>
+    </div>
+  </div>
+
+  <!-- ============ PROCEDURE ============ -->
+  <div class="section">
+    <h2><span class="num">2</span> Procedure</h2>
+    <h3>Character Stuffing</h3>
+    <ol>
+      <li>Take the original data string (sequence of characters).</li>
+      <li>Add DLE STX at the beginning of the frame.</li>
+      <li>Scan the data: for every occurrence of DLE, insert an extra DLE before it.</li>
+      <li>Add DLE ETX at the end of the frame.</li>
+      <li>Transmit the stuffed frame.</li>
+      <li>At the receiver: remove DLE STX and DLE ETX, and replace every DLE DLE pair with a single DLE.</li>
+    </ol>
+
+    <h3>Bit Stuffing</h3>
+    <ol>
+      <li>Take the original binary data bitstream.</li>
+      <li>Add flag 01111110 at the beginning and end.</li>
+      <li>Scan the data bits: count consecutive 1s. After five 1s in a row, insert a 0.</li>
+      <li>Transmit the stuffed frame.</li>
+      <li>At the receiver: after five 1s, if next bit is 0 → remove it; if 1 followed by 0 → it's a flag.</li>
+    </ol>
+  </div>
+
+  <!-- ============ EXAMPLES ============ -->
+  <div class="section">
+    <h2><span class="num">3</span> Examples with Step-by-Step</h2>
+
+    <h3>Character Stuffing Example</h3>
+    <p><strong>Original Data:</strong> A B DLE C D E</p>
+    <p><strong>Step 1:</strong> Add DLE STX at start, DLE ETX at end</p>
+    <div class="bit-stream">DLE STX A B DLE C D E DLE ETX</div>
+    <p><strong>Step 2:</strong> Stuff DLE in data → replace DLE with DLE DLE</p>
+    <div class="bit-stream">DLE STX A B <span class="stuffed">DLE DLE</span> C D E DLE ETX</div>
+    <p><strong>Transmitted Frame:</strong> DLE STX A B DLE DLE C D E DLE ETX</p>
+    <p><strong>At Receiver:</strong> Strip flags, replace DLE DLE → DLE → recovers: A B DLE C D E</p>
+
+    <h3>Bit Stuffing Example</h3>
+    <p><strong>Original Data:</strong> 011011111010111110</p>
+    <p><strong>Step 1:</strong> Add flags at both ends</p>
+    <div class="bit-stream">01111110 011011111010111110 01111110</div>
+    <p><strong>Step 2:</strong> Scan data, after five 1s insert a 0:</p>
+    <div class="bit-stream">011011111<span class="stuffed">0</span>1011111<span class="stuffed">0</span>0</div>
+    <p><strong>Transmitted Frame:</strong> 01111110 0110111110101111100 01111110</p>
+    <p><strong>At Receiver:</strong> After 11111, if next is 0 → remove it: reconstructs original data.</p>
+  </div>
+
+  <!-- ============ OBSERVATIONS ============ -->
+  <div class="section">
+    <h2><span class="num">4</span> Observations Table</h2>
+    <table>
+      <tr><th>Method</th><th>Original Data</th><th>Stuffed Frame</th><th>De-stuffed Data</th></tr>
+      <tr>
+        <td><strong>Character Stuffing</strong></td>
+        <td>A B DLE C D E</td>
+        <td>DLE STX A B DLE DLE C D E DLE ETX</td>
+        <td>A B DLE C D E</td>
+      </tr>
+      <tr>
+        <td><strong>Character Stuffing</strong></td>
+        <td>HELLO</td>
+        <td>DLE STX HELLO DLE ETX</td>
+        <td>HELLO</td>
+      </tr>
+      <tr>
+        <td><strong>Bit Stuffing</strong></td>
+        <td>011011111010111110</td>
+        <td>01111110 0110111110101111100 01111110</td>
+        <td>011011111010111110</td>
+      </tr>
+      <tr>
+        <td><strong>Bit Stuffing</strong></td>
+        <td>1111111111</td>
+        <td>01111110 111110111110 01111110</td>
+        <td>1111111111</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ============ RESULT ============ -->
+  <div class="section">
+    <h2><span class="num">5</span> Result</h2>
+    <div class="example">
+      Successfully demonstrated Bit Stuffing and Character Stuffing framing methods. In Character Stuffing, DLE bytes in data are escaped with an extra DLE. In Bit Stuffing, a 0 is inserted after five consecutive 1s to prevent confusion with the flag pattern 01111110.
+    </div>
+  </div>
+
+  <!-- ============ CONCLUSION ============ -->
+  <div class="section">
+    <h2><span class="num">6</span> Conclusion</h2>
+    <div class="highlight">
+      Both framing methods ensure reliable frame boundary detection at the receiver. Character Stuffing is simpler but byte-oriented and less efficient for binary data. Bit Stuffing handles arbitrary binary data efficiently and is used in modern protocols like HDLC, PPP, and Ethernet.
+    </div>
+  </div>
+
+  <!-- =========== DIAGRAM ============ -->
+  <div class="section">
+    <h2><span class="num">7</span> Process Diagram</h2>
+    <div class="diagram">
+      <pre>
+        ┌─────────────────── SENDER ───────────────────┐
+        │  Original Data                                │
+        │       │                                       │
+        │       ▼                                       │
+        │  ┌──────────┐                                 │
+        │  │  FRAMING  │  (Stuff bits/bytes)            │
+        │  └─────┬────┘                                 │
+        │        ▼                                       │
+        │  Stuffed Frame                                 │
+        │  [Flag][Data with stuffed bits/bytes][Flag]    │
+        └────────┼───────────────────────────────────────┘
+                 │  Transmission (Physical Layer)
+        ┌────────┼───────────────────────────────────────┐
+        │  ┌─────▼────┐                                 │
+        │  │DEFRAMING │  (Remove stuffed bits/bytes)    │
+        │  └─────┬────┘                                 │
+        │        ▼                                       │
+        │  Original Data (reconstructed)                 │
+        └─────────────────── RECEIVER ──────────────────┘
+    </pre>
+    </div>
+  </div>
+
+  <!-- ============ Q&A ============ -->
+  <div class="section">
+    <h2><span class="num">?</span> Viva Questions &amp; Answers</h2>
+
+    <div class="qa">
+      <strong>Q1.</strong> <span class="q">What is framing in data link layer?</span><br>
+      <span class="a">Framing is the process of dividing a stream of bits/bytes into discrete units called frames, with identifiable start and end boundaries, so the receiver can extract each message correctly.</span>
+    </div>
+    <div class="qa">
+      <strong>Q2.</strong> <span class="q">What is the flag pattern used in bit stuffing?</span><br>
+      <span class="a">01111110 (6 consecutive 1s) — this unique pattern marks the start and end of a frame in bit-oriented protocols like HDLC.</span>
+    </div>
+    <div class="qa">
+      <strong>Q3.</strong> <span class="q">Why do we need stuffing?</span><br>
+      <span class="a">Without stuffing, if the data coincidentally contains the same pattern as the flag, the receiver would mistakenly detect a frame boundary — causing data corruption. Stuffing ensures data transparency.</span>
+    </div>
+    <div class="qa">
+      <strong>Q4.</strong> <span class="q">What happens at the receiver in bit stuffing?</span><br>
+      <span class="a">The receiver scans the bitstream. After five consecutive 1s: if next bit is 0 → remove it (de-stuff). If next bit is 1 followed by 0 → it is the flag (frame boundary).</span>
+    </div>
+    <div class="qa">
+      <strong>Q5.</strong> <span class="q">What are DLE STX and DLE ETX?</span><br>
+      <span class="a">DLE (Data Link Escape) STX (Start of Text) marks the beginning of a frame. DLE ETX (End of Text) marks the end. Both are defined in byte-oriented protocols.</span>
+    </div>
+    <div class="qa">
+      <strong>Q6.</strong> <span class="q">What is the disadvantage of character stuffing?</span><br>
+      <span class="a">It depends on the 8-bit character set and is less efficient for binary data (which has many DLE-like bytes). Bit stuffing works directly on arbitrary bits and is more flexible.</span>
+    </div>
+    <div class="qa">
+      <strong>Q7.</strong> <span class="q">In which protocols is bit stuffing used?</span><br>
+      <span class="a">HDLC (High-Level Data Link Control), SDLC, PPP (Point-to-Point Protocol), and USB use bit stuffing.</span>
+    </div>
+    <div class="qa">
+      <strong>Q8.</strong> <span class="q">What is the maximum overhead caused by bit stuffing?</span><br>
+      <span class="a">In the worst case (data of all 1s), a 0 is inserted after every five 1s — causing 20% overhead (1 extra bit per 5 data bits). On average, overhead is very low (~1–2%).</span>
+    </div>
+    <div class="qa">
+      <strong>Q9.</strong> <span class="q">Can bit stuffing errors be detected?</span><br>
+      <span class="a">Yes. If the receiver sees six or more consecutive 1s in the data, it indicates an error (the stuffing rule was violated, or flag is corrupted).</span>
+    </div>
+    <div class="qa">
+      <strong>Q10.</strong> <span class="q">What does "data transparency" mean in framing?</span><br>
+      <span class="a">Data transparency means the protocol can carry arbitrary data (including patterns that look like flags) without confusing the receiver — achieved through stuffing.</span>
+    </div>
+  </div>
+
+  <!-- ============ TRICKS TO REMEMBER ============ -->
+  <div class="section">
+    <h2><span class="num">⚡</span> Tricks to Remember</h2>
+
+    <div class="trick-box">
+      <strong>Mnemonic — "BIT" for Bit Stuffing:</strong>
+      <ul>
+        <li><strong>B</strong> — Bit-oriented protocol</li>
+        <li><strong>I</strong> — Insert 0 after five 1s</li>
+        <li><strong>T</strong> — Then transmit</li>
+      </ul>
+    </div>
+
+    <div class="trick-box">
+      <strong>Mnemonic — "CHAR" for Character Stuffing:</strong>
+      <ul>
+        <li><strong>C</strong> — Character/Byte oriented</li>
+        <li><strong>H</strong> — Have DLE STX / DLE ETX flags</li>
+        <li><strong>A</strong> — Add extra DLE before each DLE in data</li>
+        <li><strong>R</strong> — Recover by removing extra DLE at receiver</li>
+      </ul>
+    </div>
+
+    <div class="trick-box">
+      <strong>Flag Patterns — Easy to remember:</strong>
+      <ul>
+        <li>Bit Stuffing Flag: <strong>01111110</strong> → Zero + Six 1s + Zero</li>
+        <li>Character Stuffing Flags: <strong>DLE STX</strong> (start), <strong>DLE ETX</strong> (end)</li>
+        <li>Remember: "After Five 1s, Insert 0" → <strong>AFIO</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============ FINAL SUMMARY ============ -->
+  <div class="section" style="background: linear-gradient(135deg, #0f172a, #1e1b4b); border-color: #4338ca;">
+    <h2><span class="num">★</span> Quick Recap</h2>
+    <table>
+      <tr><th>Aspect</th><th>Bit Stuffing</th><th>Character Stuffing</th></tr>
+      <tr><td><strong>Works on</strong></td><td>Bits (binary stream)</td><td>Bytes/Characters</td></tr>
+      <tr><td><strong>Flag</strong></td><td>01111110</td><td>DLE STX / DLE ETX</td></tr>
+      <tr><td><strong>Stuffing Rule</strong></td><td>Insert 0 after 11111</td><td>Insert DLE before DLE</td></tr>
+      <tr><td><strong>Overhead</strong></td><td>~1–20% variable</td><td>Variable per byte</td></tr>
+      <tr><td><strong>Used in</strong></td><td>HDLC, SDLC, PPP</td><td>BISYNC, older protocols</td></tr>
+    </table>
+  </div>
+
+  <div style="text-align:center; padding:20px; color:#475569; font-size:13px;">
+    End of Experiment 03
+  </div>
+</div>
+
+</body>
+</html>

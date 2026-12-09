@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment 07 — Shortest Path Routing Algorithm</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);
+    color:#e2e8f0;line-height:1.7;min-height:100vh;
+  }
+  .container { max-width:960px; margin:0 auto; padding:40px 24px 80px; }
+  .header { text-align:center; padding:48px 0 32px; border-bottom:1px solid #334155; margin-bottom:40px; }
+  .header h1 {
+    font-size:28px; font-weight:800;
+    background:linear-gradient(135deg,#60a5fa,#a78bfa);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    background-clip:text;
+  }
+  .header p { color:#94a3b8; margin-top:8px; }
+  .header .badge {
+    display:inline-block; background:#1e40af; color:#93c5fd;
+    padding:4px 16px; border-radius:20px; font-size:13px; font-weight:600; margin-top:12px;
+  }
+  .section {
+    background:#1e293b; border:1px solid #334155; border-radius:16px;
+    padding:32px; margin-bottom:28px; transition:box-shadow 0.2s;
+  }
+  .section:hover { box-shadow:0 8px 32px rgba(0,0,0,0.3); }
+  .section h2 {
+    font-size:22px; font-weight:700; color:#60a5fa;
+    margin-bottom:16px; display:flex; align-items:center; gap:10px;
+  }
+  .section h2 .num {
+    display:inline-flex; align-items:center; justify-content:center;
+    width:32px; height:32px; background:#1e40af; border-radius:8px;
+    font-size:14px; color:#fff; flex-shrink:0;
+  }
+  .section h3 { font-size:17px; font-weight:600; color:#c7d2fe; margin:20px 0 10px; }
+  .section h4 { font-size:15px; font-weight:600; color:#a5b4fc; margin:14px 0 6px; }
+  .section p { color:#cbd5e1; margin-bottom:10px; }
+  .section ul,.section ol { color:#cbd5e1; margin:8px 0 12px 20px; }
+  .section li { margin:4px 0; }
+  table { width:100%; border-collapse:collapse; margin:14px 0; border-radius:10px; overflow:hidden; font-size:14px; }
+  th { background:#1e40af; color:#bfdbfe; font-weight:600; padding:10px 14px; text-align:left; }
+  td { padding:9px 14px; border-bottom:1px solid #334155; color:#cbd5e1; }
+  tr:last-child td { border-bottom:none; }
+  tr:hover td { background:#1a2a42; }
+  tr:nth-child(even) td { background:#1a2538; }
+  .example {
+    background:linear-gradient(135deg,#0f2e1a,#0a1f12);
+    border-left:4px solid #22c55e; padding:16px 20px;
+    border-radius:0 10px 10px 0; margin:14px 0;
+  }
+  .example strong { color:#86efac; }
+  .highlight {
+    background:linear-gradient(135deg,#2e1f0a,#1f1508);
+    border-left:4px solid #f59e0b; padding:16px 20px;
+    border-radius:0 10px 10px 0; margin:14px 0;
+  }
+  .highlight strong { color:#fcd34d; }
+  .hack {
+    background:linear-gradient(135deg,#2a0f0f,#1a0808);
+    border-left:4px solid #ef4444; padding:16px 20px;
+    border-radius:0 10px 10px 0; margin:14px 0;
+  }
+  .hack strong { color:#fca5a5; }
+  .qa {
+    background:linear-gradient(135deg,#1a1a2e,#16213e);
+    border-left:4px solid #818cf8; padding:14px 18px;
+    border-radius:0 10px 10px 0; margin:10px 0;
+  }
+  .qa strong { color:#a5b4fc; }
+  .qa .q { color:#fbbf24; font-weight:600; }
+  .qa .a { color:#86efac; }
+  .trick-box {
+    background:linear-gradient(135deg,#1e1b4b,#172554);
+    border:1px solid #4338ca; padding:16px 20px;
+    border-radius:10px; margin:14px 0;
+  }
+  .trick-box strong { color:#a5b4fc; }
+  .trick-box ul { margin:6px 0 0 16px; }
+  .trick-box li { color:#c7d2fe; }
+  .diagram {
+    background:#0f172a; border:1px solid #334155; border-radius:12px;
+    padding:20px; margin:14px 0; text-align:center; overflow-x:auto;
+  }
+  .diagram pre { color:#22d3ee; font-size:13px; line-height:1.5; display:inline-block; text-align:left; }
+  @media (max-width:600px) {
+    .container { padding:16px; }
+    .section { padding:20px; }
+    table { font-size:12px; }
+    th,td { padding:6px 8px; }
+    .diagram pre { font-size:10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>Experiment 07: Shortest Path Routing Algorithm</h1>
+    <p>Computer Networks Lab — B.Tech / BCA / MCA</p>
+    <span class="badge">Experiment No. 07</span>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">T</span> Title</h2>
+    <p>Shortest Path Routing Algorithm</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">1</span> Theory</h2>
+    <p><strong>Routing</strong> is the process of selecting the best path for data packets to travel from source to destination across a network. <strong>Shortest Path Routing</strong> algorithms find the minimum-cost path based on metrics like hop count, bandwidth, delay, or cost.</p>
+
+    <h3>Dijkstra's Algorithm (Link-State Routing)</h3>
+    <ul>
+      <li>Used in OSPF (Open Shortest Path First).</li>
+      <li>Each router knows the complete network topology (link-state database).</li>
+      <li>Computes shortest path from source to all destinations using <strong>Dijkstra's algorithm</strong>.</li>
+      <li>Works by iteratively adding the node with the smallest known distance.</li>
+    </ul>
+
+    <h3>Bellman-Ford Algorithm (Distance-Vector Routing)</h3>
+    <ul>
+      <li>Used in RIP (Routing Information Protocol).</li>
+      <li>Each router only knows its neighbors and the cost to reach them.</li>
+      <li>Routers exchange distance vectors periodically and update their tables.</li>
+      <li>Can handle negative edge weights (but not negative cycles).</li>
+    </ul>
+
+    <div class="diagram">
+      <pre>
+      Sample Network Graph:
+              (4)       (3)
+          A ─────── B ─────── D
+          │         |         │
+         (2)       (1)       (5)
+          │         |         │
+          C ─────── E ─────── F
+              (7)       (2)
+
+      Shortest Path A → F (Dijkstra):
+      A→C (2) → E (2+7=9) → F (9+2=11)  = 11
+      A→B (4) → D (4+3=7) → F (7+5=12)  = 12
+      A→B (4) → E (4+1=5) → F (5+2=7)   = 7  ✓ Shortest
+    </pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">2</span> Procedure</h2>
+    <h3>Dijkstra's Algorithm</h3>
+    <ol>
+      <li>Initialize distance of source node = 0, all others = ∞.</li>
+      <li>Create a set of unvisited nodes.</li>
+      <li>Select the unvisited node with smallest known distance.</li>
+      <li>For each neighbor, calculate distance = current node distance + edge weight.</li>
+      <li>If new distance < known distance, update it and record the previous node.</li>
+      <li>Mark current node as visited.</li>
+      <li>Repeat from step 3 until all nodes visited.</li>
+      <li>Trace back from destination to source using previous nodes to get the shortest path.</li>
+    </ol>
+
+    <h3>Bellman-Ford Algorithm</h3>
+    <ol>
+      <li>Initialize distance of source = 0, all others = ∞.</li>
+      <li>Repeat |V|−1 times: For each edge (u→v), if dist[u] + w < dist[v], update dist[v].</li>
+      <li>Check for negative cycles: if any edge can still be relaxed, a negative cycle exists.</li>
+    </ol>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">3</span> Worked Example — Dijkstra's Algorithm</h2>
+    <p><strong>Given Network:</strong> Nodes A,B,C,D,E with edges: A-B(4), A-C(2), B-D(3), B-E(1), C-E(7), D-F(5), E-F(2)</p>
+    <p><strong>Source:</strong> A &nbsp; <strong>Destination:</strong> F</p>
+
+    <table>
+      <tr><th>Step</th><th>Visited</th><th>dist[A]</th><th>dist[B]</th><th>dist[C]</th><th>dist[D]</th><th>dist[E]</th><th>dist[F]</th><th>Selected</th></tr>
+      <tr><td>0</td><td>—</td><td>0</td><td>∞</td><td>∞</td><td>∞</td><td>∞</td><td>∞</td><td>A</td></tr>
+      <tr><td>1</td><td>A</td><td>0</td><td>4</td><td>2</td><td>∞</td><td>∞</td><td>∞</td><td>C</td></tr>
+      <tr><td>2</td><td>A,C</td><td>0</td><td>4</td><td>2</td><td>∞</td><td>9</td><td>∞</td><td>B</td></tr>
+      <tr><td>3</td><td>A,C,B</td><td>0</td><td>4</td><td>2</td><td>7 (B→D)</td><td>5 (B→E)</td><td>∞</td><td>E</td></tr>
+      <tr><td>4</td><td>A,C,B,E</td><td>0</td><td>4</td><td>2</td><td>7</td><td>5</td><td>7 (E→F)</td><td>D</td></tr>
+      <tr><td>5</td><td>A,C,B,E,D</td><td>0</td><td>4</td><td>2</td><td>7</td><td>5</td><td>7</td><td>F</td></tr>
+    </table>
+
+    <p><strong>Shortest Path A → F:</strong> A → B (4) → E (1) → F (2) = Total cost <strong>7</strong></p>
+    <p class="example">Path: <strong>A → B → E → F</strong> with total cost 7</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">4</span> Python Simulation</h2>
+    <div class="example">
+      <pre style="color:#86efac;font-size:13px;overflow-x:auto;">
+import heapq
+
+def dijkstra(graph, start):
+    distances = {node: float('inf') for node in graph}
+    distances[start] = 0
+    prev = {node: None for node in graph}
+    pq = [(0, start)]
+
+    while pq:
+        cur_dist, cur = heapq.heappop(pq)
+        if cur_dist > distances[cur]: continue
+        for neighbor, weight in graph[cur].items():
+            new_dist = cur_dist + weight
+            if new_dist < distances[neighbor]:
+                distances[neighbor] = new_dist
+                prev[neighbor] = cur
+                heapq.heappush(pq, (new_dist, neighbor))
+    return distances, prev
+
+graph = {
+    'A': {'B': 4, 'C': 2},
+    'B': {'A': 4, 'D': 3, 'E': 1},
+    'C': {'A': 2, 'E': 7},
+    'D': {'B': 3, 'F': 5},
+    'E': {'B': 1, 'C': 7, 'F': 2},
+    'F': {'D': 5, 'E': 2}
+}
+
+distances, prev = dijkstra(graph, 'A')
+print("Shortest distances from A:", distances)
+# Path A→F
+path = []
+node = 'F'
+while node:
+    path.append(node)
+    node = prev[node]
+print("Path A→F:", ' → '.join(reversed(path)))
+</pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">5</span> Observations Table</h2>
+    <table>
+      <tr><th>Source</th><th>Destination</th><th>Shortest Path</th><th>Total Cost</th><th>Algorithm</th></tr>
+      <tr><td>A</td><td>F</td><td>A → B → E → F</td><td>7</td><td>Dijkstra</td></tr>
+      <tr><td>A</td><td>D</td><td>A → B → D</td><td>7</td><td>Dijkstra</td></tr>
+      <tr><td>A</td><td>C</td><td>A → C</td><td>2</td><td>Dijkstra</td></tr>
+      <tr><td>B</td><td>F</td><td>B → E → F</td><td>3</td><td>Dijkstra</td></tr>
+      <tr><td>C</td><td>D</td><td>C → A → B → D</td><td>9</td><td>Dijkstra</td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">6</span> Result</h2>
+    <div class="example">
+      Successfully implemented Dijkstra's shortest path algorithm. The shortest path from A to F was found to be A→B→E→F with total cost 7. The algorithm correctly computed minimum distances to all nodes in the network.
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">7</span> Conclusion</h2>
+    <div class="highlight">
+      Dijkstra's algorithm efficiently finds the shortest path in a weighted graph with non-negative edges. It is the foundation of link-state routing protocols like OSPF. Bellman-Ford is used in distance-vector protocols like RIP. Shortest path routing is essential for efficient data delivery in computer networks.
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">?</span> Viva Questions &amp; Answers</h2>
+    <div class="qa"><strong>Q1.</strong> <span class="q">What is the difference between Dijkstra and Bellman-Ford?</span><br><span class="a">Dijkstra works with non-negative weights only and uses a greedy approach. Bellman-Ford works with negative weights too but is slower (O(VE) vs O(E log V)).</span></div>
+    <div class="qa"><strong>Q2.</strong> <span class="q">What routing protocols use Dijkstra's algorithm?</span><br><span class="a">OSPF (Open Shortest Path First) and IS-IS use Dijkstra's algorithm for link-state routing.</span></div>
+    <div class="qa"><strong>Q3.</strong> <span class="q">What routing protocols use Bellman-Ford?</span><br><span class="a">RIP (Routing Information Protocol) uses the Bellman-Ford algorithm for distance-vector routing.</span></div>
+    <div class="qa"><strong>Q4.</strong> <span class="q">What is the time complexity of Dijkstra's algorithm?</span><br><span class="a">O((V+E) log V) with a binary heap, or O(V²) with a simple array implementation.</span></div>
+    <div class="qa"><strong>Q5.</strong> <span class="q">Can Dijkstra handle negative edge weights?</span><br><span class="a">No. Dijkstra assumes that adding an edge always increases the path cost. Negative weights can cause incorrect results (Bellman-Ford handles them).</span></div>
+    <div class="qa"><strong>Q6.</strong> <span class="q">What is a routing table?</span><br><span class="a">A data structure stored in a router that maps destination networks to the next-hop router and interface. It is built by routing algorithms/protocols.</span></div>
+    <div class="qa"><strong>Q7.</strong> <span class="q">What is the difference between link-state and distance-vector routing?</span><br><span class="a">Link-state (OSPF): each router knows full topology. Distance-vector (RIP): each router only knows distances to neighbors and shares summaries.</span></div>
+    <div class="qa"><strong>Q8.</strong> <span class="q">What is the count-to-infinity problem?</span><br><span class="a">A problem in distance-vector routing where routers incrementally increase the cost to an unreachable destination. Solved by split horizon, route poisoning, or hold-down timers.</span></div>
+    <div class="qa"><strong>Q9.</strong> <span class="q">What is the metric used in RIP?</span><br><span class="a">Hop count. Maximum 15 hops (16 = infinity/unreachable).</span></div>
+    <div class="qa"><strong>Q10.</strong> <span class="q">What is the metric used in OSPF?</span><br><span class="a">Cost = reference bandwidth / interface bandwidth (typically 100 Mbps / bandwidth). Lower cost = better path.</span></div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">⚡</span> Tricks to Remember</h2>
+    <div class="trick-box">
+      <strong>Mnemonic — "Dijkstra = D.I.J.":</strong>
+      <ul>
+        <li><strong>D</strong> — Distance array (initialize)</li>
+        <li><strong>I</strong> — Iterate (pick smallest unvisited)</li>
+        <li><strong>J</strong> — Jump to neighbors (relax edges)</li>
+      </ul>
+    </div>
+    <div class="trick-box">
+      <strong>Difference at a glance:</strong>
+      <ul>
+        <li><strong>OSPF (Dijkstra):</strong> "O See the Full map" — knows entire topology (Link-State)</li>
+        <li><strong>RIP (Bellman-Ford):</strong> "Rumors In the Path" — only knows what neighbors say (Distance-Vector)</li>
+      </ul>
+    </div>
+    <div class="trick-box">
+      <strong>Shortest Path = "Relax edges, pick minimum, repeat":</strong>
+      <ul>
+        <li>Dijkstra: Greedy — always picks closest unvisited node</li>
+        <li>Bellman-Ford: Exhaustive — relaxes all edges |V|−1 times</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" style="background:linear-gradient(135deg,#0f172a,#1e1b4b);border-color:#4338ca;">
+    <h2><span class="num">★</span> Quick Recap</h2>
+    <table>
+      <tr><th>Aspect</th><th>Dijkstra (Link-State)</th><th>Bellman-Ford (Distance-Vector)</th></tr>
+      <tr><td><strong>Approach</strong></td><td>Greedy</td><td>Dynamic Programming</td></tr>
+      <tr><td><strong>Negative edges</strong></td><td>No</td><td>Yes</td></tr>
+      <tr><td><strong>Complexity</strong></td><td>O((V+E)log V)</td><td>O(VE)</td></tr>
+      <tr><td><strong>Protocol</strong></td><td>OSPF, IS-IS</td><td>RIP</td></tr>
+      <tr><td><strong>Topology knowledge</strong></td><td>Full (global)</td><td>Neighbor only (local)</td></tr>
+    </table>
+  </div>
+
+  <div style="text-align:center;padding:20px;color:#475569;font-size:13px;">End of Experiment 07</div>
+</div>
+</body>
+</html>

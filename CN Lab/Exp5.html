@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment 05 — Go Back N & Selective Repeat (Sliding Window)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #e2e8f0; line-height: 1.7; min-height: 100vh;
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 40px 24px 80px; }
+  .header {
+    text-align: center; padding: 48px 0 32px;
+    border-bottom: 1px solid #334155; margin-bottom: 40px;
+  }
+  .header h1 {
+    font-size: 28px; font-weight: 800;
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .header p { color: #94a3b8; margin-top: 8px; }
+  .header .badge {
+    display: inline-block; background: #1e40af; color: #93c5fd;
+    padding: 4px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-top: 12px;
+  }
+  .section {
+    background: #1e293b; border: 1px solid #334155;
+    border-radius: 16px; padding: 32px; margin-bottom: 28px;
+    transition: box-shadow 0.2s;
+  }
+  .section:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+  .section h2 {
+    font-size: 22px; font-weight: 700; color: #60a5fa;
+    margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+  }
+  .section h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; background: #1e40af; border-radius: 8px;
+    font-size: 14px; color: #fff; flex-shrink: 0;
+  }
+  .section h3 {
+    font-size: 17px; font-weight: 600; color: #c7d2fe;
+    margin: 20px 0 10px;
+  }
+  .section h4 { font-size: 15px; font-weight: 600; color: #a5b4fc; margin: 14px 0 6px; }
+  .section p { color: #cbd5e1; margin-bottom: 10px; }
+  .section ul, .section ol { color: #cbd5e1; margin: 8px 0 12px 20px; }
+  .section li { margin: 4px 0; }
+  table {
+    width: 100%; border-collapse: collapse; margin: 14px 0;
+    border-radius: 10px; overflow: hidden; font-size: 14px;
+  }
+  th { background: #1e40af; color: #bfdbfe; font-weight: 600; padding: 10px 14px; text-align: left; }
+  td { padding: 9px 14px; border-bottom: 1px solid #334155; color: #cbd5e1; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #1a2a42; }
+  tr:nth-child(even) td { background: #1a2538; }
+  .example {
+    background: linear-gradient(135deg, #0f2e1a, #0a1f12);
+    border-left: 4px solid #22c55e; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .example strong { color: #86efac; }
+  .highlight {
+    background: linear-gradient(135deg, #2e1f0a, #1f1508);
+    border-left: 4px solid #f59e0b; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .highlight strong { color: #fcd34d; }
+  .hack {
+    background: linear-gradient(135deg, #2a0f0f, #1a0808);
+    border-left: 4px solid #ef4444; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .hack strong { color: #fca5a5; }
+  .qa {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-left: 4px solid #818cf8; padding: 14px 18px;
+    border-radius: 0 10px 10px 0; margin: 10px 0;
+  }
+  .qa strong { color: #a5b4fc; }
+  .qa .q { color: #fbbf24; font-weight: 600; }
+  .qa .a { color: #86efac; }
+  .trick-box {
+    background: linear-gradient(135deg, #1e1b4b, #172554);
+    border: 1px solid #4338ca; padding: 16px 20px;
+    border-radius: 10px; margin: 14px 0;
+  }
+  .trick-box strong { color: #a5b4fc; }
+  .trick-box ul { margin: 6px 0 0 16px; }
+  .trick-box li { color: #c7d2fe; }
+  .diagram {
+    background: #0f172a; border: 1px solid #334155; border-radius: 12px;
+    padding: 20px; margin: 14px 0; text-align: center; overflow-x: auto;
+  }
+  .diagram pre { color: #22d3ee; font-size: 13px; line-height: 1.5; display: inline-block; text-align: left; }
+  @media (max-width: 600px) {
+    .container { padding: 16px; }
+    .section { padding: 20px; }
+    table { font-size: 12px; }
+    th, td { padding: 6px 8px; }
+    .diagram pre { font-size: 9px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>Experiment 05: Simulate Go Back N &amp; Selective Repeat Modes of Sliding Window Protocol</h1>
+    <p>Computer Networks Lab — B.Tech / BCA / MCA</p>
+    <span class="badge">Experiment No. 05</span>
+  </div>
+
+  <!-- ============ TITLE ============ -->
+  <div class="section">
+    <h2><span class="num">T</span> Title</h2>
+    <p>Simulate Go Back N and Selective Repeat Modes of Sliding Window Protocol</p>
+  </div>
+
+  <!-- ============ THEORY ============ -->
+  <div class="section">
+    <h2><span class="num">1</span> Theory</h2>
+
+    <p><strong>Sliding Window Protocol</strong> is a flow control mechanism at the Data Link Layer (and Transport Layer) that allows the sender to transmit multiple frames before receiving an acknowledgment. The "window" slides as ACKs are received.</p>
+
+    <h3>Go Back N (GBN) ARQ</h3>
+    <ul>
+      <li>The sender can transmit up to N (window size) frames without ACK.</li>
+      <li>If a frame is lost or corrupted, the sender <strong>goes back</strong> to that frame and retransmits it and <strong>all subsequent</strong> frames.</li>
+      <li>The receiver only accepts frames in order. Out-of-order frames are discarded.</li>
+      <li>Uses a single timer for the oldest unacknowledged frame.</li>
+      <li><strong>Advantage:</strong> Simple to implement. <strong>Disadvantage:</strong> Wasted bandwidth — retransmits many frames even if only one is lost.</li>
+    </ul>
+
+    <h3>Selective Repeat (SR) ARQ</h3>
+    <ul>
+      <li>The sender can transmit up to N frames without ACK.</li>
+      <li>Only the <strong>lost/corrupted frame</strong> is retransmitted — not subsequent ones.</li>
+      <li>The receiver buffers out-of-order frames and ACKs each received frame individually.</li>
+      <li>Uses individual timers per frame (or per group).</li>
+      <li><strong>Advantage:</strong> Efficient bandwidth usage. <strong>Disadvantage:</strong> More complex (needs buffering and sequencing at receiver).</li>
+    </ul>
+
+    <div class="diagram">
+      <pre>
+      ┌─────────────────────────────────────────────────┐
+      │              SENDER WINDOW                       │
+      │  ┌───┬───┬───┬───┬───┬───┬───┬───┐             │
+      │  │ 0 │ 1 │ 2 │ 3 │ 4 │ 5 │ 6 │ 7 │  ...        │
+      │  └───┴───┴───┴───┴───┴───┴───┴───┘             │
+      │    ▲                       ▲                     │
+      │    │                       │                     │
+      │   Sent & ACKed           Can send               │
+      │   (window slid)         (window size N)         │
+      └─────────────────────────────────────────────────┘
+
+      Go Back N:  Lost frame 2 → retransmit 2,3,4,5
+      Selective Repeat: Lost frame 2 → retransmit only 2
+    </pre>
+    </div>
+  </div>
+
+  <!-- ============ PROCEDURE ============ -->
+  <div class="section">
+    <h2><span class="num">2</span> Procedure</h2>
+    <ol>
+      <li>Set the window size N (e.g., 4) and total number of frames to send (e.g., 10).</li>
+      <li>Simulate the sender: send frames one by one up to the window limit.</li>
+      <li>Simulate ACK reception after a random/programmed delay.</li>
+      <li>Simulate a lost frame (randomly drop a frame or its ACK).</li>
+      <li>
+        <strong>For Go Back N:</strong>
+        <ul>
+          <li>Start a single timer for the oldest unacknowledged frame.</li>
+          <li>If timeout occurs, retransmit from the lost frame onwards.</li>
+          <li>Receiver discards any out-of-order frames.</li>
+        </ul>
+      </li>
+      <li>
+        <strong>For Selective Repeat:</strong>
+        <ul>
+          <li>Start individual timers for each transmitted frame.</li>
+          <li>If timeout occurs on a specific frame, retransmit only that frame.</li>
+          <li>Receiver stores out-of-order frames in a buffer and delivers them in order.</li>
+        </ul>
+      </li>
+      <li>Show the sequence of events, window slides, and retransmissions.</li>
+      <li>Compare the total number of transmissions in both approaches.</li>
+    </ol>
+  </div>
+
+  <!-- ============ SIMULATION EXAMPLE ============ -->
+  <div class="section">
+    <h2><span class="num">3</span> Simulation (Window Size = 4, Frames 0–7)</h2>
+
+    <h3>Scenario: Frame 2 is lost</h3>
+
+    <h4>Go Back N — Events</h4>
+    <table>
+      <tr><th>Time</th><th>Event</th><th>Sender Window</th><th>Action</th></tr>
+      <tr><td>t0</td><td>Send 0,1,2,3</td><td>[0,1,2,3]</td><td>Transmit</td></tr>
+      <tr><td>t1</td><td>ACK 0 arrives</td><td>[1,2,3,4]</td><td>Slide window, send 4</td></tr>
+      <tr><td>t2</td><td>ACK 1 arrives</td><td>[2,3,4,5]</td><td>Slide, send 5</td></tr>
+      <tr><td>t3</td><td><span class="hack" style="display:inline;padding:2px 8px;">Frame 2 LOST</span></td><td>[2,3,4,5]</td><td>No ACK for frame 2</td></tr>
+      <tr><td>t4</td><td>Timer expires</td><td>[2,3,4,5]</td><td>Timeout!</td></tr>
+      <tr><td>t5</td><td>Retransmit 2,3,4,5</td><td>[2,3,4,5]</td><td>Go back to frame 2</td></tr>
+      <tr><td>t6</td><td>ACK 2,3,4,5 arrive</td><td>[6,7]</td><td>Continue</td></tr>
+    </table>
+    <p class="highlight"><strong>Total Transmissions:</strong> 10 original + 4 retransmitted = 14 frames</p>
+
+    <h4>Selective Repeat — Events</h4>
+    <table>
+      <tr><th>Time</th><th>Event</th><th>Sender Window</th><th>Receiver Buffer</th><th>Action</th></tr>
+      <tr><td>t0</td><td>Send 0,1,2,3</td><td>[0,1,2,3]</td><td>—</td><td>Transmit</td></tr>
+      <tr><td>t1</td><td>ACK 0 arrives</td><td>[1,2,3,4]</td><td>—</td><td>Send 4</td></tr>
+      <tr><td>t2</td><td>ACK 1 arrives</td><td>[2,3,4,5]</td><td>—</td><td>Send 5</td></tr>
+      <tr><td>t3</td><td><span class="hack" style="display:inline;padding:2px 8px;">Frame 2 LOST</span></td><td>[2,3,4,5]</td><td>—</td><td>3,4,5 received, buffered</td></tr>
+      <tr><td>t4</td><td>ACK 3 arrives</td><td>[2,4,5,6]</td><td>3,4,5</td><td>Send 6</td></tr>
+      <tr><td>t5</td><td>ACK 4 arrives</td><td>[2,5,6,7]</td><td>3,4,5</td><td>Send 7</td></tr>
+      <tr><td>t6</td><td>Timer for frame 2 expires</td><td>[2,5,6,7]</td><td>3,4,5</td><td>Retransmit only frame 2</td></tr>
+      <tr><td>t7</td><td>ACK 2 arrives</td><td>[5,6,7,8]</td><td>2,3,4,5</td><td>Deliver 2,3,4,5 in order</td></tr>
+    </table>
+    <p class="highlight"><strong>Total Transmissions:</strong> 10 original + 1 retransmitted = 11 frames</p>
+  </div>
+
+  <!-- ============ PYTHON SIMULATION ============ -->
+  <div class="section">
+    <h2><span class="num">4</span> Python Simulation Code</h2>
+    <div class="example">
+      <pre style="color:#86efac;font-size:13px;overflow-x:auto;">
+# Go Back N Simulation
+window_size = 4
+total_frames = 10
+lost_frame = 2
+
+sender_window = list(range(min(window_size, total_frames)))
+transmissions = 0
+next_seq = window_size
+base = 0
+
+while base < total_frames:
+    # Send frames in window
+    for i in range(base, min(base + window_size, total_frames)):
+        if i == lost_frame:
+            print(f"Frame {i} LOST")
+        else:
+            print(f"Sent frame {i}")
+        transmissions += 1
+    # Simulate ACK till lost frame
+    for i in range(base, min(base + window_size, total_frames)):
+        if i == lost_frame:
+            print(f"Timeout! Go Back to frame {i}")
+            break
+        else:
+            print(f"ACK {i} received")
+            base += 1
+
+print(f"GBN Total transmissions: {transmissions}")
+
+# Selective Repeat Simulation
+transmissions_sr = 0
+base_sr = 0
+acked = set()
+
+while base_sr < total_frames:
+    for i in range(base_sr, min(base_sr + window_size, total_frames)):
+        if i not in acked:
+            if i == lost_frame and i not in [3,4,5]:
+                print(f"SR: Frame {i} LOST")
+            else:
+                print(f"SR: Sent frame {i}")
+            transmissions_sr += 1
+    # Simulate selective ACK
+    for i in range(base_sr, min(base_sr + window_size, total_frames)):
+        if i == lost_frame:
+            print(f"SR: Timeout! Retransmit only frame {i}")
+            break
+        else:
+            acked.add(i)
+            print(f"SR: ACK {i}")
+    base_sr = min(acked) + 1 if acked else base_sr
+
+print(f"SR Total transmissions: {transmissions_sr}")
+</pre>
+    </div>
+  </div>
+
+  <!-- ============ OBSERVATIONS ============ -->
+  <div class="section">
+    <h2><span class="num">5</span> Observations Table</h2>
+    <table>
+      <tr><th>Metric</th><th>Go Back N</th><th>Selective Repeat</th></tr>
+      <tr><td><strong>Window Size</strong></td><td>N = 4</td><td>N = 4</td></tr>
+      <tr><td><strong>Total Frames</strong></td><td>10</td><td>10</td></tr>
+      <tr><td><strong>Frames Lost</strong></td><td>Frame 2</td><td>Frame 2</td></tr>
+      <tr><td><strong>Retransmitted Frames</strong></td><td>4 (frames 2,3,4,5)</td><td>1 (only frame 2)</td></tr>
+      <tr><td><strong>Total Transmissions</strong></td><td>14</td><td>11</td></tr>
+      <tr><td><strong>Bandwidth Wasted</strong></td><td>Higher</td><td>Lower</td></tr>
+      <tr><td><strong>Receiver Buffer</strong></td><td>Not needed</td><td>Required</td></tr>
+      <tr><td><strong>Complexity</strong></td><td>Simple</td><td>Moderate</td></tr>
+    </table>
+  </div>
+
+  <!-- ============ RESULT ============ -->
+  <div class="section">
+    <h2><span class="num">6</span> Result</h2>
+    <div class="example">
+      Successfully simulated Go Back N and Selective Repeat sliding window protocols. GBN retransmits all frames from the lost frame onward (wasteful but simple). SR retransmits only the lost frame (efficient but requires buffering).
+    </div>
+  </div>
+
+  <!-- ============ CONCLUSION ============ -->
+  <div class="section">
+    <h2><span class="num">7</span> Conclusion</h2>
+    <div class="highlight">
+      Go Back N is simpler and suitable for reliable networks with low error rates. Selective Repeat is more efficient for high-latency or error-prone links because it avoids unnecessary retransmissions. The choice depends on the trade-off between simplicity and bandwidth efficiency.
+    </div>
+  </div>
+
+  <!-- ============ Q&A ============ -->
+  <div class="section">
+    <h2><span class="num">?</span> Viva Questions &amp; Answers</h2>
+
+    <div class="qa">
+      <strong>Q1.</strong> <span class="q">What is the sliding window protocol?</span><br>
+      <span class="a">A flow control method that allows the sender to transmit multiple frames (up to window size N) before receiving an ACK. The window "slides" forward as ACKs arrive, enabling efficient pipelining.</span>
+    </div>
+    <div class="qa">
+      <strong>Q2.</strong> <span class="q">What is the key difference between GBN and SR?</span><br>
+      <span class="a">GBN retransmits the lost frame AND all subsequent frames. SR retransmits ONLY the lost frame — subsequent frames are buffered at the receiver.</span>
+    </div>
+    <div class="qa">
+      <strong>Q3.</strong> <span class="q">Which protocol requires receiver buffering?</span><br>
+      <span class="a">Selective Repeat — the receiver must buffer out-of-order frames until the missing one arrives, then deliver them in sequence.</span>
+    </div>
+    <div class="qa">
+      <strong>Q4.</strong> <span class="q">How does the sender know a frame is lost in GBN?</span><br>
+      <span class="a">A single timer tracks the oldest unacknowledged frame. If the timer expires before its ACK arrives, the sender assumes it is lost and retransmits from that frame onward.</span>
+    </div>
+    <div class="qa">
+      <strong>Q5.</strong> <span class="q">How does Selective Repeat handle ACKs?</span><br>
+      <span class="a">Each frame is ACKed individually (selective ACK). If a specific frame's timer expires, only that frame is retransmitted.</span>
+    </div>
+    <div class="qa">
+      <strong>Q6.</strong> <span class="q">What is the maximum window size in Selective Repeat?</span><br>
+      <span class="a">For sequence numbers modulo N, the maximum window size is N/2 to avoid ambiguity between new and retransmitted frames.</span>
+    </div>
+    <div class="qa">
+      <strong>Q7.</strong> <span class="q">What happens to out-of-order frames in GBN?</span><br>
+      <span class="a">The receiver discards them. GBN only accepts frames in order. If frame 2 is lost, frames 3,4,5 arriving are discarded.</span>
+    </div>
+    <div class="qa">
+      <strong>Q8.</strong> <span class="q">When is GBN preferred over SR?</span><br>
+      <span class="a">When the network has low error rates (few retransmissions needed) and simplicity is valued over bandwidth efficiency. Also when receiver resources (buffer) are limited.</span>
+    </div>
+    <div class="qa">
+      <strong>Q9.</strong> <span class="q">What is the effect of window size on throughput?</span><br>
+      <span class="a">Larger window size allows more pipelining → higher throughput. But too large a window can cause congestion. Optimal window = bandwidth × RTT.</span>
+    </div>
+    <div class="qa">
+      <strong>Q10.</strong> <span class="q">What is the sequence number requirement difference between GBN and SR?</span><br>
+      <span class="a">GBN needs at least N+1 sequence numbers. SR needs at least 2N sequence numbers to avoid ambiguity when the window slides.</span>
+    </div>
+  </div>
+
+  <!-- ============ TRICKS TO REMEMBER ============ -->
+  <div class="section">
+    <h2><span class="num">⚡</span> Tricks to Remember</h2>
+
+    <div class="trick-box">
+      <strong>Mnemonic — "GO BACK" vs "SELECT":</strong>
+      <ul>
+        <li><strong>GO BACK</strong> N — "Go" means go all the way back + "Back" means retransmit everything behind. Single timer. No buffering.</li>
+        <li><strong>SELECT</strong> Repeat — "Select" means select only the lost one + "Repeat" means repeat only that. Multiple timers. Buffers out-of-order.</li>
+      </ul>
+    </div>
+
+    <div class="trick-box">
+      <strong>Memory Aid — "GBN = Group, SR = Single":</strong>
+      <ul>
+        <li><strong>GBN:</strong> Retransmits a Group of frames (lost + all after it)</li>
+        <li><strong>SR:</strong> Retransmits a Single frame (only the lost one)</li>
+        <li>Remember: "GBN is like deleting a paragraph and typing it again with everything after it. SR is like using spell-check to fix just one word."</li>
+      </ul>
+    </div>
+
+    <div class="trick-box">
+      <strong>Window size formula:</strong>
+      <ul>
+        <li>Window Size = N (up to 2ⁿ⁻¹ for SR, where n = bits in seq number)</li>
+        <li>GBN: Seq numbers ≥ N + 1</li>
+        <li>SR: Seq numbers ≥ 2N</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============ FINAL SUMMARY ============ -->
+  <div class="section" style="background: linear-gradient(135deg, #0f172a, #1e1b4b); border-color: #4338ca;">
+    <h2><span class="num">★</span> Quick Recap</h2>
+    <table>
+      <tr><th>Aspect</th><th>Go Back N</th><th>Selective Repeat</th></tr>
+      <tr><td><strong>Retransmission</strong></td><td>Lost + all subsequent frames</td><td>Only lost frame</td></tr>
+      <tr><td><strong>Receiver Buffer</strong></td><td>Not needed</td><td>Required</td></tr>
+      <tr><td><strong>Timer</strong></td><td>Single timer</td><td>Multiple timers</td></tr>
+      <tr><td><strong>Efficiency</strong></td><td>Lower (wasteful)</td><td>Higher (precise)</td></tr>
+      <tr><td><strong>Complexity</strong></td><td>Simple</td><td>Moderate</td></tr>
+      <tr><td><strong>Best for</strong></td><td>Low error rate links</td><td>High error/latency links</td></tr>
+    </table>
+  </div>
+
+  <div style="text-align:center; padding:20px; color:#475569; font-size:13px;">
+    End of Experiment 05
+  </div>
+</div>
+
+</body>
+</html>

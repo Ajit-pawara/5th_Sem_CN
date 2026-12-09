@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CN — Complete Revision Guide</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Segoe UI',system-ui,-apple-system,sans-serif; background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%); color:#e2e8f0;line-height:1.7;min-height:100vh; }
+  .container { max-width:960px; margin:0 auto; padding:40px 24px 80px; }
+  .header { text-align:center; padding:48px 0 32px; border-bottom:1px solid #334155; margin-bottom:40px; }
+  .header h1 { font-size:28px; font-weight:800; background:linear-gradient(135deg,#60a5fa,#a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  .header p { color:#94a3b8; margin-top:8px; }
+  .header .badge { display:inline-block; background:#1e40af; color:#93c5fd; padding:4px 16px; border-radius:20px; font-size:13px; font-weight:600; margin-top:12px; }
+  .section { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:28px; margin-bottom:24px; transition:box-shadow 0.2s; }
+  .section:hover { box-shadow:0 8px 32px rgba(0,0,0,0.3); }
+  .section h2 { font-size:22px; font-weight:700; color:#60a5fa; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+  .section h2 .num { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; background:#1e40af; border-radius:8px; font-size:14px; color:#fff; flex-shrink:0; }
+  .section h3 { font-size:17px; font-weight:600; color:#c7d2fe; margin:16px 0 10px; }
+  .section p { color:#cbd5e1; margin-bottom:8px; }
+  .section ul,.section ol { color:#cbd5e1; margin:6px 0 10px 20px; }
+  .section li { margin:3px 0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; border-radius:10px; overflow:hidden; font-size:13px; }
+  th { background:#1e40af; color:#bfdbfe; font-weight:600; padding:8px 12px; text-align:left; }
+  td { padding:7px 12px; border-bottom:1px solid #334155; color:#cbd5e1; }
+  tr:last-child td { border-bottom:none; }
+  tr:nth-child(even) td { background:#1a2538; }
+  .trick-box { background:linear-gradient(135deg,#1e1b4b,#172554); border:1px solid #4338ca; padding:14px 18px; border-radius:10px; margin:10px 0; }
+  .trick-box strong { color:#a5b4fc; }
+  .trick-box ul { margin:4px 0 0 16px; }
+  .trick-box li { color:#c7d2fe; font-size:14px; }
+  .key { color:#fbbf24; font-weight:700; }
+  .def { color:#86efac; }
+  .formula { font-family:'Courier New',monospace; color:#22d3ee; background:#0a0f1a; padding:6px 12px; border-radius:6px; margin:6px 0; font-size:13px; }
+  .mini-table td { font-size:12px; padding:5px 8px; }
+  @media (max-width:600px) {
+    .container { padding:16px; }
+    .section { padding:18px; }
+    table { font-size:11px; }
+    th,td { padding:5px 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Computer Networks — Complete Revision Guide</h1>
+    <p>All 6 Units: Concepts + Protocols + Formulas + Tricks</p>
+    <span class="badge">IT3501 — Last-Minute Revision</span>
+  </div>
+
+  <!-- UNIT 1 -->
+  <div class="section">
+    <h2><span class="num">1</span> Introduction to Networks</h2>
+    <p><span class="key">5 Data Comm Components:</span> Message, Sender, Receiver, Medium, Protocol.</p>
+    <p><span class="key">Data Flow:</span> <span class="def">Simplex</span> (TV), <span class="def">Half-Duplex</span> (walkie-talkie), <span class="def">Full-Duplex</span> (phone call).</p>
+    <p><span class="key">Network Types:</span> <span class="def">PAN</span> (10m) → <span class="def">LAN</span> (building) → <span class="def">MAN</span> (city) → <span class="def">WAN</span> (world).</p>
+    <p><span class="key">Topologies:</span> Star (home), Bus (old), Ring (rare), Mesh (backbone), Tree/Hybrid.</p>
+    <p><span class="key">OSI Model (7 layers):</span> Physical → Data Link → Network → Transport → Session → Presentation → Application.</p>
+    <p><span class="key">TCP/IP (4 layers):</span> Network Access → Internet → Transport → Application.</p>
+    <div class="trick-box">
+      <strong>"Please Do Not Throw Sausage Pizza Away"</strong> — OSI Layers<br>
+      <strong>Devices:</strong> Hub(L1) → Switch(L2) → Router(L3) → Firewall(L3+L4)<br>
+      <strong>Transmission Media:</strong> Twisted Pair (100m) → Coaxial (500m) → Fiber (40+km, fastest)
+    </div>
+  </div>
+
+  <!-- UNIT 2 -->
+  <div class="section">
+    <h2><span class="num">2</span> Physical &amp; Data Link Layer</h2>
+    <p><span class="key">Physical Layer:</span> Bit transmission, line coding (NRZ, Manchester), multiplexing (FDM, TDM, CDM).</p>
+    <p><span class="key">Data Link Layer:</span> Framing, Error Control, Flow Control, MAC addressing.</p>
+    <table class="mini-table">
+      <tr><th>Error Detection</th><th>Method</th><th>Capability</th></tr>
+      <tr><td>Parity Bit</td><td>Even/Odd parity</td><td>Detects odd number of errors</td></tr>
+      <tr><td>CRC</td><td>Polynomial division</td><td>Detects burst errors</td></tr>
+      <tr><td>Checksum</td><td>Sum complement</td><td>Used in IP/TCP/UDP</td></tr>
+      <tr><td>Hamming Code</td><td>2<sup>r</sup> ≥ m+r+1</td><td>Corrects single-bit errors</td></tr>
+    </table>
+    <p><span class="key">Flow Control:</span> Stop-and-Wait, Go-Back-N (retransmit all), Selective Repeat (retransmit only lost).</p>
+    <p><span class="key">MAC Protocols:</span> CSMA/CD (wired — detect collision), CSMA/CA (wireless — avoid collision).</p>
+    <div class="trick-box">
+      <strong>"GBN = group retransmit; SR = selective retransmit"</strong><br>
+      <strong>Framing:</strong> Bit stuffing (after 5 ones insert 0), Char stuffing (DLE STX/ETX).<br>
+      <strong>Ethernet:</strong> CSMA/CD — listen, send, detect collision, backoff.
+    </div>
+  </div>
+
+  <!-- UNIT 3 -->
+  <div class="section">
+    <h2><span class="num">3</span> Network Layer</h2>
+    <p><span class="key">IP Addressing:</span> IPv4 (32-bit) and IPv6 (128-bit). <span class="def">Subnetting</span>: Network bits + Host bits.</p>
+    <p><span class="formula">Usable hosts = 2<sup>32−prefix</sup> − 2</span>. <span class="def">NAT</span>: Private ↔ Public IP translation.</p>
+    <p><span class="key">Routing Algorithms:</span></p>
+    <table class="mini-table">
+      <tr><th>Protocol</th><th>Type</th><th>Algorithm</th><th>Metric</th></tr>
+      <tr><td>RIP</td><td>Distance Vector</td><td>Bellman-Ford</td><td>Hop count (≤15)</td></tr>
+      <tr><td>OSPF</td><td>Link State</td><td>Dijkstra SPF</td><td>Cost (bandwidth)</td></tr>
+      <tr><td>BGP</td><td>Path Vector</td><td>Custom</td><td>Path attributes</td></tr>
+    </table>
+    <p><span class="key">ARP:</span> IP → MAC resolution. <span class="key">ICMP:</span> Error reporting &amp; ping.</p>
+    <div class="trick-box">
+      <strong>"RIP hears rumors (neighbor only); OSPF sees the full map"</strong><br>
+      IP = "Internet Postman" — delivers packets hop by hop.<br>
+      Subnet: Network = first addr, Broadcast = last addr.
+    </div>
+  </div>
+
+  <!-- UNIT 4 -->
+  <div class="section">
+    <h2><span class="num">4</span> Transport Layer</h2>
+    <table class="mini-table">
+      <tr><th>Aspect</th><th>TCP</th><th>UDP</th></tr>
+      <tr><td>Connection</td><td>Connection-oriented</td><td>Connectionless</td></tr>
+      <tr><td>Reliability</td><td>Guaranteed</td><td>Best-effort</td></tr>
+      <tr><td>Header size</td><td>20–60 bytes</td><td>8 bytes</td></tr>
+      <tr><td>Flow control</td><td>Sliding window</td><td>None</td></tr>
+      <tr><td>Use case</td><td>Web, Email, FTP</td><td>DNS, VoIP, Streaming</td></tr>
+    </table>
+    <p><span class="key">TCP 3-Way Handshake:</span> <span class="def">SYN → SYN-ACK → ACK</span>. Connection termination: FIN → ACK → FIN → ACK.</p>
+    <p><span class="key">Congestion Control:</span> Slow Start (exponential) → Congestion Avoidance (linear) → Fast Recovery.</p>
+    <p><span class="key">Ports:</span> HTTP=80, HTTPS=443, FTP=21, SMTP=25, DNS=53, SSH=22, DHCP=67/68.</p>
+    <div class="trick-box">
+      <strong>"TCP = telephone call; UDP = postcard"</strong><br>
+      3-way handshake: "Hello?" — "Hello!" — "Let's talk."<br>
+      Slow Start → AIMD (Additive Increase Multiplicative Decrease).
+    </div>
+  </div>
+
+  <!-- UNIT 5 -->
+  <div class="section">
+    <h2><span class="num">5</span> Application Layer</h2>
+    <table class="mini-table">
+      <tr><th>Protocol</th><th>Port</th><th>Function</th></tr>
+      <tr><td>HTTP/HTTPS</td><td>80/443</td><td>Web page transfer</td></tr>
+      <tr><td>SMTP</td><td>25</td><td>Send email</td></tr>
+      <tr><td>POP3/IMAP</td><td>110/143</td><td>Receive email</td></tr>
+      <tr><td>FTP</td><td>21</td><td>File transfer</td></tr>
+      <tr><td>DNS</td><td>53</td><td>Domain → IP resolution</td></tr>
+      <tr><td>DHCP</td><td>67/68</td><td>Auto IP assignment</td></tr>
+      <tr><td>SNMP</td><td>161/162</td><td>Network management</td></tr>
+    </table>
+    <p><span class="key">HTTP Methods:</span> GET (read), POST (create), PUT (update), DELETE (remove).</p>
+    <p><span class="key">Status Codes:</span> 2xx (Success), 3xx (Redirect), 4xx (Client Error), 5xx (Server Error).</p>
+    <div class="trick-box">
+      <strong>"HTTP = web; SMTP = mail; DNS = phonebook; DHCP = automatic setup"</strong><br>
+      2xx = "Good", 3xx = "Go there", 4xx = "You messed up", 5xx = "Server messed up"
+    </div>
+  </div>
+
+  <!-- UNIT 6 -->
+  <div class="section">
+    <h2><span class="num">6</span> Network Security</h2>
+    <p><span class="key">Security Goals (CIA):</span> <span class="def">Confidentiality</span> (secrecy), <span class="def">Integrity</span> (no tampering), <span class="def">Availability</span> (accessible).</p>
+    <p><span class="key">Encryption:</span> <span class="def">Symmetric</span> (same key — AES, DES) vs <span class="def">Asymmetric</span> (public/private — RSA, ECC).</p>
+    <p><span class="key">Firewall:</span> Packet filter (L3/L4), Stateful, Application gateway (proxy).</p>
+    <p><span class="key">Attacks:</span> DoS/DDoS, Man-in-the-Middle, ARP spoofing, Phishing, SQL Injection, XSS.</p>
+    <table class="mini-table">
+      <tr><th>Security Mechanism</th><th>Purpose</th></tr>
+      <tr><td>SSL/TLS</td><td>Encrypted HTTP (HTTPS)</td></tr>
+      <tr><td>IPSec</td><td>Secure IP communication</td></tr>
+      <tr><td>Digital Signature</td><td>Authentication + Non-repudiation</td></tr>
+      <tr><td>Certificate (CA)</td><td>Trusted identity verification</td></tr>
+      <tr><td>VPN</td><td>Secure tunnel over public network</td></tr>
+    </table>
+    <div class="trick-box">
+      <strong>"Confidentiality = lock; Integrity = tamper seal; Availability = open for business"</strong><br>
+      Symmetric = "same key to lock and unlock"; Asymmetric = "public key locks, private key unlocks"
+    </div>
+  </div>
+
+  <!-- MASTER TABLE -->
+  <div class="section" style="background:linear-gradient(135deg,#0f172a,#1e1b4b);border-color:#4338ca;">
+    <h2><span class="num">★</span> Unit Summary</h2>
+    <table>
+      <tr><th>Unit</th><th>Topic</th><th>Key Points</th></tr>
+      <tr><td>1</td><td>Introduction</td><td>OSI 7 layers, TCP/IP 4 layers, Topologies, Network types</td></tr>
+      <tr><td>2</td><td>Physical &amp; DLL</td><td>Framing, CRC, Hamming, GBN/SR, CSMA/CD, CSMA/CA</td></tr>
+      <tr><td>3</td><td>Network Layer</td><td>IP, Subnetting, RIP (Bellman-Ford), OSPF (Dijkstra), BGP</td></tr>
+      <tr><td>4</td><td>Transport Layer</td><td>TCP 3-way handshake, UDP, Flow/Congestion control</td></tr>
+      <tr><td>5</td><td>Application Layer</td><td>HTTP, SMTP, FTP, DNS, DHCP — ports &amp; functions</td></tr>
+      <tr><td>6</td><td>Security</td><td>CIA triad, Symmetric/Asymmetric, SSL/TLS, Firewalls</td></tr>
+    </table>
+  </div>
+
+  <div style="text-align:center;padding:20px;color:#475569;font-size:13px;">End of Revision Guide — Best of Luck!</div>
+</div>
+</body>
+</html>

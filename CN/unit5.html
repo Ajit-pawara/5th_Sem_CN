@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 5 — Transport Layer | Computer Networks</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #e2e8f0; line-height: 1.7; min-height: 100vh;
+  }
+  .container { max-width: 1000px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  .header {
+    text-align: center; padding: 48px 0 32px;
+    border-bottom: 1px solid #334155; margin-bottom: 40px;
+  }
+  .header h1 {
+    font-size: 32px; font-weight: 800;
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .header p { color: #94a3b8; margin-top: 8px; }
+  .header .badge {
+    display: inline-block; background: #1e40af; color: #93c5fd;
+    padding: 4px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-top: 12px;
+  }
+
+  .section {
+    background: #1e293b; border: 1px solid #334155;
+    border-radius: 16px; padding: 32px; margin-bottom: 28px;
+    transition: box-shadow 0.2s;
+  }
+  .section:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+  .section h2 {
+    font-size: 22px; font-weight: 700; color: #60a5fa;
+    margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+  }
+  .section h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; background: #1e40af; border-radius: 8px;
+    font-size: 14px; color: #fff; flex-shrink: 0;
+  }
+  .section h3 {
+    font-size: 17px; font-weight: 600; color: #c7d2fe;
+    margin: 20px 0 10px;
+  }
+  .section h4 { font-size: 15px; font-weight: 600; color: #a5b4fc; margin: 14px 0 6px; }
+  .section p { color: #cbd5e1; margin-bottom: 10px; }
+  .section ul, .section ol { color: #cbd5e1; margin: 8px 0 12px 20px; }
+  .section li { margin: 4px 0; }
+
+  table {
+    width: 100%; border-collapse: collapse; margin: 14px 0;
+    border-radius: 10px; overflow: hidden; font-size: 14px;
+  }
+  th { background: #1e40af; color: #bfdbfe; font-weight: 600; padding: 10px 14px; text-align: left; }
+  td { padding: 9px 14px; border-bottom: 1px solid #334155; color: #cbd5e1; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #1a2a42; }
+  tr:nth-child(even) td { background: #1a2538; }
+
+  .example {
+    background: linear-gradient(135deg, #0f2e1a, #0a1f12);
+    border-left: 4px solid #22c55e; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .example strong { color: #86efac; }
+  .highlight {
+    background: linear-gradient(135deg, #2e1f0a, #1f1508);
+    border-left: 4px solid #f59e0b; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .highlight strong { color: #fcd34d; }
+  .hack {
+    background: linear-gradient(135deg, #2a0f0f, #1a0808);
+    border-left: 4px solid #ef4444; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .hack strong { color: #fca5a5; }
+  .hack a { color: #f87171; text-decoration: underline; }
+  .video-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #312e81; color: #a5b4fc; padding: 6px 14px;
+    border-radius: 8px; font-size: 13px; font-weight: 600;
+    text-decoration: none; margin: 4px 4px 4px 0; transition: background 0.2s;
+  }
+  .video-link:hover { background: #4338ca; color: #e0e7ff; }
+  .video-link.hindi { background: #7c3aed; color: #ddd6fe; }
+  .video-link.hindi:hover { background: #6d28d9; }
+
+  .qa {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-left: 4px solid #818cf8; padding: 14px 18px;
+    border-radius: 0 10px 10px 0; margin: 10px 0;
+  }
+  .qa strong { color: #a5b4fc; }
+  .qa .q { color: #fbbf24; font-weight: 600; }
+  .qa .a { color: #86efac; }
+
+  .summary-box {
+    background: linear-gradient(135deg, #1e1b4b, #172554);
+    border: 1px solid #4338ca; padding: 16px 20px;
+    border-radius: 10px; margin: 14px 0;
+  }
+  .summary-box strong { color: #a5b4fc; }
+  .summary-box ul { margin: 6px 0 0 16px; }
+  .summary-box li { color: #c7d2fe; }
+
+  .trick-box {
+    background: linear-gradient(135deg, #2e1f0a, #1f1508);
+    border: 1px solid #f59e0b; padding: 16px 20px;
+    border-radius: 10px; margin: 14px 0;
+  }
+  .trick-box strong { color: #fcd34d; }
+  .trick-box ul { margin: 6px 0 0 16px; }
+  .trick-box li { color: #fde68a; }
+  .trick-box code { color: #fbbf24; background: #1a1508; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+
+  .diagram { text-align: center; margin: 16px 0; }
+  .diagram img, .diagram svg { max-width: 100%; height: auto; border-radius: 10px; }
+  .diagram img { border: 1px solid #334155; box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
+  .diagram .caption { color: #94a3b8; font-size: 13px; margin-top: 8px; font-style: italic; }
+  .img-row { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin: 16px 0; }
+  .img-row .diagram { flex: 1; min-width: 250px; }
+
+  @media (max-width: 600px) {
+    .container { padding: 16px; }
+    .section { padding: 20px; }
+    table { font-size: 12px; }
+    th, td { padding: 6px 8px; }
+    .diagram img, .diagram svg { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>Unit 5: Transport Layer</h1>
+    <p>Transport Layer Services · Socket · Addressing · Connection Establishment/Release · Flow Control · Multiplexing · Congestion Control · UDP · RPC · TCP · Segment Header · 3-Way Handshake · Timers · Sliding Window</p>
+    <span class="badge">&#x1F4DA; IT3501 — B.Tech IT Semester 5 | Hours: 07 | CO3</span>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 1: Transport Layer Services and Principles -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">1</span> Transport Layer Services &amp; Principles</h2>
+
+    <p>The <strong>Transport Layer</strong> (Layer 4 in OSI / Layer 3 in TCP/IP) provides <strong>end-to-end communication</strong> between processes running on different hosts. It sits between the Application Layer (above) and Network Layer (below).</p>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/TCP-IP_Model_-_en.png" alt="TCP/IP Model showing Transport Layer between Application and Internet layers" loading="lazy">
+      <div class="caption">Fig 1: TCP/IP Model — Transport Layer position (Source: Wikimedia Commons)</div>
+    </div>
+
+    <h3>Transport Layer Primitives</h3>
+    <p>Primitives are the set of operations that a transport service interface provides to applications. The <strong>Berkeley Sockets API</strong> is the de facto standard:</p>
+
+    <table>
+      <tr><th>Primitive</th><th>Meaning</th><th>TCP (Connection-Oriented)</th><th>UDP (Connectionless)</th></tr>
+      <tr><td><strong>SOCKET</strong></td><td>Create a communication endpoint</td><td>socket()</td><td>socket()</td></tr>
+      <tr><td><strong>BIND</strong></td><td>Assign local address to socket</td><td>bind()</td><td>bind()</td></tr>
+      <tr><td><strong>LISTEN</strong></td><td>Wait for incoming connection</td><td>listen()</td><td>—</td></tr>
+      <tr><td><strong>ACCEPT</strong></td><td>Accept incoming connection</td><td>accept()</td><td>—</td></tr>
+      <tr><td><strong>CONNECT</strong></td><td>Establish connection to peer</td><td>connect()</td><td>connect()*</td></tr>
+      <tr><td><strong>SEND</strong></td><td>Send data</td><td>send() / write()</td><td>sendto()</td></tr>
+      <tr><td><strong>RECEIVE</strong></td><td>Receive data</td><td>recv() / read()</td><td>recvfrom()</td></tr>
+      <tr><td><strong>CLOSE</strong></td><td>Release connection</td><td>close()</td><td>close()</td></tr>
+    </table>
+
+    <h3>Sockets</h3>
+    <p>A <strong>socket</strong> is a software endpoint that represents one end of a network connection. A socket is uniquely identified by <strong>IP address + Port number</strong>. The combination <code>(source IP, source port, dest IP, dest port, protocol)</code> uniquely identifies a connection.</p>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/8/88/Socket_network.svg" alt="Socket network diagram showing client-server socket connection" loading="lazy">
+      <div class="caption">Fig 2: Socket — Client-Server Communication Endpoints (Source: Wikimedia Commons)</div>
+    </div>
+
+    <div class="example">
+      <strong>Socket Programming Analogy — Restaurant:</strong><br>
+      <strong>socket():</strong> Restaurant opens its kitchen (endpoint).<br>
+      <strong>bind():</strong> Restaurant gets an address (133 Main St).<br>
+      <strong>listen():</strong> Restaurant waits for customers.<br>
+      <strong>accept():</strong> Waiter takes a customer to their table.<br>
+      <strong>connect():</strong> Customer walks in.<br>
+      <strong>send()/recv():</strong> Order / receive food.<br>
+      <strong>close():</strong> Customer pays &amp; leaves.
+    </div>
+
+    <div class="hack">
+      <strong>Hacker's View — Port Scanning:</strong> Attackers use <strong>port scanning</strong> to discover open sockets on a target. <strong>nmap -sS target</strong> sends SYN packets to each port. If SYN-ACK comes back, the port is open (listening socket). If RST comes back, it's closed. Tools: <strong>Nmap</strong>, <strong>Masscan</strong>, <strong>Zmap</strong>. Defenses: firewalls, port knocking, limiting exposed services.
+    </div>
+
+    <div class="qa">
+      <strong>Q1.</strong> <span class="q">What is a socket? How is it identified?</span><br>
+      <span class="a">A socket is a communication endpoint identified by IP address + Port number. A connection is uniquely identified by the tuple (src IP, src port, dest IP, dest port, protocol).</span>
+    </div>
+    <div class="qa">
+      <strong>Q2.</strong> <span class="q">List the 6 socket primitives for connection-oriented service.</span><br>
+      <span class="a">SOCKET, BIND, LISTEN, ACCEPT, CONNECT, CLOSE (plus SEND/RECEIVE for data transfer).</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/dEZNtIHB3w0" target="_blank">&#9654; Transport Layer Intro (Neso Academy)</a>
+    <a class="video-link hindi" href="https://youtu.be/6MvRTB4sWzI" target="_blank">&#9654; Transport Layer in Hindi (Gate Smashers)</a>
+    <a class="video-link" href="https://youtu.be/e0UuLYCbm_M" target="_blank">&#9654; Socket Programming (Java)</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> Transport Layer provides end-to-end communication. Sockets (IP+port) are endpoints. Primitives: socket, bind, listen, accept, connect, send, recv, close.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 2: Elements of Transport Layer Protocols -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">2</span> Elements of Transport Layer Protocols</h2>
+
+    <p>Transport protocols implement several key functions to provide reliable or unreliable data delivery between processes.</p>
+
+    <h3>2.1 Addressing</h3>
+    <p>Transport layer uses <strong>port numbers</strong> (16-bit, range 0–65535) to identify specific application processes on a host. The <strong>TSAP (Transport Service Access Point)</strong> is the port number.</p>
+
+    <table>
+      <tr><th>Category</th><th>Port Range</th><th>Description</th><th>Examples</th></tr>
+      <tr><td><strong>Well-Known</strong></td><td>0 – 1023</td><td>Reserved for standard services, require root/administrator privileges</td><td>HTTP (80), HTTPS (443), FTP (21), SSH (22), DNS (53), SMTP (25)</td></tr>
+      <tr><td><strong>Registered</strong></td><td>1024 – 49151</td><td>Assigned by IANA for user/server processes</td><td>MySQL (3306), PostgreSQL (5432), MongoDB (27017), RDP (3389)</td></tr>
+      <tr><td><strong>Dynamic / Private</strong></td><td>49152 – 65535</td><td>Temporarily assigned by client OS for ephemeral ports</td><td>Random outgoing connections, P2P</td></tr>
+    </table>
+
+    <h3>2.2 Connection Establishment &amp; Release</h3>
+    <p><strong>Connection-oriented</strong> transport (TCP) requires a connection to be established before data transfer. This involves a handshake (typically 3-way). Release can be <strong>graceful</strong> (both sides agree to close) or <strong>abrupt</strong> (RST).</p>
+    <ul>
+      <li><strong>CR (Connection Request):</strong> Initiator requests connection</li>
+      <li><strong>CC (Connection Confirm):</strong> Receiver accepts, confirms parameters</li>
+      <li><strong>DR (Disconnection Request):</strong> Initiates release</li>
+      <li>Timers handle lost CR/DR segments via retransmission</li>
+    </ul>
+
+    <h3>2.3 Flow Control</h3>
+    <p>Prevents a fast sender from overwhelming a slow receiver. Uses a <strong>sliding window</strong> mechanism where the receiver advertises its available buffer space (<strong>window size</strong>). The sender cannot send more than the window size before receiving an acknowledgment.</p>
+    <ul>
+      <li><strong>Stop-and-Wait:</strong> Send 1 → wait for ACK → send next (inefficient)</li>
+      <li><strong>Sliding Window:</strong> Send W packets, slide window on ACK</li>
+      <li><strong>Flow vs Congestion:</strong> Flow control = receiver's buffer; Congestion control = network capacity</li>
+    </ul>
+
+    <h3>2.4 Multiplexing / Demultiplexing</h3>
+    <p>Multiple application processes on the same host share the transport layer. <strong>Multiplexing</strong> = combining data from multiple sockets into one network stream. <strong>Demultiplexing</strong> = delivering incoming segments to the correct socket based on destination port number.</p>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/UDP_encapsulation.svg/800px-UDP_encapsulation.svg.png" alt="UDP encapsulation showing data being wrapped in UDP header then IP header" loading="lazy">
+      <div class="caption">Fig 3: Encapsulation — Data → UDP Header → IP Header → Frame (Source: Wikimedia Commons)</div>
+    </div>
+
+    <div class="highlight">
+      <strong>Key: Multiplexing enables a single host with one IP to run many applications simultaneously (e.g., browser + email + Spotify all at once).</strong>
+    </div>
+
+    <div class="hack">
+      <strong>Hacker's View — Connection Hijacking:</strong> An attacker can hijack an established TCP connection by <strong>sequence number prediction</strong>. If the attacker guesses the next sequence number, they can inject forged segments. Tools: <strong>Scapy</strong>, <strong>hping3</strong>. TCP uses <strong>randomized ISN (Initial Sequence Number)</strong> to make prediction harder. Mitigation: encryption (TLS) prevents hijacking even if sequence numbers are known.
+    </div>
+
+    <div class="qa">
+      <strong>Q3.</strong> <span class="q">What is the difference between flow control and congestion control?</span><br>
+      <span class="a">Flow control prevents sender from overwhelming receiver (buffer management). Congestion control prevents sender from overwhelming the network (router queue management).</span>
+    </div>
+    <div class="qa">
+      <strong>Q4.</strong> <span class="q">Explain multiplexing at the transport layer.</span><br>
+      <span class="a">Multiple processes (e.g., browser, email, game) on one host communicate simultaneously. Transport layer uses port numbers to multiplex outgoing segments and demultiplex incoming segments to the correct application.</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/aoD2Kn2Jx3o" target="_blank">&#9654; Flow Control (Neso Academy)</a>
+    <a class="video-link hindi" href="https://youtu.be/NJGEX_EHkFg" target="_blank">&#9654; Flow Control in Hindi (Gate Smashers)</a>
+    <a class="video-link" href="https://youtu.be/ahfJat5KesI" target="_blank">&#9654; TCP Connection Establishment</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> Four key elements — (1) Addressing via ports, (2) Connection establishment/release via handshake, (3) Flow control via sliding window, (4) Multiplexing via port-based demux.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 3: Congestion Control -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">3</span> Congestion Control</h2>
+
+    <p><strong>Congestion</strong> occurs when the load on the network exceeds its capacity — routers' queues fill up, packets are dropped, retransmissions increase, leading to a <strong>congestion collapse</strong>.</p>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/3/39/TCP_CongestionControl.svg" alt="TCP Congestion Control graph showing slow start, congestion avoidance, and fast recovery phases" loading="lazy">
+      <div class="caption">Fig 4: TCP Congestion Control — Slow Start, Congestion Avoidance, Fast Recovery (Source: Wikimedia Commons)</div>
+    </div>
+
+    <h3>Congestion Control Approaches</h3>
+    <table>
+      <tr><th>Approach</th><th>Type</th><th>How It Works</th></tr>
+      <tr><td><strong>Slow Start</strong></td><td>Window-based</td><td>Start with cwnd = 1 MSS, double every RTT until threshold</td></tr>
+      <tr><td><strong>Congestion Avoidance</strong></td><td>Window-based</td><td>After threshold, increase cwnd linearly (+1 MSS per RTT)</td></tr>
+      <tr><td><strong>Fast Retransmit</strong></td><td>Loss-based</td><td>3 duplicate ACKs → retransmit without waiting for timer</td></tr>
+      <tr><td><strong>Fast Recovery</strong></td><td>Window-based</td><td>After Fast Retransmit, set cwnd to half + 3, then linear increase</td></tr>
+      <tr><td><strong>TCP Tahoe</strong></td><td>Combined</td><td>Slow start → Congestion Avoidance. On loss: set threshold = cwnd/2, cwnd = 1 (slow start)</td></tr>
+      <tr><td><strong>TCP Reno</strong></td><td>Combined</td><td>Like Tahoe + Fast Recovery. On loss: cwnd = cwnd/2 (no full slow start)</td></tr>
+      <tr><td><strong>TCP Vegas</strong></td><td>Delay-based</td><td>Uses RTT to detect congestion before packet loss occurs. Proactive, not reactive</td></tr>
+      <tr><td><strong>TCP CUBIC</strong></td><td>Window-based</td><td>Cubic function for window growth. Default in Linux. Good for high-BDP networks</td></tr>
+      <tr><td><strong>BBR</strong></td><td>Model-based</td><td>Bottleneck Bandwidth and Round-trip propagation time. Estimates available bandwidth directly</td></tr>
+    </table>
+
+    <div class="highlight">
+      <strong>Key Insight:</strong> Congestion control is the <strong>network</strong>'s problem experienced at the <strong>transport layer</strong>. Flow control is purely <strong>end-to-end</strong>. Both use the same sliding-window mechanism but for different reasons.
+    </div>
+
+    <div class="hack">
+      <strong>Hacker's View — UDP Flood:</strong> Attackers send massive numbers of UDP packets to random ports on a victim. The server checks each port (no application), replies ICMP Unreachable, exhausting resources. <strong>Tools:</strong> hping3, LOIC, HOIC. <strong>Mitigation:</strong> rate limiting, firewalls blocking UDP floods, using CDN/WAF services like Cloudflare.
+    </div>
+
+    <div class="qa">
+      <strong>Q5.</strong> <span class="q">What is the difference between TCP Tahoe and Reno?</span><br>
+      <span class="a">Both use Slow Start and Congestion Avoidance. On packet loss, Tahoe goes back to Slow Start (cwnd=1). Reno uses Fast Recovery (cwnd = cwnd/2) without full Slow Start, making it more efficient.</span>
+    </div>
+    <div class="qa">
+      <strong>Q6.</strong> <span class="q">Explain Fast Retransmit.</span><br>
+      <span class="a">When a sender receives 3 duplicate ACKs (same ACK number repeated), it assumes the packet was lost and retransmits immediately, without waiting for the retransmission timer to expire.</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/uOQRxnF6g4k" target="_blank">&#9654; Congestion Control (Neso Academy)</a>
+    <a class="video-link hindi" href="https://youtu.be/TIm_fM7_fh8" target="_blank">&#9654; Congestion Control in Hindi (Gate Smashers)</a>
+    <a class="video-link" href="https://youtu.be/yU0Hd2AHVvA" target="_blank">&#9654; TCP CUBIC Explained</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> Congestion happens when network is overloaded. TCP uses Slow Start → Congestion Avoidance → Fast Retransmit → Fast Recovery. Variants: Tahoe, Reno, Vegas, CUBIC, BBR.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 4: UDP — Introduction, RPC -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">4</span> UDP — User Datagram Protocol</h2>
+
+    <p><strong>UDP</strong> is a <strong>connectionless</strong>, <strong>unreliable</strong> transport protocol. It provides no guarantee of delivery, ordering, or duplicate protection. However, it is <strong>fast</strong> and <strong>low-overhead</strong>, making it ideal for real-time applications.</p>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/d/da/UDP_header.svg" alt="UDP header diagram showing source port, dest port, length, checksum fields" loading="lazy">
+      <div class="caption">Fig 5: UDP Header Format — 8 bytes total (Source: Wikimedia Commons)</div>
+    </div>
+
+    <h3>UDP Segment Structure</h3>
+    <table>
+      <tr><th>Field</th><th>Size</th><th>Description</th></tr>
+      <tr><td><strong>Source Port</strong></td><td>16 bits</td><td>Port of the sending process (0–65535). Optional — can be 0 if not used</td></tr>
+      <tr><td><strong>Destination Port</strong></td><td>16 bits</td><td>Port of the receiving process</td></tr>
+      <tr><td><strong>Length</strong></td><td>16 bits</td><td>Total length of UDP header + data (minimum 8, maximum 65535)</td></tr>
+      <tr><td><strong>Checksum</strong></td><td>16 bits</td><td>Optional error detection for header + data + pseudo-header (IPv4: optional; IPv6: mandatory)</td></tr>
+    </table>
+
+    <h3>Characteristics of UDP</h3>
+    <ul>
+      <li><strong>Connectionless:</strong> No handshake before sending</li>
+      <li><strong>Unreliable:</strong> No ACKs, no retransmission</li>
+      <li><strong>No ordering:</strong> Packets may arrive out of sequence</li>
+      <li><strong>No flow control:</strong> Sender can transmit at any rate</li>
+      <li><strong>Low overhead:</strong> Only 8-byte header (vs TCP's 20-byte minimum)</li>
+      <li><strong>Supports broadcast and multicast</strong></li>
+    </ul>
+
+    <h3>Remote Procedure Call (RPC) — Introduction</h3>
+    <p><strong>RPC</strong> allows a program to call a function on a remote server as if it were a local function call. The RPC system handles marshalling (serializing parameters), sending the request, and unmarshalling the response.</p>
+    <ul>
+      <li>Often implemented over UDP (e.g., Sun RPC / ONC RPC) for speed</li>
+      <li>Client stub packs parameters → sends to server → server stub unpacks → calls actual function → returns result</li>
+      <li>Can be built on TCP too for reliability (e.g., gRPC uses HTTP/2 over TCP)</li>
+      <li>Challenges: handling failures, binding, authentication</li>
+    </ul>
+
+    <div class="example">
+      <strong>RPC Analogy — Pizza Delivery:</strong><br>
+      You call Domino's (client stub) → order pizza with details (marshalling) → delivery boy brings it (network) → Domino's kitchen (server stub) reads order → makes pizza (function) → delivers back (response unmarshalling). You just <code>orderPizza("pepperoni")</code> — the network complexity is hidden.
+    </div>
+
+    <div class="hack">
+      <strong>Hacker's View — UDP Flood:</strong> UDP's lack of flow control makes it ideal for amplification DDoS attacks. <strong>DNS Amplification:</strong> attacker sends small DNS query with spoofed victim IP → DNS server sends large response to victim. Amplification factor: 50-70x. <strong>NTP, Memcached, CharGen</strong> protocols are also abused. Mitigation: <strong>BCP38</strong> (ingress filtering), rate limiting, disable unused UDP services.
+    </div>
+
+    <div class="qa">
+      <strong>Q7.</strong> <span class="q">Why does UDP exist? When would you use it over TCP?</span><br>
+      <span class="a">UDP is used when speed matters more than reliability — live streaming, VoIP, online gaming, DNS queries. It avoids TCP's overhead of connection setup, ACKs, and retransmission.</span>
+    </div>
+    <div class="qa">
+      <strong>Q8.</strong> <span class="q">What is RPC? Name a modern RPC framework.</span><br>
+      <span class="a">RPC allows calling a function on a remote machine as if local. Modern examples: gRPC (Google), Apache Thrift, JSON-RPC, XML-RPC.</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/Gk2dDGMoJ3A" target="_blank">&#9654; UDP Protocol (Neso Academy)</a>
+    <a class="video-link hindi" href="https://youtu.be/NExk0YkMhM4" target="_blank">&#9654; UDP in Hindi (Gate Smashers)</a>
+    <a class="video-link" href="https://youtu.be/JODwLYnE3VQ" target="_blank">&#9654; RPC Explained</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> UDP is fast, connectionless, unreliable (8-byte header). Used for real-time apps, DNS, DHCP. RPC enables remote function calls, often over UDP for speed.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 5: TCP — Introduction, Service Model, Segment Header -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">5</span> TCP — Transmission Control Protocol</h2>
+
+    <p><strong>TCP</strong> is a <strong>connection-oriented</strong>, <strong>reliable</strong> transport protocol. It provides guaranteed delivery, in-order data, flow control, and congestion control. TCP is the backbone of the modern Internet.</p>
+
+    <h3>TCP Service Model</h3>
+    <ul>
+      <li><strong>Connection-oriented:</strong> 3-way handshake before data transfer</li>
+      <li><strong>Reliable:</strong> ACKs, retransmission of lost segments, checksum validation</li>
+      <li><strong>In-order delivery:</strong> Reorders out-of-sequence segments</li>
+      <li><strong>Full-duplex:</strong> Both sides can send simultaneously</li>
+      <li><strong>Flow control:</strong> Sliding window with receiver-advertised window</li>
+      <li><strong>Congestion control:</strong> Slow Start, Congestion Avoidance, Fast Retransmit/Recovery</li>
+      <li><strong>Stream oriented:</strong> No message boundaries — a stream of bytes</li>
+      <li><strong>MSS (Maximum Segment Size):</strong> Largest segment TCP will send (typically 1460 bytes for Ethernet)</li>
+    </ul>
+
+    <h3>TCP Segment Header Structure</h3>
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/f/f6/TCP_header.svg" alt="TCP header diagram showing all fields: source port, dest port, sequence number, ack number, flags, window, checksum, urgent pointer" loading="lazy">
+      <div class="caption">Fig 6: TCP Segment Header — Minimum 20 bytes (Source: Wikimedia Commons)</div>
+    </div>
+
+    <table>
+      <tr><th>Field</th><th>Size</th><th>Description</th></tr>
+      <tr><td><strong>Source Port</strong></td><td>16 bits</td><td>Port of sending application</td></tr>
+      <tr><td><strong>Destination Port</strong></td><td>16 bits</td><td>Port of receiving application</td></tr>
+      <tr><td><strong>Sequence Number</strong></td><td>32 bits</td><td>Byte offset of this segment's data in the stream (ISN + offset)</td></tr>
+      <tr><td><strong>Acknowledgment Number</strong></td><td>32 bits</td><td>Next expected byte (ACK flag must be set). Cumulative ACK</td></tr>
+      <tr><td><strong>Data Offset</strong></td><td>4 bits</td><td>Header length in 32-bit words (min 5 = 20 bytes, max 15 = 60 bytes)</td></tr>
+      <tr><td><strong>Reserved</strong></td><td>3 bits</td><td>Reserved for future use (must be zero)</td></tr>
+      <tr><td><strong>Flags (Control Bits)</strong></td><td>9 bits</td><td>URG, ACK, PSH, RST, SYN, FIN (NS, CWR, ECE for ECN)</td></tr>
+      <tr><td><strong>Window Size</strong></td><td>16 bits</td><td>Advertised receive window (bytes the receiver can accept)</td></tr>
+      <tr><td><strong>Checksum</strong></td><td>16 bits</td><td>Error detection for header + data + pseudo-header (mandatory in TCP)</td></tr>
+      <tr><td><strong>Urgent Pointer</strong></td><td>16 bits</td><td>Offset to urgent data (valid only if URG flag is set)</td></tr>
+      <tr><td><strong>Options</strong></td><td>Variable</td><td>MSS, Window Scaling, Timestamp, SACK, etc. (max 40 bytes)</td></tr>
+    </table>
+
+    <h4>TCP Flags (Control Bits) — Detailed</h4>
+    <table>
+      <tr><th>Flag</th><th>Name</th><th>Purpose</th></tr>
+      <tr><td><strong>URG</strong></td><td>Urgent</td><td>Urgent pointer field is valid — out-of-band data</td></tr>
+      <tr><td><strong>ACK</strong></td><td>Acknowledgment</td><td>Acknowledgment number field is valid (set in all segments except SYN)</td></tr>
+      <tr><td><strong>PSH</strong></td><td>Push</td><td>Push data to application immediately, don't buffer</td></tr>
+      <tr><td><strong>RST</strong></td><td>Reset</td><td>Abort connection abruptly (error / reject)</td></tr>
+      <tr><td><strong>SYN</strong></td><td>Synchronize</td><td>Used during connection establishment (seq number sync)</td></tr>
+      <tr><td><strong>FIN</strong></td><td>Finish</td><td>Graceful connection termination (no more data from sender)</td></tr>
+    </table>
+
+    <div class="trick-box">
+      <strong>Mnemonic — "U A P R S F" — "Unleashed A Pouncing Rogue Snake Fights":</strong> URG, ACK, PSH, RST, SYN, FIN. Or simply: <strong>"U Are Pretty Really So Fine"</strong> — URG, ACK, PSH, RST, SYN, FIN.
+    </div>
+
+    <div class="hack">
+      <strong>Hacker's View — SYN Flood:</strong> Attacker sends many SYN packets with spoofed source IPs. The server allocates memory (Transmission Control Block) for each half-open connection and sends SYN-ACK. Since the ACK never comes, resources are held until timeout. Eventually the connection table fills up, and legitimate connections are denied. <strong>Tools:</strong> hping3, Metasploit (synflood module). <strong>Mitigation:</strong> SYN cookies (adjust TCB allocation), increase backlog queue, use a WAF/CDN.
+    </div>
+
+    <div class="qa">
+      <strong>Q9.</strong> <span class="q">What are the 6 standard TCP flags? What does each do?</span><br>
+      <span class="a">URG (urgent data), ACK (acknowledgment valid), PSH (push to app), RST (reset/abort), SYN (synchronize seq numbers), FIN (graceful finish). Mnemonic: "U A P R S F".</span>
+    </div>
+    <div class="qa">
+      <strong>Q10.</strong> <span class="q">What is MSS? How is it calculated?</span><br>
+      <span class="a">MSS = Maximum Segment Size = MTU - IP header (20) - TCP header (20). For Ethernet (MTU=1500), MSS = 1460. It determines the max data payload per segment.</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/xc68i6RMP30" target="_blank">&#9654; TCP Header Format (Neso Academy)</a>
+    <a class="video-link hindi" href="https://youtu.be/3e3U3O3P7ls" target="_blank">&#9654; TCP Header in Hindi (Gate Smashers)</a>
+    <a class="video-link" href="https://youtu.be/NBoHXjFGg0o" target="_blank">&#9654; TCP Service Model</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> TCP is connection-oriented, reliable, full-duplex with flow/congestion control. Segment header (min 20B) includes ports, seq/ack numbers, flags (UAPRSF), window, checksum, options.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 6: TCP Connection Establishment, Release, Timers -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">6</span> TCP Connection Management — Establishment, Release &amp; Timers</h2>
+
+    <h3>TCP 3-Way Handshake (Connection Establishment)</h3>
+    <p>TCP uses a <strong>3-way handshake</strong> to establish a connection synchronizing sequence numbers.</p>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/4/4d/TCP_three-way_handshake.svg" alt="TCP three-way handshake diagram: Client SYN, Server SYN-ACK, Client ACK" loading="lazy">
+      <div class="caption">Fig 7: TCP 3-Way Handshake (Source: Wikimedia Commons)</div>
+    </div>
+
+    <h4>Step-by-Step Process</h4>
+    <table>
+      <tr><th>Step</th><th>Sender</th><th>Packet</th><th>Description</th></tr>
+      <tr><td>1</td><td><strong>Client → Server</strong></td><td><strong>SYN</strong> (seq=x)</td><td>Client sends SYN with random Initial Sequence Number (ISN) = x. Client enters <strong>SYN_SENT</strong> state. The SYN segment consumes one byte in the sequence number space.</td></tr>
+      <tr><td>2</td><td><strong>Server → Client</strong></td><td><strong>SYN-ACK</strong> (seq=y, ack=x+1)</td><td>Server allocates buffers, sends SYN with its own ISN = y, and ACKs client's SYN with ack = x+1. Server enters <strong>SYN_RCVD</strong> state.</td></tr>
+      <tr><td>3</td><td><strong>Client → Server</strong></td><td><strong>ACK</strong> (seq=x+1, ack=y+1)</td><td>Client ACKs server's SYN. Connection is established. Client enters <strong>ESTABLISHED</strong> state. Server receives ACK and moves to <strong>ESTABLISHED</strong>. Data transfer begins.</td></tr>
+    </table>
+
+    <div class="highlight">
+      <strong>Why 3-way, not 2-way?</strong> A 2-way handshake cannot distinguish between a delayed duplicate SYN and a new connection request. The 3-way handshake ensures both sides agree on initial sequence numbers and prevents half-open connections from stale SYNs.
+    </div>
+
+    <h3>TCP Connection Release (4-Way Handshake / Graceful Close)</h3>
+    <p>TCP uses a <strong>4-way handshake</strong> for graceful connection termination, where each direction is closed independently.</p>
+
+    <table>
+      <tr><th>Step</th><th>Direction</th><th>Packet</th><th>State Change</th></tr>
+      <tr><td>1</td><td>Client → Server</td><td><strong>FIN</strong> (seq=u)</td><td>Client → FIN_WAIT_1 (no more data from client)</td></tr>
+      <tr><td>2</td><td>Server → Client</td><td><strong>ACK</strong> (ack=u+1)</td><td>Server → CLOSE_WAIT; Client → FIN_WAIT_2</td></tr>
+      <tr><td>3</td><td>Server → Client</td><td><strong>FIN</strong> (seq=v, ack=u+1)</td><td>Server → LAST_ACK; Client → TIME_WAIT</td></tr>
+      <tr><td>4</td><td>Client → Server</td><td><strong>ACK</strong> (ack=v+1)</td><td>Server → CLOSED; Client → TIME_WAIT (2MSL), then CLOSED</td></tr>
+    </table>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/1/1f/TCP_state_diagram.svg" alt="TCP state diagram showing all 11 states: CLOSED, LISTEN, SYN_SENT, SYN_RCVD, ESTABLISHED, FIN_WAIT_1, FIN_WAIT_2, CLOSE_WAIT, CLOSING, LAST_ACK, TIME_WAIT" loading="lazy">
+      <div class="caption">Fig 8: TCP State Transition Diagram (Source: Wikimedia Commons)</div>
+    </div>
+
+    <h3>TCP Timers</h3>
+    <table>
+      <tr><th>Timer</th><th>Purpose</th><th>Details</th></tr>
+      <tr><td><strong>Retransmission Timer</strong></td><td>Retransmit unacknowledged segments</td><td>Adaptive: RTO = RTT + 4 × RTTvar. Exponential backoff on timeout. Karn's algorithm ignores retransmitted segments for RTT calculation</td></tr>
+      <tr><td><strong>Persistence Timer</strong></td><td>Prevent deadlock from lost window update</td><td>Sender probes receiver with 1-byte segments when window = 0. Continues until window opens or connection closes</td></tr>
+      <tr><td><strong>Keepalive Timer</strong></td><td>Detect dead peers</td><td>After idle time (default 2 hrs), sends probe segments. If no response after multiple probes, connection is terminated</td></tr>
+      <tr><td><strong>TIME_WAIT Timer</strong></td><td>Wait 2MSL before fully closing</td><td>Ensures last ACK is received by peer. Allows delayed segments to expire (prevents interference with new connections using same socket pair)</td></tr>
+      <tr><td><strong>2MSL Timer</strong></td><td>Maximum Segment Lifetime × 2</td><td>Typical MSL = 120 seconds. TIME_WAIT = 240 seconds. Ensures all segments from old connection have expired</td></tr>
+    </table>
+
+    <div class="hack">
+      <strong>Hacker's View — Sequence Number Prediction:</strong> If an attacker can predict the ISN (Initial Sequence Number), they can forge TCP segments and hijack connections. Old implementations (e.g., older Linux/Windows) used predictable ISN patterns. Modern OS randomizes ISN. <strong>Tools:</strong> Scapy (<code>tcp_hijack</code>), <strong>nmap</strong> with ISN prediction probe. <strong>Defense:</strong> Use TLS; modern ISN randomization makes prediction computationally infeasible.
+    </div>
+
+    <div class="example">
+      <strong>TCP Connection Flow — Real Analogy (Phone Call):</strong><br>
+      <strong>SYN:</strong> You dial a number. "Hello?" (ringing = SYN sent).<br>
+      <strong>SYN-ACK:</strong> Other side picks up. "Hello, this is Bob" (SYN-ACK received).<br>
+      <strong>ACK:</strong> You reply. "Hi Bob, it's Alice" (ACK sent). Connection established.<br>
+      <strong>DATA:</strong> "Can you send me the report?" ... "Sure, here it is."<br>
+      <strong>FIN:</strong> "Okay, bye." (FIN)<br>
+      <strong>ACK:</strong> "Bye!" (ACK)<br>
+      <strong>FIN:</strong> (other side) "Take care!"<br>
+      <strong>ACK:</strong> "You too." (last ACK) → TIME_WAIT → hang up (CLOSED).
+    </div>
+
+    <div class="qa">
+      <strong>Q11.</strong> <span class="q">Why does TCP use a 3-way handshake instead of 2-way?</span><br>
+      <span class="a">A 2-way handshake cannot prevent duplicate SYNs from creating spurious connections. The 3-way handshake ensures both sides know the connection is alive and agree on sequence numbers. It also prevents the server from wasting resources on half-open connections from stale SYNs.</span>
+    </div>
+    <div class="qa">
+      <strong>Q12.</strong> <span class="q">What is the purpose of the TIME_WAIT state?</span><br>
+      <span class="a">TIME_WAIT (duration = 2MSL) ensures the last ACK is not lost and allows any delayed segments from the old connection to expire before the same socket pair is reused. Without it, old data could be mistaken for new connection data.</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/0Gy4UcMq8Sg" target="_blank">&#9654; 3-Way Handshake (Neso Academy)</a>
+    <a class="video-link hindi" href="https://youtu.be/aq7D9mMQmKw" target="_blank">&#9654; 3-Way Handshake in Hindi (Gate Smashers)</a>
+    <a class="video-link" href="https://youtu.be/4IMc3CaMylY" target="_blank">&#9654; TCP Connection Termination</a>
+    <a class="video-link hindi" href="https://youtu.be/-UqUjvXJXl8" target="_blank">&#9654; TCP Timers in Hindi (KnowledgeGATE)</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> 3-way handshake (SYN → SYN-ACK → ACK) establishes connection. 4-way handshake (FIN → ACK → FIN → ACK) releases it. Key states: LISTEN, SYN_SENT, SYN_RCVD, ESTABLISHED, FIN_WAIT, CLOSE_WAIT, TIME_WAIT, CLOSED. Four timers: Retransmission, Persistence, Keepalive, TIME_WAIT (2MSL).
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 7: Self Study — Congestion Control Algorithms, Sliding Window -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">7</span> Self Study: Congestion Control Algorithms &amp; Sliding Window Protocols</h2>
+
+    <h3>7.1 Congestion Control Algorithms — Deep Dive</h3>
+
+    <table>
+      <tr><th>Algorithm</th><th>Category</th><th>Key Mechanism</th><th>Pros</th><th>Cons</th></tr>
+      <tr><td><strong>TCP Tahoe</strong></td><td>Loss-based</td><td>Slow Start → Congestion Avoidance. On loss: ssthresh=cwnd/2, cwnd=1</td><td>Simple, well-studied</td><td>Wastes bandwidth on recovery (full slow start)</td></tr>
+      <tr><td><strong>TCP Reno</strong></td><td>Loss-based</td><td>+ Fast Recovery. On loss: cwnd=cwnd/2</td><td>Better than Tahoe</td><td>1 packet loss per RTT max efficiency</td></tr>
+      <tr><td><strong>TCP NewReno</strong></td><td>Loss-based</td><td>Improved Fast Recovery for multiple losses in one window</td><td>Handles multi-loss better</td><td>Still loss-based</td></tr>
+      <tr><td><strong>TCP Vegas</strong></td><td>Delay-based</td><td>Proactive: decreases cwnd when RTT increases (congestion detected before loss)</td><td>No packet loss needed, fair</td><td>Can be starved by loss-based flows</td></tr>
+      <tr><td><strong>TCP CUBIC</strong></td><td>Loss-based</td><td>Cubic function window growth. Independent of RTT. Default in Linux since kernel 2.6.19</td><td>Excellent for high-BDP, fair, scalable</td><td>A bit complex</td></tr>
+      <tr><td><strong>TCP BBR</strong></td><td>Model-based</td><td>Estimates Bottleneck Bandwidth and RTT. Pacing rate = BW × 1.25 → drain → probe</td><td>High throughput, low latency, no loss needed</td><td>Can be aggressive vs CUBIC</td></tr>
+      <tr><td><strong>DCTCP</strong></td><td>ECN-based</td><td>For data centers. Reacts to ECN markings, not drops. Low latency, high throughput</td><td>Excellent for DCs</td><td>Requires ECN support</td></tr>
+    </table>
+
+    <div class="highlight">
+      <strong>Key Insight:</strong> Loss-based algorithms (Tahoe, Reno, CUBIC) only reduce rate after a packet is dropped. Delay-based (Vegas) and model-based (BBR) algorithms try to prevent drops proactively. BBR is the state-of-the-art, used by Google's internal networks and YouTube.
+    </div>
+
+    <h3>7.2 Sliding Window Protocols (Review)</h3>
+    <p>Sliding Window is used for both <strong>flow control</strong> (prevent receiver overflow) and <strong>reliable data transfer</strong> (retransmit lost packets).</p>
+
+    <table>
+      <tr><th>Protocol</th><th>Window Size</th><th>Retransmission Strategy</th><th>Efficiency</th></tr>
+      <tr><td><strong>Stop-and-Wait</strong></td><td>1</td><td>Timeout → retransmit</td><td>Low (1 packet per RTT)</td></tr>
+      <tr><td><strong>Go-Back-N (GBN)</strong></td><td>N (>1)</td><td>Timeout → retransmit ALL packets from the lost one onward</td><td>Better, but wasteful on loss</td></tr>
+      <tr><td><strong>Selective Repeat (SR)</strong></td><td>N (>1)</td><td>Timeout → retransmit ONLY the lost packet (uses individual timers)</td><td>Best efficiency, complex</td></tr>
+      <tr><td><strong>TCP (hybrid)</strong></td><td>Dynamic</td><td>Adaptive: Fast Retransmit (3 dup ACKs) + Selective ACK (SACK)</td><td>High</td></tr>
+    </table>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/3/39/TCP_CongestionControl.svg" alt="TCP window evolution graph showing cwnd over time with slow start and congestion avoidance phases" loading="lazy">
+      <div class="caption">Fig 9: TCP Window Evolution — Slow Start (exponential) → Congestion Avoidance (linear) → Loss Event (drop)</div>
+    </div>
+
+    <div class="hack">
+      <strong>Hacker's View — TCP Hijacking:</strong> Once an attacker is on the same network (via ARP spoofing or MITM), they can intercept TCP segments, modify them, and forward them. If they predict the sequence numbers, they can inject data mid-stream. <strong>Scapy</strong> can craft raw TCP packets. <strong>Defense:</strong> TLS/SSL encrypts the TCP stream, making hijacking useless (attacker gets encrypted gibberish). Always use HTTPS, not HTTP.
+    </div>
+
+    <div class="qa">
+      <strong>Q13.</strong> <span class="q">What is the main difference between Go-Back-N and Selective Repeat?</span><br>
+      <span class="a">GBN retransmits all packets from the lost one onward (wasteful). Selective Repeat retransmits only the specific lost packet (efficient but requires more buffer + individual timers).</span>
+    </div>
+    <div class="qa">
+      <strong>Q14.</strong> <span class="q">What makes CUBIC different from Reno?</span><br>
+      <span class="a">Reno increases window linearly (one MSS per RTT). CUBIC uses a cubic function for growth — grows fast after a loss in high-BDP networks but flattens near the estimated bandwidth. It is RTT-independent, making it fair across connections with different RTTs.</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/fdSdMHSBRbY" target="_blank">&#9654; Sliding Window Protocols (Neso Academy)</a>
+    <a class="video-link hindi" href="https://youtu.be/HMfLx8O7uZ4" target="_blank">&#9654; Sliding Window in Hindi (Gate Smashers)</a>
+    <a class="video-link" href="https://youtu.be/nl4TkYIy8qU" target="_blank">&#9654; TCP CUBIC Explained (Detail)</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> Sliding Window protocols: Stop-and-Wait (slow), Go-Back-N (bulk retransmit), Selective Repeat (efficient), TCP (adaptive + SACK). Congestion Control: Tahoe/Reno/CUBIC (loss-based), Vegas (delay-based), BBR (model-based).
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PORT NUMBERS TABLE SECTION -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">&#9881;</span> Port Numbers Reference</h2>
+
+    <p><strong>Port numbers</strong> are 16-bit identifiers (0–65535) used by transport layer protocols to identify applications on a host.</p>
+
+    <table>
+      <tr><th>Range</th><th>Category</th><th>Count</th><th>Used By</th></tr>
+      <tr><td><strong>0 – 1023</strong></td><td>Well-Known / System Ports</td><td>1024</td><td>System services (require root/admin)</td></tr>
+      <tr><td><strong>1024 – 49151</strong></td><td>Registered / User Ports</td><td>48128</td><td>User applications, server processes</td></tr>
+      <tr><td><strong>49152 – 65535</strong></td><td>Dynamic / Private / Ephemeral</td><td>16384</td><td>Client-side temporary connections</td></tr>
+    </table>
+
+    <h3>Common Well-Known Ports</h3>
+    <table>
+      <tr><th>Port</th><th>Protocol</th><th>Transport</th><th>Description</th></tr>
+      <tr><td>20, 21</td><td>FTP</td><td>TCP</td><td>File Transfer Protocol (data + control)</td></tr>
+      <tr><td>22</td><td>SSH</td><td>TCP</td><td>Secure Shell — remote login</td></tr>
+      <tr><td>23</td><td>Telnet</td><td>TCP</td><td>Unencrypted remote terminal</td></tr>
+      <tr><td>25</td><td>SMTP</td><td>TCP</td><td>Email sending (Simple Mail Transfer)</td></tr>
+      <tr><td>53</td><td>DNS</td><td>UDP (TCP for zone transfer)</td><td>Domain Name System</td></tr>
+      <tr><td>67, 68</td><td>DHCP</td><td>UDP</td><td>Dynamic Host Configuration Protocol</td></tr>
+      <tr><td>80</td><td>HTTP</td><td>TCP</td><td>HyperText Transfer Protocol</td></tr>
+      <tr><td>110</td><td>POP3</td><td>TCP</td><td>Post Office Protocol v3 — email receive</td></tr>
+      <tr><td>143</td><td>IMAP</td><td>TCP</td><td>Internet Message Access Protocol</td></tr>
+      <tr><td>161, 162</td><td>SNMP</td><td>UDP</td><td>Simple Network Management Protocol</td></tr>
+      <tr><td>443</td><td>HTTPS</td><td>TCP</td><td>HTTP over TLS/SSL</td></tr>
+      <tr><td>993</td><td>IMAPS</td><td>TCP</td><td>IMAP over TLS/SSL</td></tr>
+      <tr><td>3306</td><td>MySQL</td><td>TCP</td><td>MySQL database (registered port)</td></tr>
+      <tr><td>3389</td><td>RDP</td><td>TCP/UDP</td><td>Remote Desktop Protocol</td></tr>
+      <tr><td>5432</td><td>PostgreSQL</td><td>TCP</td><td>PostgreSQL database</td></tr>
+      <tr><td>8080</td><td>HTTP-Alt</td><td>TCP</td><td>Alternative HTTP (proxies, dev servers)</td></tr>
+      <tr><td>27017</td><td>MongoDB</td><td>TCP</td><td>MongoDB database</td></tr>
+    </table>
+
+    <div class="hack">
+      <strong>Hacker's View:</strong> Port scanning is the first step of reconnaissance. <strong>nmap -p- target</strong> scans all 65535 ports. Common vulnerable ports: 21 (FTP anonymous), 23 (Telnet — plaintext), 1433 (MSSQL), 5900 (VNC), 6379 (Redis — no auth). <strong>Shodan.io</strong> lets anyone find exposed services on the public internet.
+    </div>
+
+    <div class="qa">
+      <strong>Q15.</strong> <span class="q">What is the difference between a well-known port and an ephemeral port?</span><br>
+      <span class="a">Well-known (0-1023): assigned to standard services, run by server. Ephemeral (49152-65535): randomly assigned by OS to client-side connections, released after connection closes.</span>
+    </div>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> Ports 0-1023 (system), 1024-49151 (registered), 49152-65535 (dynamic). TCP/UDP use ports for demultiplexing. Common ports: 80 (HTTP), 443 (HTTPS), 22 (SSH), 53 (DNS).
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- APPLICATIONS — UDP vs TCP -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">&#9881;</span> Applications — Real Protocols Using UDP vs TCP</h2>
+
+    <p>Choosing between TCP and UDP depends on the application's requirements for <strong>reliability</strong>, <strong>ordering</strong>, <strong>timeliness</strong>, and <strong>overhead</strong>.</p>
+
+    <table>
+      <tr><th>Application / Protocol</th><th>Transport</th><th>Why This Choice?</th></tr>
+      <tr><td><strong>HTTP / HTTPS</strong></td><td>TCP</td><td>Web content must be intact — every byte of a page must arrive correctly</td></tr>
+      <tr><td><strong>FTP</strong></td><td>TCP</td><td>File transfers cannot tolerate corruption or loss</td></tr>
+      <tr><td><strong>SMTP / IMAP / POP3</strong></td><td>TCP</td><td>Email requires reliable delivery and ordering</td></tr>
+      <tr><td><strong>SSH</strong></td><td>TCP</td><td>Remote shell requires reliable, ordered data stream</td></tr>
+      <tr><td><strong>DNS</strong></td><td>UDP (primary)</td><td>Single query/response. Fast, low overhead. TCP used for zone transfers</td></tr>
+      <tr><td><strong>DHCP</strong></td><td>UDP</td><td>Boot-time configuration. Broadcast-based, one-shot</td></tr>
+      <tr><td><strong>VoIP (SIP / RTP)</strong></td><td>UDP</td><td>Real-time voice — small delays okay, retransmission pointless (old audio useless)</td></tr>
+      <tr><td><strong>Video Streaming (YouTube, Netflix)</strong></td><td>TCP (streaming)</td><td>Buffered — uses TCP for reliability. Live streams may use UDP</td></tr>
+      <tr><td><strong>Online Gaming (FPS, Battle Royale)</strong></td><td>UDP</td><td>Low latency critical. Occasional packet loss better than delay from retransmission</td></tr>
+      <tr><td><strong>SNMP</strong></td><td>UDP</td><td>Simple management queries, low overhead</td></tr>
+      <tr><td><strong>NTP</strong></td><td>UDP</td><td>Time synchronization — quick request/response, occasional loss okay</td></tr>
+      <tr><td><strong>QUIC (HTTP/3)</strong></td><td>UDP (with reliability on top)</td><td>Built atop UDP but implements TCP-like reliability + 0-RTT handshake + multiplexing</td></tr>
+      <tr><td><strong>gRPC</strong></td><td>TCP (HTTP/2)</td><td>RPC framework requiring reliability and bidirectional streaming</td></tr>
+      <tr><td><strong>WebRTC</strong></td><td>UDP</td><td>Real-time browser communication (video/audio/data) — low latency</td></tr>
+    </table>
+
+    <div class="example">
+      <strong>Real Life — Why YouTube uses TCP:</strong> YouTube pre-buffers content. A 5-second buffer means occasional packet loss is hidden by buffering. TCP's retransmission ensures every frame arrives perfectly. Live streaming (e.g., Twitch) may use UDP-based protocols (e.g., RTMP, WebRTC) where latency must be low.
+    </div>
+
+    <div class="qa">
+      <strong>Q16.</strong> <span class="q">Why do online games use UDP instead of TCP?</span><br>
+      <span class="a">Games need low latency. TCP's retransmission introduces delay (head-of-line blocking). In a game, a lost packet is often stale by the time it's retransmitted — better to just send the next update. UDP lets the game decide what to do with lost data.</span>
+    </div>
+    <div class="qa">
+      <strong>Q17.</strong> <span class="q">What is QUIC and how does it relate to UDP?</span><br>
+      <span class="a">QUIC (Quick UDP Internet Connections) is a transport protocol from Google, used by HTTP/3. It runs over UDP but implements reliability, encryption, multiplexing (like TCP+TLS). It reduces connection establishment to 0-RTT and eliminates head-of-line blocking.</span>
+    </div>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> TCP for reliability (web, email, file transfer, SSH). UDP for speed/latency (gaming, VoIP, DNS, DHCP). QUIC = hybrid (UDP + reliability + encryption).
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TRICKS TO REMEMBER -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">&#9881;</span> Tricks to Remember</h2>
+
+    <div class="trick-box">
+      <strong>1. TCP Flags Mnemonic — "U A P R S F"</strong><br>
+      "U A P R S F" = "U Are Pretty Really So Fine"<br>
+      <ul>
+        <li><strong>U</strong> — <strong>U</strong>RG (Urgent pointer valid)</li>
+        <li><strong>A</strong> — <strong>A</strong>CK (Acknowledgment valid)</li>
+        <li><strong>P</strong> — <strong>P</strong>SH (Push to app)</li>
+        <li><strong>R</strong> — <strong>R</strong>ST (Reset connection)</li>
+        <li><strong>S</strong> — <strong>S</strong>YN (Synchronize seq numbers)</li>
+        <li><strong>F</strong> — <strong>F</strong>IN (Finish connection)</li>
+      </ul>
+    </div>
+
+    <div class="trick-box">
+      <strong>2. 3-Way Handshake Mnemonic — "SYN, SYN-ACK, ACK"</strong><br>
+      Think: <strong>"You there? → Yes, you? → Yes!"</strong><br>
+      <ul>
+        <li><strong>Step 1:</strong> Client → SYN (You there?)</li>
+        <li><strong>Step 2:</strong> Server → SYN-ACK (Yes, you?)</li>
+        <li><strong>Step 3:</strong> Client → ACK (Yes!) → data starts flowing</li>
+      </ul>
+    </div>
+
+    <div class="trick-box">
+      <strong>3. Port Ranges Mnemonic — "Woo! Really Dynamic!"</strong><br>
+      <ul>
+        <li><strong>W</strong>ell-Known: <strong>0 – 1023</strong> (system)</li>
+        <li><strong>R</strong>egistered: <strong>1024 – 49151</strong> (user apps)</li>
+        <li><strong>D</strong>ynamic: <strong>49152 – 65535</strong> (ephemeral)</li>
+      </ul>
+      <strong>Or remember the boundaries:</strong> 1024 (middle split), 49152 (ephemeral start). 0-1023 = root, 1024-49151 = registered, 49152-65535 = temporary.
+    </div>
+
+    <div class="trick-box">
+      <strong>4. TCP States Mnemonic for Closing — "FIN, FIN-WAIT, CLOSE-WAIT, TIME-WAIT"</strong><br>
+      "FC FT" — <strong>F</strong>irst <strong>C</strong>lose (FIN) → wait → <strong>F</strong>inal <strong>T</strong>imeout (TIME_WAIT 2MSL)<br>
+      <ul>
+        <li>Active closer: FIN_WAIT_1 → FIN_WAIT_2 → TIME_WAIT</li>
+        <li>Passive closer: CLOSE_WAIT → LAST_ACK → CLOSED</li>
+      </ul>
+    </div>
+
+    <div class="trick-box">
+      <strong>5. OSI Layer Mnemonic — "Please Do Not Throw Sausage Pizza Away"</strong><br>
+      <ul>
+        <li><strong>P</strong>hysical (1) → <strong>D</strong>ata Link (2) → <strong>N</strong>etwork (3) → <strong>T</strong>ransport (4) → <strong>S</strong>ession (5) → <strong>P</strong>resentation (6) → <strong>A</strong>pplication (7)</li>
+      </ul>
+      Transport is Layer 4 — the middle, connecting upper and lower layers.
+    </div>
+
+    <div class="trick-box">
+      <strong>6. TCP vs UDP Quick Memory — "TCP = Trustworthy, Slow; UDP = Unreliable, Fast"</strong><br>
+      <ul>
+        <li><strong>TCP:</strong> Connection, Reliable, Ordered, Flow/Congestion control, 20B header</li>
+        <li><strong>UDP:</strong> Connectionless, Unreliable, No ordering, No flow control, 8B header</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- ADVANCED QUESTIONS A1-A10 -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">&#9889;</span> Advanced Questions (For Interviews / Exams)</h2>
+
+    <div class="qa">
+      <strong>A1.</strong> <span class="q">Why does TCP use a 3-way handshake instead of a 2-way handshake?</span><br>
+      <span class="a">A 2-way handshake (SYN → SYN-ACK) leaves the server uncertain whether the client received the SYN-ACK. If a duplicate old SYN arrives, the server wastes resources allocating buffers for a half-open connection. With 3-way, the client must ACK the server's SYN, confirming both sides are synchronized. The third ACK also carries data in some implementations (TCP Fast Open). Additionally, the 3-way handshake enables both sides to exchange and acknowledge ISNs, preventing sequence number ambiguity from delayed duplicates.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A2.</strong> <span class="q">How does TCP Vegas differ from TCP Reno?</span><br>
+      <span class="a"><strong>Reno</strong> is loss-based — it only detects congestion after a packet is dropped (3 duplicate ACKs or timeout). <strong>Vegas</strong> is delay-based — it monitors RTT changes to detect incipient congestion before loss occurs. Vegas computes Expected Throughput = cwnd / BaseRTT and Actual Throughput = cwnd / CurrentRTT. If the difference exceeds a threshold, it reduces cwnd proactively. Vegas achieves better throughput and fairness in many scenarios but can be starved by loss-based flows sharing the same bottleneck.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A3.</strong> <span class="q">What is the purpose of the TIME_WAIT state? What happens if it's skipped?</span><br>
+      <span class="a">TIME_WAIT lasts 2 × MSL (Maximum Segment Lifetime, typically 240 seconds). It serves two purposes: (1) ensure the last ACK reaches the peer — if lost, the peer retransmits FIN and the client can re-ACK; (2) allow all delayed segments from the closed connection to expire so they don't interfere with a new connection using the same (src IP, src port, dest IP, dest port) tuple. Skipping TIME_WAIT could cause old data segments to be mistaken for new connection data, causing corruption.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A4.</strong> <span class="q">Explain how TCP's flow control and congestion control interact.</span><br>
+      <span class="a">TCP's actual send window = min(cwnd, rwnd). <strong>Flow control</strong> (rwnd = receiver's advertised window) prevents sender from overwhelming the receiver's buffer. <strong>Congestion control</strong> (cwnd = congestion window) prevents sender from overwhelming the network. The sender transmits min(cwnd, rwnd) unacknowledged bytes. Both windows slide independently — cwnd shrinks on packet loss and grows during good transmission; rwnd shrinks as receiver's buffer fills and grows as the application reads data.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A5.</strong> <span class="q">What is the difference between Go-Back-N and Selective Repeat? Why does TCP not use pure Selective Repeat?</span><br>
+      <span class="a"><strong>GBN:</strong> Sender retransmits all packets from the lost one onward. Receiver discards out-of-order packets. Simple but wasteful. <strong>Selective Repeat (SR):</strong> Sender retransmits only the lost packet. Receiver buffers out-of-order packets. Efficient but requires N timers and more buffer management. TCP uses a hybrid: Fast Retransmit (3 dup ACKs triggers retransmit) + Selective ACK (<strong>SACK</strong> option) to inform the sender about exactly which segments are missing. TCP is not pure SR because it uses cumulative ACKs and only retransmits one segment per RTT in most implementations.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A6.</strong> <span class="q">How does a SYN flood attack work? What are mitigation techniques?</span><br>
+      <span class="a">The attacker sends many SYN packets with spoofed source IPs to a server. The server allocates a TCB (Transmission Control Block) for each, sends SYN-ACK, and waits for the final ACK. Since ACKs never come, the server's half-open connection queue fills up, preventing legitimate connections. <strong>Mitigations:</strong> (1) <strong>SYN cookies</strong> — encode connection state in the SYN-ACK seq number instead of allocating TCB; (2) increase backlog queue size; (3) reduce SYN-ACK timeout; (4) firewalls/rate limiting; (5) CDN/WAF absorbs floods before reaching origin.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A7.</strong> <span class="q">How is ISN (Initial Sequence Number) chosen? Why must it be unpredictable?</span><br>
+      <span class="a">Modern TCP implementations generate ISN using a pseudo-random number generator (or hash-based) to prevent <strong>sequence number prediction</strong> attacks. RFC 6528 recommends using a hash of (source/dest IP/port + secret key). If ISN were predictable (<code>ISN = constant + time-based</code> in older Berkeley implementations), an attacker could forge packets to hijack connections or inject data. <strong>nmap -sI</strong> uses idle scan to probe ISN patterns.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A8.</strong> <span class="q">What is the purpose of TCP Options? Name 4 important ones.</span><br>
+      <span class="a">TCP Options extend the basic header (max 40 bytes) for advanced features. Important options: (1) <strong>MSS</strong> — Maximum Segment Size (max 1460 for Ethernet); (2) <strong>Window Scaling</strong> — scales window field beyond 64KB (important for high-BDP networks); (3) <strong>Timestamps</strong> — for accurate RTT measurement and PAWS (Protection Against Wrapped Sequences); (4) <strong>SACK-Permitted / SACK</strong> — Selective Acknowledgment for better loss recovery.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A9.</strong> <span class="q">What is the difference between a UDP flood and a DNS amplification attack?</span><br>
+      <span class="a"><strong>UDP flood:</strong> Attacker sends many UDP packets to random ports on the victim. Server processes each (check port, reply ICMP Unreachable), exhausting CPU/bandwidth. <strong>DNS amplification:</strong> Attacker sends small DNS queries (≈60B) with spoofed source IP = victim's IP to open DNS resolvers. Each DNS server responds with a large response (up to 4000B) to the victim. Amplification factor ≈ 50-70×. The attacker's bandwidth is multiplied, allowing a small botnet to generate massive traffic.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A10.</strong> <span class="q">How does BBR (Bottleneck Bandwidth and Round-trip propagation time) differ from traditional loss-based congestion control?</span><br>
+      <span class="a">Traditional algorithms (Reno, CUBIC) are <strong>loss-based</strong> — they increase cwnd until a packet is dropped, then reduce. This inherently fills buffers (bufferbloat) and causes packet loss. BBR is <strong>model-based</strong> — it estimates the bottleneck bandwidth (BW) and minimum RTT (RTprop). It paces at BW × pacing_gain, periodically probes for more bandwidth, and drains queues when RTT increases. BBR achieves high throughput without filling buffers or causing packet loss. It's used by Google's YouTube, Google Cloud, and Linux kernel (since 4.9).</span>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- FINAL QUICK RECAP -->
+  <!-- ============================================================ -->
+  <div class="section" style="background: linear-gradient(135deg, #0f172a, #1e1b4b); border-color: #4338ca;">
+    <h2><span class="num">&#9733;</span> Unit 5 — Final Quick Recap</h2>
+
+    <table>
+      <tr><th>#</th><th>Topic</th><th>Key Takeaway</th></tr>
+      <tr><td>1</td><td><strong>Transport Layer Services</strong></td><td>End-to-end communication between processes. Primitives: socket, bind, listen, accept, connect, send, recv, close</td></tr>
+      <tr><td>2</td><td><strong>Elements of Protocols</strong></td><td>Addressing (ports), Connection est/rel (handshake), Flow control (sliding window), Multiplexing (port demux)</td></tr>
+      <tr><td>3</td><td><strong>Congestion Control</strong></td><td>Slow Start → Congestion Avoidance → Fast Retransmit → Fast Recovery. Variants: Tahoe, Reno, CUBIC, Vegas, BBR</td></tr>
+      <tr><td>4</td><td><strong>UDP</strong></td><td>Connectionless, unreliable, 8B header. Uses: DNS, DHCP, VoIP, gaming, RPC</td></tr>
+      <tr><td>5</td><td><strong>TCP Header</strong></td><td>Min 20B. Fields: src/dst port, seq/ack (32-bit), flags (UAPRSF), window, checksum, options</td></tr>
+      <tr><td>6</td><td><strong>3-Way Handshake</strong></td><td>SYN → SYN-ACK → ACK. States: CLOSED → SYN_SENT → ESTABLISHED. Release: FIN 4-way</td></tr>
+      <tr><td>7</td><td><strong>Timers &amp; Sliding Window</strong></td><td>Retransmission (RTO), Persistence, Keepalive, 2MSL. Stop-and-Wait, GBN, Selective Repeat, TCP with SACK</td></tr>
+    </table>
+
+    <div class="highlight" style="margin-top:16px;">
+      <strong>Real flow — You visit google.com:</strong> Browser (chrome) → DNS query (UDP port 53) → resolves google.com IP → TCP 3-way handshake (SYN/SYN-ACK/ACK) to port 443 → TLS handshake → HTTP/2 request (TCP stream) → server responds with HTML → browser renders page. All transport layer (TCP/UDP) working transparently.
+    </div>
+  </div>
+
+  <div style="text-align:center; padding:20px; color:#475569; font-size:13px;">
+    End of Unit 5 — Transport Layer | IT3501 Computer Networks | B.Tech IT Semester 5
+  </div>
+</div>
+
+</body>
+</html>

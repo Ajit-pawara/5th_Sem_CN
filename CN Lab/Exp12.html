@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment 12 — RIP and OSPF Routing Protocols (NetSim)</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Segoe UI',system-ui,-apple-system,sans-serif; background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%); color:#e2e8f0;line-height:1.7;min-height:100vh; }
+  .container { max-width:960px; margin:0 auto; padding:40px 24px 80px; }
+  .header { text-align:center; padding:48px 0 32px; border-bottom:1px solid #334155; margin-bottom:40px; }
+  .header h1 { font-size:28px; font-weight:800; background:linear-gradient(135deg,#60a5fa,#a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  .header p { color:#94a3b8; margin-top:8px; }
+  .header .badge { display:inline-block; background:#1e40af; color:#93c5fd; padding:4px 16px; border-radius:20px; font-size:13px; font-weight:600; margin-top:12px; }
+  .section { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:32px; margin-bottom:28px; transition:box-shadow 0.2s; }
+  .section:hover { box-shadow:0 8px 32px rgba(0,0,0,0.3); }
+  .section h2 { font-size:22px; font-weight:700; color:#60a5fa; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+  .section h2 .num { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; background:#1e40af; border-radius:8px; font-size:14px; color:#fff; flex-shrink:0; }
+  .section h3 { font-size:17px; font-weight:600; color:#c7d2fe; margin:20px 0 10px; }
+  .section h4 { font-size:15px; font-weight:600; color:#a5b4fc; margin:14px 0 6px; }
+  .section p { color:#cbd5e1; margin-bottom:10px; }
+  .section ul,.section ol { color:#cbd5e1; margin:8px 0 12px 20px; }
+  .section li { margin:4px 0; }
+  table { width:100%; border-collapse:collapse; margin:14px 0; border-radius:10px; overflow:hidden; font-size:14px; }
+  th { background:#1e40af; color:#bfdbfe; font-weight:600; padding:10px 14px; text-align:left; }
+  td { padding:9px 14px; border-bottom:1px solid #334155; color:#cbd5e1; }
+  tr:last-child td { border-bottom:none; }
+  tr:hover td { background:#1a2a42; }
+  tr:nth-child(even) td { background:#1a2538; }
+  .example { background:linear-gradient(135deg,#0f2e1a,#0a1f12); border-left:4px solid #22c55e; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+  .example strong { color:#86efac; }
+  .highlight { background:linear-gradient(135deg,#2e1f0a,#1f1508); border-left:4px solid #f59e0b; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+  .highlight strong { color:#fcd34d; }
+  .hack { background:linear-gradient(135deg,#2a0f0f,#1a0808); border-left:4px solid #ef4444; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+  .hack strong { color:#fca5a5; }
+  .qa { background:linear-gradient(135deg,#1a1a2e,#16213e); border-left:4px solid #818cf8; padding:14px 18px; border-radius:0 10px 10px 0; margin:10px 0; }
+  .qa strong { color:#a5b4fc; }
+  .qa .q { color:#fbbf24; font-weight:600; }
+  .qa .a { color:#86efac; }
+  .trick-box { background:linear-gradient(135deg,#1e1b4b,#172554); border:1px solid #4338ca; padding:16px 20px; border-radius:10px; margin:14px 0; }
+  .trick-box strong { color:#a5b4fc; }
+  .trick-box ul { margin:6px 0 0 16px; }
+  .trick-box li { color:#c7d2fe; }
+  .diagram { background:#0f172a; border:1px solid #334155; border-radius:12px; padding:20px; margin:14px 0; text-align:center; overflow-x:auto; }
+  .diagram pre { color:#22d3ee; font-size:13px; line-height:1.5; display:inline-block; text-align:left; }
+  @media (max-width:600px) {
+    .container { padding:16px; }
+    .section { padding:20px; }
+    table { font-size:12px; }
+    th,td { padding:6px 8px; }
+    .diagram pre { font-size:9px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>Experiment 12: Study RIP &amp; OSPF Routing Protocol Table Formation (NetSim)</h1>
+    <p>Computer Networks Lab — B.Tech / BCA / MCA</p>
+    <span class="badge">Experiment No. 12</span>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">T</span> Title</h2>
+    <p>Study the Working and Routing Table Formation of Interior Routing Protocols — RIP and OSPF using NetSim</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">1</span> Theory</h2>
+
+    <h3>Interior Gateway Protocols (IGP)</h3>
+    <p>IGPs are routing protocols used within a single Autonomous System (AS). Two of the most common are <strong>RIP</strong> (distance-vector) and <strong>OSPF</strong> (link-state).</p>
+
+    <h3>RIP — Routing Information Protocol</h3>
+    <ul>
+      <li><strong>Type:</strong> Distance-Vector Protocol.</li>
+      <li><strong>Metric:</strong> Hop count (max 15 hops, 16 = unreachable).</li>
+      <li><strong>Updates:</strong> Full routing table broadcast every 30 seconds.</li>
+      <li><strong>Algorithm:</strong> Bellman-Ford (distributed).</li>
+      <li><strong>Convergence:</strong> Slow — suffers from count-to-infinity.</li>
+      <li><strong>Port:</strong> UDP 520.</li>
+      <li><strong>Versions:</strong> RIPv1 (classful), RIPv2 (classless, VLSM/CIDR).</li>
+    </ul>
+
+    <h3>OSPF — Open Shortest Path First</h3>
+    <ul>
+      <li><strong>Type:</strong> Link-State Protocol.</li>
+      <li><strong>Metric:</strong> Cost = reference bandwidth / interface bandwidth.</li>
+      <li><strong>Updates:</strong> Link-State Advertisements (LSAs) flooded on topology change.</li>
+      <li><strong>Algorithm:</strong> Dijkstra's SPF algorithm.</li>
+      <li><strong>Convergence:</strong> Fast — immediate update.</li>
+      <li><strong>Port:</strong> IP 89 (directly over IP).</li>
+      <li><strong>Features:</strong> VLSM, area hierarchy, backbone area 0, authentication.</li>
+    </ul>
+
+    <div class="diagram">
+      <pre>
+      Sample NetSim Topology:
+
+            +--- 10.0.1.0/24 ---+
+            |  (cost 1)        |
+         +--Router1--+      +--Router2--+
+         |           |      |           |
+     10.1.1.0/24    10.2.1.0/24   10.3.1.0/24
+         |           |      |           |
+        PC1         PC2    PC3         PC4
+
+      RIP Table on R1:
+      +------------+------+----------+
+      | Network    | Hop  | Next Hop |
+      +------------+------+----------+
+      | 10.1.1.0/24| 1    | Direct   |
+      | 10.0.1.0/24| 1    | Direct   |
+      | 10.2.1.0/24| 2    | R2       |
+      | 10.3.1.0/24| 3    | R2       |
+      +------------+------+----------+
+
+      OSPF Table on R1 (cost-based):
+      +------------+------+----------+
+      | Network    | Cost | Next Hop |
+      +------------+------+----------+
+      | 10.1.1.0/24| 1    | Direct   |
+      | 10.0.1.0/24| 1    | Direct   |
+      | 10.2.1.0/24| 2    | R2       |
+      | 10.3.1.0/24| 3    | R2       |
+      +------------+------+----------+
+    </pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">2</span> Procedure in NetSim</h2>
+    <h3>Setting up RIP</h3>
+    <ol>
+      <li>Create a scenario with 3+ routers connected in a mesh/linear topology.</li>
+      <li>Assign IP addresses to all router interfaces and connected PCs.</li>
+      <li>Enable RIP on all routers and add all directly connected networks.</li>
+      <li>Run the simulation and view routing tables via Router CLI or Table Viewer.</li>
+      <li>Trigger a link failure and observe convergence (count-to-infinity).</li>
+    </ol>
+    <h3>Setting up OSPF</h3>
+    <ol>
+      <li>Use the same topology. Enable OSPF on all routers, assign Router-ID and area (0).</li>
+      <li>Run simulation and observe LSDB (Link-State Database) and routing table.</li>
+      <li>Trigger a link change — OSPF converges almost instantly.</li>
+    </ol>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">3</span> Routing Table Formation</h2>
+
+    <h3>RIP (Distance-Vector)</h3>
+    <ol>
+      <li>Each router initializes table with directly connected networks (metric=1).</li>
+      <li>Full table broadcast to neighbors every 30s.</li>
+      <li>Receiver adds 1 to received metric; if better than current, updates route.</li>
+      <li>Repeats until all routers converge.</li>
+    </ol>
+
+    <div class="example">
+      <strong>R1 Initial:</strong> 10.1.1.0/24 (Direct, 1), 10.0.1.0/24 (Direct, 1)<br>
+      <strong>R1 after R2's update:</strong> + 10.2.1.0/24 (via R2, 2), 10.3.1.0/24 (via R2, 3)
+    </div>
+
+    <h3>OSPF (Link-State)</h3>
+    <ol>
+      <li>Hello packets discover neighbors (every 10s).</li>
+      <li>Each router creates LSAs (neighbors + link costs).</li>
+      <li>LSAs flooded to all routers in area — identical LSDB built.</li>
+      <li>Each router runs Dijkstra's SPF on LSDB → shortest path tree.</li>
+      <li>Routing table derived from SPF tree.</li>
+    </ol>
+
+    <div class="example">
+      <strong>R1's LSDB:</strong><br>
+      R1: 10.1.1.0 (cost=1), 10.0.1.0 (cost=1)<br>
+      R2: 10.0.1.0 (cost=1), 10.2.1.0 (cost=1), 10.3.1.0 (cost=1)<br>
+      <strong>Dijkstra SPF:</strong> R1 → R1 (0), R1 → R2 (1), R1 → 10.2.1.0 (2), R1 → 10.3.1.0 (3)
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">4</span> Observations Table</h2>
+    <table>
+      <tr><th>Parameter</th><th>RIP</th><th>OSPF</th></tr>
+      <tr><td><strong>Type</strong></td><td>Distance-Vector</td><td>Link-State</td></tr>
+      <tr><td><strong>Metric</strong></td><td>Hop count (max 15)</td><td>Cost (bandwidth-based)</td></tr>
+      <tr><td><strong>Algorithm</strong></td><td>Bellman-Ford</td><td>Dijkstra's SPF</td></tr>
+      <tr><td><strong>Update Mechanism</strong></td><td>Full table every 30s (UDP 520)</td><td>LSA flooding on change (IP 89)</td></tr>
+      <tr><td><strong>Convergence Speed</strong></td><td>Slow (minutes)</td><td>Fast (seconds)</td></tr>
+      <tr><td><strong>Topology Knowledge</strong></td><td>Neighbor only</td><td>Full network (LSDB)</td></tr>
+      <tr><td><strong>VLSM/CIDR</strong></td><td>Only RIPv2</td><td>Yes</td></tr>
+      <tr><td><strong>Areas</strong></td><td>No</td><td>Yes (hierarchical)</td></tr>
+      <tr><td><strong>R1 Table: 10.2.1.0</strong></td><td>via R2, metric=2</td><td>via R2, cost=2</td></tr>
+      <tr><td><strong>R1 Table: 10.3.1.0</strong></td><td>via R2, metric=3</td><td>via R2, cost=3</td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">5</span> Result</h2>
+    <div class="example">
+      Successfully studied RIP and OSPF routing protocol table formation using NetSim. RIP builds routing tables using periodic distance-vector updates (Bellman-Ford). OSPF builds routing tables by flooding LSAs and running Dijkstra's SPF on the LSDB. OSPF converges faster and uses more sophisticated metrics.
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">6</span> Conclusion</h2>
+    <div class="highlight">
+      RIP is simple but slow-converging with hop-count limitations (suitable for small networks). OSPF is more complex but scales well, converges rapidly, and supports hierarchical design with areas. NetSim provides an excellent platform to visualize routing table formation and convergence behavior of both protocols.
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">?</span> Viva Questions &amp; Answers</h2>
+    <div class="qa"><strong>Q1.</strong> <span class="q">What is the difference between RIP and OSPF?</span><br><span class="a">RIP is distance-vector (hop count, 30s updates, Bellman-Ford). OSPF is link-state (cost metric, LSA flooding, Dijkstra). OSPF converges faster and scales better.</span></div>
+    <div class="qa"><strong>Q2.</strong> <span class="q">What is the max hop count in RIP?</span><br><span class="a">15. 16 hops = unreachable (infinity). This limits RIP to small networks.</span></div>
+    <div class="qa"><strong>Q3.</strong> <span class="q">How does OSPF calculate cost?</span><br><span class="a">Cost = reference bandwidth (default 100 Mbps) / interface bandwidth. A 1 Gbps link has cost = 100/1000 = 0.1 → OSPF uses integers, so 1.</span></div>
+    <div class="qa"><strong>Q4.</strong> <span class="q">What is an LSA in OSPF?</span><br><span class="a">Link-State Advertisement — a packet containing a router's neighbors and link costs. LSAs are flooded to build the LSDB.</span></div>
+    <div class="qa"><strong>Q5.</strong> <span class="q">What is the count-to-infinity problem?</span><br><span class="a">In RIP, when a link fails, routers may increment the hop count indefinitely (thinking there is an alternate path through each other), until reaching 16. Solved by split horizon, route poisoning, hold-down timers.</span></div>
+    <div class="qa"><strong>Q6.</strong> <span class="q">What is the backbone area in OSPF?</span><br><span class="a">Area 0 (Area 0.0.0.0). All other areas must connect to Area 0. It is the core of OSPF hierarchical routing.</span></div>
+    <div class="qa"><strong>Q7.</strong> <span class="q">How does RIP differ between v1 and v2?</span><br><span class="a">RIPv1 is classful (no subnet mask). RIPv2 is classless (sends subnet mask with routes) and supports authentication.</span></div>
+    <div class="qa"><strong>Q8.</strong> <span class="q">What is a routing table?</span><br><span class="a">A table in a router containing destination network, next-hop IP, outgoing interface, and metric. Built dynamically by routing protocols.</span></div>
+    <div class="qa"><strong>Q9.</strong> <span class="q">What is convergence in routing?</span><br><span class="a">The time taken for all routers in the network to have a consistent, up-to-date routing table after a topology change.</span></div>
+    <div class="qa"><strong>Q10.</strong> <span class="q">Why is OSPF preferred over RIP in large networks?</span><br><span class="a">OSPF supports VLSM, fast convergence, hierarchical areas, no hop-count limit, load balancing, and authentication. RIP is limited to 15 hops and converges slowly.</span></div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">⚡</span> Tricks to Remember</h2>
+    <div class="trick-box">
+      <strong>Mnemonic — "DOVE" vs "LISA":</strong>
+      <ul><li><strong>RIP = Distance-Vector:</strong> "Distant Opinions via Exchanges" — shares table with neighbors</li><li><strong>OSPF = Link-State:</strong> "Link Information Shared with All" — floods LSAs network-wide</li></ul>
+    </div>
+    <div class="trick-box">
+      <strong>RIP vs OSPF at a glance:</strong>
+      <ul>
+        <li>RIP: "Relaxed Info Protocol" — 30s updates, hop limit 15</li>
+        <li>OSPF: "Open Shortest Path Fast" — fast convergence, cost metric, areas</li>
+      </ul>
+    </div>
+    <div class="trick-box">
+      <strong>Ports to remember:</strong>
+      <ul><li>RIP: UDP 520</li><li>OSPF: IP 89 (not TCP/UDP)</li><li>BGP (exterior): TCP 179</li></ul>
+    </div>
+  </div>
+
+  <div class="section" style="background:linear-gradient(135deg,#0f172a,#1e1b4b);border-color:#4338ca;">
+    <h2><span class="num">★</span> Quick Recap</h2>
+    <table>
+      <tr><th>Aspect</th><th>RIP</th><th>OSPF</th></tr>
+      <tr><td><strong>Category</strong></td><td>Distance-Vector</td><td>Link-State</td></tr>
+      <tr><td><strong>Metric</strong></td><td>Hop count</td><td>Cost</td></tr>
+      <tr><td><strong>Algorithm</strong></td><td>Bellman-Ford</td><td>Dijkstra SPF</td></tr>
+      <tr><td><strong>Updates</strong></td><td>Periodic (30s)</td><td>Event-driven (LSA)</td></tr>
+      <tr><td><strong>Convergence</strong></td><td>Slow</td><td>Fast</td></tr>
+      <tr><td><strong>Scalability</strong></td><td>Small networks</td><td>Large networks</td></tr>
+    </table>
+  </div>
+
+  <div style="text-align:center;padding:20px;color:#475569;font-size:13px;">End of Experiment 12</div>
+</div>
+</body>
+</html>

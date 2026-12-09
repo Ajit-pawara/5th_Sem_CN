@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment 08 — Socket Programming (TCP and UDP)</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);
+    color:#e2e8f0;line-height:1.7;min-height:100vh;
+  }
+  .container { max-width:960px; margin:0 auto; padding:40px 24px 80px; }
+  .header { text-align:center; padding:48px 0 32px; border-bottom:1px solid #334155; margin-bottom:40px; }
+  .header h1 {
+    font-size:28px; font-weight:800;
+    background:linear-gradient(135deg,#60a5fa,#a78bfa);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    background-clip:text;
+  }
+  .header p { color:#94a3b8; margin-top:8px; }
+  .header .badge { display:inline-block; background:#1e40af; color:#93c5fd; padding:4px 16px; border-radius:20px; font-size:13px; font-weight:600; margin-top:12px; }
+  .section { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:32px; margin-bottom:28px; transition:box-shadow 0.2s; }
+  .section:hover { box-shadow:0 8px 32px rgba(0,0,0,0.3); }
+  .section h2 { font-size:22px; font-weight:700; color:#60a5fa; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+  .section h2 .num { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; background:#1e40af; border-radius:8px; font-size:14px; color:#fff; flex-shrink:0; }
+  .section h3 { font-size:17px; font-weight:600; color:#c7d2fe; margin:20px 0 10px; }
+  .section h4 { font-size:15px; font-weight:600; color:#a5b4fc; margin:14px 0 6px; }
+  .section p { color:#cbd5e1; margin-bottom:10px; }
+  .section ul,.section ol { color:#cbd5e1; margin:8px 0 12px 20px; }
+  .section li { margin:4px 0; }
+  table { width:100%; border-collapse:collapse; margin:14px 0; border-radius:10px; overflow:hidden; font-size:14px; }
+  th { background:#1e40af; color:#bfdbfe; font-weight:600; padding:10px 14px; text-align:left; }
+  td { padding:9px 14px; border-bottom:1px solid #334155; color:#cbd5e1; }
+  tr:last-child td { border-bottom:none; }
+  tr:hover td { background:#1a2a42; }
+  tr:nth-child(even) td { background:#1a2538; }
+  .example { background:linear-gradient(135deg,#0f2e1a,#0a1f12); border-left:4px solid #22c55e; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+  .example strong { color:#86efac; }
+  .highlight { background:linear-gradient(135deg,#2e1f0a,#1f1508); border-left:4px solid #f59e0b; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+  .highlight strong { color:#fcd34d; }
+  .hack { background:linear-gradient(135deg,#2a0f0f,#1a0808); border-left:4px solid #ef4444; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+  .hack strong { color:#fca5a5; }
+  .qa { background:linear-gradient(135deg,#1a1a2e,#16213e); border-left:4px solid #818cf8; padding:14px 18px; border-radius:0 10px 10px 0; margin:10px 0; }
+  .qa strong { color:#a5b4fc; }
+  .qa .q { color:#fbbf24; font-weight:600; }
+  .qa .a { color:#86efac; }
+  .trick-box { background:linear-gradient(135deg,#1e1b4b,#172554); border:1px solid #4338ca; padding:16px 20px; border-radius:10px; margin:14px 0; }
+  .trick-box strong { color:#a5b4fc; }
+  .trick-box ul { margin:6px 0 0 16px; }
+  .trick-box li { color:#c7d2fe; }
+  .diagram { background:#0f172a; border:1px solid #334155; border-radius:12px; padding:20px; margin:14px 0; text-align:center; overflow-x:auto; }
+  .diagram pre { color:#22d3ee; font-size:13px; line-height:1.5; display:inline-block; text-align:left; }
+  code { background:#0f172a; color:#22d3ee; padding:2px 6px; border-radius:4px; font-size:13px; }
+  @media (max-width:600px) {
+    .container { padding:16px; }
+    .section { padding:20px; }
+    table { font-size:12px; }
+    th,td { padding:6px 8px; }
+    .diagram pre { font-size:9px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>Experiment 08: Socket Programming (TCP and UDP)</h1>
+    <p>Computer Networks Lab — B.Tech / BCA / MCA</p>
+    <span class="badge">Experiment No. 08</span>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">T</span> Title</h2>
+    <p>Socket Programming — TCP and UDP</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">1</span> Theory</h2>
+    <p>A <strong>socket</strong> is an endpoint for communication between two machines over a network. It provides an API for processes to send and receive data using IP addresses and port numbers.</p>
+
+    <h3>TCP (Transmission Control Protocol)</h3>
+    <ul>
+      <li><strong>Connection-oriented:</strong> A connection is established before data transfer (3-way handshake).</li>
+      <li><strong>Reliable:</strong> Guarantees delivery, in-order, with retransmission on loss.</li>
+      <li><strong>Flow &amp; Congestion Control:</strong> Uses sliding window, ACKs, and congestion avoidance.</li>
+      <li>Used for: Web (HTTP), Email (SMTP), File Transfer (FTP), Remote Login (SSH).</li>
+    </ul>
+
+    <h3>UDP (User Datagram Protocol)</h3>
+    <ul>
+      <li><strong>Connectionless:</strong> No connection setup — data is sent directly.</li>
+      <li><strong>Unreliable:</strong> No guarantee of delivery, ordering, or retransmission.</li>
+      <li><strong>Low overhead:</strong> Minimal header (8 bytes vs TCP's 20+).</li>
+      <li>Used for: DNS, Video Streaming, VoIP, Online Gaming, DHCP.</li>
+    </ul>
+
+    <div class="diagram">
+      <pre>
+      TCP Socket Flow:
+      ┌──────────┐          ┌──────────┐
+      │  Server  │          │  Client  │
+      │ socket() │          │ socket() │
+      │ bind()   │          │          │
+      │ listen() │          │          │
+      │ accept() │◄────┬───│ connect()│
+      │          │     │   │          │
+      │ recv()   │◄────┴───│ send()   │
+      │ send()   │──┬─────►│ recv()   │
+      │ close()  │  │      │ close()  │
+      └──────────┘  │      └──────────┘
+                    │
+      UDP Socket Flow (no connection):
+      ┌──────────┐          ┌──────────┐
+      │  Server  │          │  Client  │
+      │ socket() │          │ socket() │
+      │ bind()   │          │          │
+      │ recvfrom()│◄────────│ sendto()│
+      │ sendto() │─────────►│ recvfrom()│
+      └──────────┘          └──────────┘
+    </pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">2</span> Procedure</h2>
+    <h3>TCP Echo Server &amp; Client</h3>
+    <ol>
+      <li>Server: Create a socket (<code>socket(AF_INET, SOCK_STREAM)</code>).</li>
+      <li>Server: Bind to an IP and port (<code>bind()</code>).</li>
+      <li>Server: Listen for incoming connections (<code>listen()</code>).</li>
+      <li>Client: Create a socket and connect to server (<code>connect()</code>).</li>
+      <li>Server: Accept the connection (<code>accept()</code>).</li>
+      <li>Client: Send data (<code>send()</code>), Server: Receive (<code>recv()</code>).</li>
+      <li>Server: Echo back the received data.</li>
+      <li>Client: Receive the echo and display it.</li>
+      <li>Close the sockets.</li>
+    </ol>
+
+    <h3>UDP Echo Server &amp; Client</h3>
+    <ol>
+      <li>Server: Create a socket (<code>socket(AF_INET, SOCK_DGRAM)</code>).</li>
+      <li>Server: Bind to an IP and port.</li>
+      <li>Client: Send data to server (<code>sendto()</code>) — no connection needed.</li>
+      <li>Server: Receive data &amp; client address (<code>recvfrom()</code>).</li>
+      <li>Server: Send data back to client address (<code>sendto()</code>).</li>
+      <li>Client: Receive echo (<code>recvfrom()</code>).</li>
+    </ol>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">3</span> Python Code</h2>
+
+    <h3>TCP Server (<code>tcp_server.py</code>)</h3>
+    <div class="example">
+      <pre style="color:#86efac;font-size:13px;overflow-x:auto;">
+import socket
+
+server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+server.bind(('127.0.0.1', 8888))
+server.listen(1)
+print("TCP Server waiting on port 8888...")
+
+conn, addr = server.accept()
+print(f"Connected by {addr}")
+
+data = conn.recv(1024)
+print(f"Received: {data.decode()}")
+
+conn.sendall(f"Echo: {data.decode()}".encode())
+conn.close()
+server.close()
+</pre>
+    </div>
+
+    <h3>TCP Client (<code>tcp_client.py</code>)</h3>
+    <div class="example">
+      <pre style="color:#86efac;font-size:13px;overflow-x:auto;">
+import socket
+
+client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+client.connect(('127.0.0.1', 8888))
+
+client.sendall(b"Hello TCP Server!")
+
+data = client.recv(1024)
+print(f"Server replied: {data.decode()}")
+
+client.close()
+</pre>
+    </div>
+
+    <h3>UDP Server (<code>udp_server.py</code>)</h3>
+    <div class="example">
+      <pre style="color:#86efac;font-size:13px;overflow-x:auto;">
+import socket
+
+server = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+server.bind(('127.0.0.1', 9999))
+print("UDP Server listening on port 9999...")
+
+data, addr = server.recvfrom(1024)
+print(f"Received from {addr}: {data.decode()}")
+
+server.sendto(f"Echo: {data.decode()}".encode(), addr)
+server.close()
+</pre>
+    </div>
+
+    <h3>UDP Client (<code>udp_client.py</code>)</h3>
+    <div class="example">
+      <pre style="color:#86efac;font-size:13px;overflow-x:auto;">
+import socket
+
+client = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+client.sendto(b"Hello UDP Server!", ('127.0.0.1', 9999))
+
+data, addr = client.recvfrom(1024)
+print(f"Server replied: {data.decode()}")
+
+client.close()
+</pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">4</span> Observations Table</h2>
+    <table>
+      <tr><th>Parameter</th><th>TCP</th><th>UDP</th></tr>
+      <tr><td><strong>Socket Type</strong></td><td>SOCK_STREAM</td><td>SOCK_DGRAM</td></tr>
+      <tr><td><strong>Connection</strong></td><td>Required (connect/accept)</td><td>Not required</td></tr>
+      <tr><td><strong>Message Boundary</strong></td><td>Stream (no boundary)</td><td>Datagram (preserves boundary)</td></tr>
+      <tr><td><strong>Reliability</strong></td><td>Guaranteed delivery</td><td>No guarantee</td></tr>
+      <tr><td><strong>Ordering</strong></td><td>In-order</td><td>Not guaranteed</td></tr>
+      <tr><td><strong>Server Port</strong></td><td>8888</td><td>9999</td></tr>
+      <tr><td><strong>Data Sent</strong></td><td>"Hello TCP Server!"</td><td>"Hello UDP Server!"</td></tr>
+      <tr><td><strong>Response</strong></td><td>"Echo: Hello TCP Server!"</td><td>"Echo: Hello UDP Server!"</td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">5</span> Result</h2>
+    <div class="example">
+      Successfully implemented TCP and UDP socket programs. TCP client-server established a connection, exchanged data reliably, and echoed the message. UDP client-server exchanged datagrams without a persistent connection.
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">6</span> Conclusion</h2>
+    <div class="highlight">
+      TCP is reliable and connection-oriented, suitable for applications requiring guaranteed delivery (HTTP, FTP). UDP is faster and connectionless, ideal for real-time applications (streaming, gaming) where occasional packet loss is acceptable. Socket programming is fundamental to all network application development.
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">?</span> Viva Questions &amp; Answers</h2>
+    <div class="qa"><strong>Q1.</strong> <span class="q">What is a socket?</span><br><span class="a">A socket is an endpoint for communication identified by an IP address and port number. It provides an interface for processes to send/receive data across a network.</span></div>
+    <div class="qa"><strong>Q2.</strong> <span class="q">What is the difference between TCP and UDP sockets?</span><br><span class="a">TCP uses SOCK_STREAM (connection-oriented, reliable). UDP uses SOCK_DGRAM (connectionless, unreliable, preserves message boundaries).</span></div>
+    <div class="qa"><strong>Q3.</strong> <span class="q">What is a 3-way handshake in TCP?</span><br><span class="a">SYN → SYN-ACK → ACK — the process where TCP client and server establish a connection before data transfer begins.</span></div>
+    <div class="qa"><strong>Q4.</strong> <span class="q">What is the purpose of bind() in server code?</span><br><span class="a">bind() associates the socket with a specific IP address and port number so that clients know where to connect.</span></div>
+    <div class="qa"><strong>Q5.</strong> <span class="q">What does listen() do?</span><br><span class="a">listen() marks the socket as passive (server mode) and sets the maximum number of queued connections.</span></div>
+    <div class="qa"><strong>Q6.</strong> <span class="q">What is the difference between accept() and connect()?</span><br><span class="a">accept() is called by the server to accept an incoming connection. connect() is called by the client to initiate a connection to the server.</span></div>
+    <div class="qa"><strong>Q7.</strong> <span class="q">What happens if UDP data is lost?</span><br><span class="a">Nothing — the sender is not notified. The application must handle reliability if needed (e.g., by implementing ACKs and timeouts at the application layer).</span></div>
+    <div class="qa"><strong>Q8.</strong> <span class="q">What port numbers are commonly used by TCP and UDP?</span><br><span class="a">TCP: 80 (HTTP), 443 (HTTPS), 22 (SSH), 25 (SMTP). UDP: 53 (DNS), 67/68 (DHCP), 123 (NTP).</span></div>
+    <div class="qa"><strong>Q9.</strong> <span class="q">What is the purpose of the socket family AF_INET?</span><br><span class="a">AF_INET specifies IPv4 addressing. Alternatives: AF_INET6 (IPv6), AF_UNIX (local Unix sockets).</span></div>
+    <div class="qa"><strong>Q10.</strong> <span class="q">What does recv(1024) mean?</span><br><span class="a">It receives up to 1024 bytes of data from the socket. The buffer size limits how much data can be received in a single call.</span></div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">⚡</span> Tricks to Remember</h2>
+    <div class="trick-box">
+      <strong>Mnemonic — "S B L A C S C" for TCP Server:</strong>
+      <ul><li><strong>S</strong>ocket → <strong>B</strong>ind → <strong>L</strong>isten → <strong>A</strong>ccept → <strong>C</strong>ommunicate → <strong>S</strong>hutdown → <strong>C</strong>lose</li></ul>
+    </div>
+    <div class="trick-box">
+      <strong>TCP vs UDP — "TCP = Trustworthy, UDP = Unreliable &amp; Dangerous":</strong>
+      <ul>
+        <li>TCP: Reliable, Ordered, Connection-oriented, Flow control</li>
+        <li>UDP: Unreliable, Out-of-order, No connection, No flow control</li>
+        <li>Remember: <strong>"TCP = Telephone Call; UDP = Postcard"</strong></li>
+      </ul>
+    </div>
+    <div class="trick-box">
+      <strong>Port Numbers — "Well Known = 0–1023":</strong>
+      <ul><li>SSH=22, HTTP=80, HTTPS=443, DNS=53, DHCP=67/68</li></ul>
+    </div>
+  </div>
+
+  <div class="section" style="background:linear-gradient(135deg,#0f172a,#1e1b4b);border-color:#4338ca;">
+    <h2><span class="num">★</span> Quick Recap</h2>
+    <table>
+      <tr><th>Aspect</th><th>TCP</th><th>UDP</th></tr>
+      <tr><td><strong>Connection</strong></td><td>Yes (connect/accept)</td><td>No</td></tr>
+      <tr><td><strong>Reliability</strong></td><td>Guaranteed</td><td>Best effort</td></tr>
+      <tr><td><strong>Header size</strong></td><td>20–60 bytes</td><td>8 bytes</td></tr>
+      <tr><td><strong>Speed</strong></td><td>Slower</td><td>Faster</td></tr>
+      <tr><td><strong>Use cases</strong></td><td>Web, Email, File Transfer</td><td>DNS, Streaming, VoIP</td></tr>
+    </table>
+  </div>
+
+  <div style="text-align:center;padding:20px;color:#475569;font-size:13px;">End of Experiment 08</div>
+</div>
+</body>
+</html>

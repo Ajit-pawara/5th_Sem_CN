@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment 02 — Network Connectivity Testing Tools</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #e2e8f0; line-height: 1.7; min-height: 100vh;
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 40px 24px 80px; }
+  .header {
+    text-align: center; padding: 48px 0 32px;
+    border-bottom: 1px solid #334155; margin-bottom: 40px;
+  }
+  .header h1 {
+    font-size: 28px; font-weight: 800;
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .header p { color: #94a3b8; margin-top: 8px; }
+  .header .badge {
+    display: inline-block; background: #1e40af; color: #93c5fd;
+    padding: 4px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-top: 12px;
+  }
+  .section {
+    background: #1e293b; border: 1px solid #334155;
+    border-radius: 16px; padding: 32px; margin-bottom: 28px;
+    transition: box-shadow 0.2s;
+  }
+  .section:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+  .section h2 {
+    font-size: 22px; font-weight: 700; color: #60a5fa;
+    margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+  }
+  .section h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; background: #1e40af; border-radius: 8px;
+    font-size: 14px; color: #fff; flex-shrink: 0;
+  }
+  .section h3 {
+    font-size: 17px; font-weight: 600; color: #c7d2fe;
+    margin: 20px 0 10px;
+  }
+  .section h4 { font-size: 15px; font-weight: 600; color: #a5b4fc; margin: 14px 0 6px; }
+  .section p { color: #cbd5e1; margin-bottom: 10px; }
+  .section ul, .section ol { color: #cbd5e1; margin: 8px 0 12px 20px; }
+  .section li { margin: 4px 0; }
+  table {
+    width: 100%; border-collapse: collapse; margin: 14px 0;
+    border-radius: 10px; overflow: hidden; font-size: 14px;
+  }
+  th { background: #1e40af; color: #bfdbfe; font-weight: 600; padding: 10px 14px; text-align: left; }
+  td { padding: 9px 14px; border-bottom: 1px solid #334155; color: #cbd5e1; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #1a2a42; }
+  tr:nth-child(even) td { background: #1a2538; }
+  .cmd {
+    background: #0f172a; color: #22d3ee; font-family: 'Courier New', monospace;
+    padding: 10px 16px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #22d3ee;
+  }
+  .output {
+    background: #0a0f1a; color: #86efac; font-family: 'Courier New', monospace;
+    padding: 10px 16px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #86efac; font-size: 13px;
+    white-space: pre-wrap; overflow-x: auto;
+  }
+  .example {
+    background: linear-gradient(135deg, #0f2e1a, #0a1f12);
+    border-left: 4px solid #22c55e; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .example strong { color: #86efac; }
+  .highlight {
+    background: linear-gradient(135deg, #2e1f0a, #1f1508);
+    border-left: 4px solid #f59e0b; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .highlight strong { color: #fcd34d; }
+  .hack {
+    background: linear-gradient(135deg, #2a0f0f, #1a0808);
+    border-left: 4px solid #ef4444; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .hack strong { color: #fca5a5; }
+  .qa {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-left: 4px solid #818cf8; padding: 14px 18px;
+    border-radius: 0 10px 10px 0; margin: 10px 0;
+  }
+  .qa strong { color: #a5b4fc; }
+  .qa .q { color: #fbbf24; font-weight: 600; }
+  .qa .a { color: #86efac; }
+  .trick-box {
+    background: linear-gradient(135deg, #1e1b4b, #172554);
+    border: 1px solid #4338ca; padding: 16px 20px;
+    border-radius: 10px; margin: 14px 0;
+  }
+  .trick-box strong { color: #a5b4fc; }
+  .trick-box ul { margin: 6px 0 0 16px; }
+  .trick-box li { color: #c7d2fe; }
+  .diagram {
+    background: #0f172a; border: 1px solid #334155; border-radius: 12px;
+    padding: 20px; margin: 14px 0; text-align: center; overflow-x: auto;
+  }
+  .diagram pre { color: #22d3ee; font-size: 13px; line-height: 1.5; display: inline-block; text-align: left; }
+  @media (max-width: 600px) {
+    .container { padding: 16px; }
+    .section { padding: 20px; }
+    table { font-size: 12px; }
+    th, td { padding: 6px 8px; }
+    .diagram pre { font-size: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>Experiment 02: Demonstration of Network Connectivity Testing Tools/Utilities/Commands</h1>
+    <p>Computer Networks Lab — B.Tech / BCA / MCA</p>
+    <span class="badge">Experiment No. 02</span>
+  </div>
+
+  <!-- ============ TITLE ============ -->
+  <div class="section">
+    <h2><span class="num">T</span> Title</h2>
+    <p>Demonstration of Network Connectivity Testing Tools / Utilities / Commands</p>
+  </div>
+
+  <!-- ============ THEORY ============ -->
+  <div class="section">
+    <h2><span class="num">1</span> Theory</h2>
+    <p>Network connectivity testing tools are command-line utilities used to diagnose, monitor, and troubleshoot network issues. They help determine whether a remote host is reachable, how packets travel across the network, DNS resolution status, and active connections on a machine.</p>
+
+    <h3>Common Network Testing Tools</h3>
+    <table>
+      <tr><th>Command</th><th>Purpose</th><th>OSI Layer</th></tr>
+      <tr><td><strong>ping</strong></td><td>Tests reachability &amp; RTT to a host using ICMP Echo</td><td>L3 (Network)</td></tr>
+      <tr><td><strong>traceroute / tracert</strong></td><td>Traces the route packets take to a destination</td><td>L3 (Network)</td></tr>
+      <tr><td><strong>ipconfig / ifconfig</strong></td><td>Displays IP configuration of local machine</td><td>L3 (Network)</td></tr>
+      <tr><td><strong>nslookup / dig</strong></td><td>Queries DNS servers for domain-to-IP resolution</td><td>L7 (Application)</td></tr>
+      <tr><td><strong>netstat</strong></td><td>Shows active TCP/UDP connections &amp; listening ports</td><td>L4 (Transport)</td></tr>
+      <tr><td><strong>arp</strong></td><td>Displays/modifies the ARP cache (IP-to-MAC mapping)</td><td>L2 (Data Link)</td></tr>
+      <tr><td><strong>pathping</strong></td><td>Combines ping + traceroute with per-hop loss stats</td><td>L3 (Network)</td></tr>
+      <tr><td><strong>telnet</strong></td><td>Tests TCP connectivity to a specific port</td><td>L7 (Application)</td></tr>
+    </table>
+
+    <h3>How ping Works</h3>
+    <p>ping sends ICMP (Internet Control Message Protocol) Echo Request packets to the target host. If the host is reachable, it replies with ICMP Echo Reply. ping measures the Round-Trip Time (RTT) and packet loss percentage.</p>
+
+    <h3>How traceroute Works</h3>
+    <p>traceroute sends packets with increasing TTL (Time To Live) values. When a router decrements TTL to 0, it sends back an ICMP Time Exceeded message — revealing its IP. This builds the path hop-by-hop.</p>
+
+    <div class="diagram">
+      <pre>
+       Ping Flow:
+       +--------+     ICMP Echo Request     +---------+
+       |  Your  | ──────────────────────►   |  Target |
+       |  PC    | ◄──────────────────────   |  Host   |
+       +--------+     ICMP Echo Reply       +---------+
+
+       Traceroute Flow (TTL = 1, 2, 3...):
+       Your PC ──► Router1 ──► Router2 ──► Destination
+        TTL=1       | TTL=2       | TTL=3
+                    ▼             ▼
+                "Time Exceeded" replies sent back to source
+    </pre>
+    </div>
+  </div>
+
+  <!-- ============ PROCEDURE ============ -->
+  <div class="section">
+    <h2><span class="num">2</span> Procedure</h2>
+    <ol>
+      <li>Open the Command Prompt (Windows) or Terminal (Linux/macOS).</li>
+      <li>Use <strong>ipconfig</strong> (or <strong>ifconfig</strong> on Linux) to check your own IP address, subnet mask, and default gateway.</li>
+      <li>Use <strong>ping &lt;destination&gt;</strong> to test connectivity (e.g., ping google.com). Observe RTT and packet loss.</li>
+      <li>Use <strong>tracert &lt;destination&gt;</strong> (Windows) or <strong>traceroute &lt;destination&gt;</strong> (Linux) to trace the route.</li>
+      <li>Use <strong>nslookup &lt;domain&gt;</strong> to find the IP address of a domain.</li>
+      <li>Use <strong>netstat -an</strong> to view all active connections and listening ports.</li>
+      <li>Use <strong>arp -a</strong> to view the ARP cache table.</li>
+      <li>Use <strong>pathping &lt;destination&gt;</strong> (Windows) to see per-hop latency and packet loss.</li>
+      <li>Use <strong>telnet &lt;host&gt; &lt;port&gt;</strong> to test if a specific port is open (e.g., telnet smtp.gmail.com 25).</li>
+      <li>Record the outputs for each command in the observation table.</li>
+    </ol>
+  </div>
+
+  <!-- ============ OBSERVATIONS ============ -->
+  <div class="section">
+    <h2><span class="num">3</span> Observations Table</h2>
+    <table>
+      <tr><th>Command</th><th>Syntax Used</th><th>Sample Output Summary</th><th>Inference</th></tr>
+      <tr>
+        <td><strong>ping</strong></td>
+        <td>ping google.com -n 4</td>
+        <td>Reply from 142.250.67.78 — RTT = 12ms, 0% loss</td>
+        <td>Destination reachable, low latency</td>
+      </tr>
+      <tr>
+        <td><strong>tracert</strong></td>
+        <td>tracert google.com</td>
+        <td>10 hops — 192.168.1.1, 10.0.0.1, 72.14.237.1 ...</td>
+        <td>Traced path with 10 intermediate routers</td>
+      </tr>
+      <tr>
+        <td><strong>ipconfig</strong></td>
+        <td>ipconfig /all</td>
+        <td>IPv4: 192.168.1.10, Mask: 255.255.255.0, Gateway: 192.168.1.1</td>
+        <td>Local IP configuration verified</td>
+      </tr>
+      <tr>
+        <td><strong>nslookup</strong></td>
+        <td>nslookup google.com</td>
+        <td>Address: 142.250.67.78</td>
+        <td>DNS resolved domain to IP</td>
+      </tr>
+      <tr>
+        <td><strong>netstat</strong></td>
+        <td>netstat -an</td>
+        <td>TCP 0.0.0.0:135 LISTENING, UDP 0.0.0.0:5355 ...</td>
+        <td>Multiple services listening on various ports</td>
+      </tr>
+      <tr>
+        <td><strong>arp</strong></td>
+        <td>arp -a</td>
+        <td>192.168.1.1 — 00-14-22-01-23-45 (dynamic)</td>
+        <td>Gateway MAC address cached</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ============ SAMPLE OUTPUTS ============ -->
+  <div class="section">
+    <h2><span class="num">4</span> Sample Command Outputs</h2>
+
+    <h3>ping google.com</h3>
+    <div class="output">Pinging google.com [142.250.67.78] with 32 bytes of data:
+Reply from 142.250.67.78: bytes=32 time=12ms TTL=116
+Reply from 142.250.67.78: bytes=32 time=14ms TTL=116
+Reply from 142.250.67.78: bytes=32 time=11ms TTL=116
+Reply from 142.250.67.78: bytes=32 time=13ms TTL=116
+
+Ping statistics for 142.250.67.78:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 11ms, Maximum = 14ms, Average = 12ms</div>
+
+    <h3>tracert google.com</h3>
+    <div class="output">Tracing route to google.com [142.250.67.78]
+over a maximum of 30 hops:
+
+  1     1 ms     1 ms     1 ms  192.168.1.1
+  2     3 ms     2 ms     2 ms  10.0.0.1
+  3    12 ms    11 ms    12 ms  72.14.237.1
+  4    13 ms    13 ms    13 ms  142.250.67.78
+
+Trace complete.</div>
+
+    <h3>ipconfig /all (Windows)</h3>
+    <div class="output">Ethernet adapter Local Area Connection:
+   Connection-specific DNS Suffix  . : local
+   IPv4 Address. . . . . . . . . . . : 192.168.1.10
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Default Gateway . . . . . . . . . : 192.168.1.1
+   DNS Servers . . . . . . . . . . . : 8.8.8.8</div>
+
+    <h3>nslookup google.com</h3>
+    <div class="output">Server:  dns.google
+Address:  8.8.8.8
+
+Non-authoritative answer:
+Name:    google.com
+Address:  142.250.67.78</div>
+
+    <h3>netstat -an</h3>
+    <div class="output">Active Connections
+
+  Proto  Local Address          Foreign Address        State
+  TCP    0.0.0.0:135            0.0.0.0:0              LISTENING
+  TCP    192.168.1.10:52341     142.250.67.78:443      ESTABLISHED
+  UDP    0.0.0.0:5355           *:*</div>
+
+    <h3>arp -a</h3>
+    <div class="output">Interface: 192.168.1.10 --- 0x5
+  Internet Address    Physical Address    Type
+  192.168.1.1         00-14-22-01-23-45   dynamic
+  192.168.1.15        aa-bb-cc-dd-ee-ff   dynamic</div>
+  </div>
+
+  <!-- ============ RESULT ============ -->
+  <div class="section">
+    <h2><span class="num">5</span> Result</h2>
+    <div class="example">
+      Successfully demonstrated the use of network connectivity testing tools including ping, traceroute, ipconfig, nslookup, netstat, arp, and pathping. All commands executed and provided meaningful diagnostic output.
+    </div>
+  </div>
+
+  <!-- ============ CONCLUSION ============ -->
+  <div class="section">
+    <h2><span class="num">6</span> Conclusion</h2>
+    <div class="highlight">
+      Network troubleshooting commands are essential for diagnosing connectivity issues. ping and traceroute help identify reachability and routing paths. ipconfig/ifconfig reveal local network configuration. nslookup verifies DNS resolution. netstat monitors active connections and services, while arp shows MAC-to-IP mappings. Together they provide complete visibility into network health.
+    </div>
+  </div>
+
+  <!-- ============ DIAGRAM ============ -->
+  <div class="section">
+    <h2><span class="num">7</span> Network Diagram — Tools in Action</h2>
+    <div class="diagram">
+      <pre>
+             ┌─────────────────────────────────────────────────┐
+             │           YOUR COMPUTER (192.168.1.10)          │
+             │  ┌──────────┐ ┌──────────┐ ┌───────────────┐  │
+             │  │  ping    │ │traceroute│ │  nslookup     │  │
+             │  │ ICMP Echo│ │ TTL=1..n │ │  DNS Query    │  │
+             │  └────┬─────┘ └─────┬────┘ └──────┬────────┘  │
+             └───────┼─────────────┼─────────────┼────────────┘
+                     │             │             │
+               ┌─────▼─────────────▼─────────────▼──────┐
+               │         DEFAULT GATEWAY (Router)       │
+               │             192.168.1.1                 │
+               └─────┬─────────────┬─────────────────────┘
+                     │             │
+               ┌─────▼─────────────▼──────┐
+               │      ISP ROUTER          │
+               │       10.0.0.1           │
+               └─────┬────────────────────┘
+                     │
+               ┌─────▼────────────────────┐
+               │    INTERNET BACKBONE     │
+               │   (Multiple Routers)     │
+               └─────┬────────────────────┘
+                     │
+               ┌─────▼────────────────────┐
+               │    TARGET HOST           │
+               │   google.com: 142.250..  │
+               └──────────────────────────┘
+    </pre>
+    </div>
+  </div>
+
+  <!-- ============ Q&A ============ -->
+  <div class="section">
+    <h2><span class="num">?</span> Viva Questions &amp; Answers</h2>
+
+    <div class="qa">
+      <strong>Q1.</strong> <span class="q">What does the ping command do?</span><br>
+      <span class="a">ping sends ICMP Echo Request packets to a target host and waits for ICMP Echo Reply. It measures RTT and packet loss to determine reachability and network performance.</span>
+    </div>
+    <div class="qa">
+      <strong>Q2.</strong> <span class="q">What is the difference between ping and traceroute?</span><br>
+      <span class="a">ping only tells if a host is reachable and the RTT. traceroute shows the exact path (each intermediate router) packets take to reach the destination, using the TTL field.</span>
+    </div>
+    <div class="qa">
+      <strong>Q3.</strong> <span class="q">What information does ipconfig /all display?</span><br>
+      <span class="a">It displays IP address, subnet mask, default gateway, DNS servers, MAC address, DHCP status, and lease information for all network adapters.</span>
+    </div>
+    <div class="qa">
+      <strong>Q4.</strong> <span class="q">What is the role of nslookup?</span><br>
+      <span class="a">nslookup queries DNS servers to resolve domain names to IP addresses (forward lookup) or IP addresses to domain names (reverse lookup).</span>
+    </div>
+    <div class="qa">
+      <strong>Q5.</strong> <span class="q">What is the difference between netstat and arp?</span><br>
+      <span class="a">netstat shows TCP/UDP connections, listening ports, and routing tables (L4 info). arp displays the ARP cache which maps IP addresses to MAC addresses (L2 info).</span>
+    </div>
+    <div class="qa">
+      <strong>Q6.</strong> <span class="q">What is pathping and how is it different from ping?</span><br>
+      <span class="a">pathping combines ping and traceroute. It traces the route AND sends pings to each hop, reporting per-hop packet loss and latency. ping only tests the final destination.</span>
+    </div>
+    <div class="qa">
+      <strong>Q7.</strong> <span class="q">What does netstat -an show?</span><br>
+      <span class="a">-a shows all connections and listening ports. -n shows addresses and ports in numerical form (no DNS resolution). Together, it gives a raw view of all active network endpoints.</span>
+    </div>
+    <div class="qa">
+      <strong>Q8.</strong> <span class="q">When would you use telnet for network testing?</span><br>
+      <span class="a">telnet to a specific IP and port tests if that port is open and accepting TCP connections — e.g., telnet smtp.gmail.com 25 tests SMTP reachability.</span>
+    </div>
+    <div class="qa">
+      <strong>Q9.</strong> <span class="q">What protocol does ping use?</span><br>
+      <span class="a">ICMP (Internet Control Message Protocol) — specifically Type 8 (Echo Request) and Type 0 (Echo Reply).</span>
+    </div>
+    <div class="qa">
+      <strong>Q10.</strong> <span class="q">What is the default gateway and why is it important?</span><br>
+      <span class="a">The default gateway is the router IP that connects a local network to external networks. Without it, devices can communicate within the LAN but cannot reach the internet.</span>
+    </div>
+  </div>
+
+  <!-- ============ TRICKS TO REMEMBER ============ -->
+  <div class="section">
+    <h2><span class="num">⚡</span> Tricks to Remember</h2>
+
+    <div class="trick-box">
+      <strong>Mnemonic — "PIT NAP T" for 7 key commands:</strong>
+      <ul>
+        <li><strong>P</strong> — ping</li>
+        <li><strong>I</strong> — ipconfig / ifconfig</li>
+        <li><strong>T</strong> — traceroute / tracert</li>
+        <li><strong>N</strong> — nslookup</li>
+        <li><strong>A</strong> — arp</li>
+        <li><strong>P</strong> — pathping</li>
+        <li><strong>T</strong> — telnet</li>
+      </ul>
+    </div>
+
+    <div class="trick-box">
+      <strong>OSI Layer Mnemonic — "Please Teach All Students Properly":</strong>
+      <ul>
+        <li><strong>P</strong>hysical (L1) — Cables, Hub</li>
+        <li><strong>T</strong>eaching = Data <strong>T</strong>each = Data Link (L2) — Switch, ARP</li>
+        <li><strong>A</strong>ll = <strong>A</strong>ll = Network (L3) — Router, ping, traceroute</li>
+        <li><strong>S</strong>tudents = <strong>S</strong>tudents = Transport (L4) — TCP/UDP, netstat</li>
+        <li><strong>P</strong>roperly = <strong>P</strong>roperly = Application (L7) — nslookup, telnet</li>
+      </ul>
+    </div>
+
+    <div class="trick-box">
+      <strong>Quick Reference — Tool to Problem Mapping:</strong>
+      <ul>
+        <li>"Can I reach the server?" → <strong>ping</strong></li>
+        <li>"Where is the packet getting stuck?" → <strong>traceroute</strong></li>
+        <li>"What's my IP?" → <strong>ipconfig</strong></li>
+        <li>"Is DNS working?" → <strong>nslookup</strong></li>
+        <li>"Which ports are open?" → <strong>netstat -an</strong></li>
+        <li>"Who is on my LAN?" → <strong>arp -a</strong></li>
+        <li>"Is port 80 open on the server?" → <strong>telnet server 80</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============ FINAL SUMMARY ============ -->
+  <div class="section" style="background: linear-gradient(135deg, #0f172a, #1e1b4b); border-color: #4338ca;">
+    <h2><span class="num">★</span> Quick Recap</h2>
+    <table>
+      <tr><th>Command</th><th>Simple Role</th><th>Just Remember</th></tr>
+      <tr><td><strong>ping</strong></td><td>Check if host is alive</td><td>Network "Hello"</td></tr>
+      <tr><td><strong>traceroute</strong></td><td>Show the path to host</td><td>Follow the breadcrumbs</td></tr>
+      <tr><td><strong>ipconfig</strong></td><td>Show my network config</td><td>My ID card</td></tr>
+      <tr><td><strong>nslookup</strong></td><td>Find IP of a domain</td><td>Phonebook for internet</td></tr>
+      <tr><td><strong>netstat</strong></td><td>Show active connections</td><td>Who's talking to whom</td></tr>
+      <tr><td><strong>arp</strong></td><td>Show IP-to-MAC mappings</td><td>LAN address book</td></tr>
+    </table>
+  </div>
+
+  <div style="text-align:center; padding:20px; color:#475569; font-size:13px;">
+    End of Experiment 02
+  </div>
+</div>
+
+</body>
+</html>

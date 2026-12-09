@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment 11 — NetSim DES: Packet Flow from Wired to Wireless Node</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Segoe UI',system-ui,-apple-system,sans-serif; background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%); color:#e2e8f0;line-height:1.7;min-height:100vh; }
+  .container { max-width:960px; margin:0 auto; padding:40px 24px 80px; }
+  .header { text-align:center; padding:48px 0 32px; border-bottom:1px solid #334155; margin-bottom:40px; }
+  .header h1 { font-size:28px; font-weight:800; background:linear-gradient(135deg,#60a5fa,#a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  .header p { color:#94a3b8; margin-top:8px; }
+  .header .badge { display:inline-block; background:#1e40af; color:#93c5fd; padding:4px 16px; border-radius:20px; font-size:13px; font-weight:600; margin-top:12px; }
+  .section { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:32px; margin-bottom:28px; transition:box-shadow 0.2s; }
+  .section:hover { box-shadow:0 8px 32px rgba(0,0,0,0.3); }
+  .section h2 { font-size:22px; font-weight:700; color:#60a5fa; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+  .section h2 .num { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; background:#1e40af; border-radius:8px; font-size:14px; color:#fff; flex-shrink:0; }
+  .section h3 { font-size:17px; font-weight:600; color:#c7d2fe; margin:20px 0 10px; }
+  .section h4 { font-size:15px; font-weight:600; color:#a5b4fc; margin:14px 0 6px; }
+  .section p { color:#cbd5e1; margin-bottom:10px; }
+  .section ul,.section ol { color:#cbd5e1; margin:8px 0 12px 20px; }
+  .section li { margin:4px 0; }
+  table { width:100%; border-collapse:collapse; margin:14px 0; border-radius:10px; overflow:hidden; font-size:14px; }
+  th { background:#1e40af; color:#bfdbfe; font-weight:600; padding:10px 14px; text-align:left; }
+  td { padding:9px 14px; border-bottom:1px solid #334155; color:#cbd5e1; }
+  tr:last-child td { border-bottom:none; }
+  tr:hover td { background:#1a2a42; }
+  tr:nth-child(even) td { background:#1a2538; }
+  .example { background:linear-gradient(135deg,#0f2e1a,#0a1f12); border-left:4px solid #22c55e; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+  .example strong { color:#86efac; }
+  .highlight { background:linear-gradient(135deg,#2e1f0a,#1f1508); border-left:4px solid #f59e0b; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+  .highlight strong { color:#fcd34d; }
+  .hack { background:linear-gradient(135deg,#2a0f0f,#1a0808); border-left:4px solid #ef4444; padding:16px 20px; border-radius:0 10px 10px 0; margin:14px 0; }
+  .hack strong { color:#fca5a5; }
+  .qa { background:linear-gradient(135deg,#1a1a2e,#16213e); border-left:4px solid #818cf8; padding:14px 18px; border-radius:0 10px 10px 0; margin:10px 0; }
+  .qa strong { color:#a5b4fc; }
+  .qa .q { color:#fbbf24; font-weight:600; }
+  .qa .a { color:#86efac; }
+  .trick-box { background:linear-gradient(135deg,#1e1b4b,#172554); border:1px solid #4338ca; padding:16px 20px; border-radius:10px; margin:14px 0; }
+  .trick-box strong { color:#a5b4fc; }
+  .trick-box ul { margin:6px 0 0 16px; }
+  .trick-box li { color:#c7d2fe; }
+  .diagram { background:#0f172a; border:1px solid #334155; border-radius:12px; padding:20px; margin:14px 0; text-align:center; overflow-x:auto; }
+  .diagram pre { color:#22d3ee; font-size:13px; line-height:1.5; display:inline-block; text-align:left; }
+  @media (max-width:600px) {
+    .container { padding:16px; }
+    .section { padding:20px; }
+    table { font-size:12px; }
+    th,td { padding:6px 8px; }
+    .diagram pre { font-size:9px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>Experiment 11: NetSim DES — Simulating Flow of One Packet from Wired to Wireless Node</h1>
+    <p>Computer Networks Lab — B.Tech / BCA / MCA</p>
+    <span class="badge">Experiment No. 11</span>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">T</span> Title</h2>
+    <p>Understand the Events Involved in NetSim DES (Discrete Event Simulator) in Simulating Flow of One Packet from a Wired Node to a Wireless Node (Level 2)</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">1</span> Theory</h2>
+
+    <h3>What is NetSim?</h3>
+    <p><strong>NetSim</strong> is a network simulation tool that uses <strong>Discrete Event Simulation (DES)</strong> to model and analyze network behavior. In DES, events (packet arrival, transmission, collision, etc.) occur at specific points in time, and the simulator jumps between events rather than simulating every time unit.</p>
+
+    <h3>DES Key Concepts</h3>
+    <ul>
+      <li><strong>Events:</strong> Actions that happen at a specific simulation time (e.g., "Send packet", "Receive ACK").</li>
+      <li><strong>Event Queue:</strong> A priority queue of future events sorted by time.</li>
+      <li><strong>State Variables:</strong> Describe the system at any point (buffer occupancy, link status, etc.).</li>
+      <li><strong>Clock:</strong> Advances to the next event time (not continuous).</li>
+    </ul>
+
+    <h3>Packet Flow: Wired Node → Wireless Node (Level 2)</h3>
+    <p>At <strong>Level 2</strong> (Data Link Layer focus), the simulation models:</p>
+    <ol>
+      <li><strong>Packet generation</strong> at the source wired node.</li>
+      <li><strong>Framing</strong> — adding MAC header (source/destination MAC addresses).</li>
+      <li><strong>Medium Access</strong> — CSMA/CA for wireless, CSMA/CD for wired.</li>
+      <li><strong>Transmission</strong> over the wired link to an intermediate device (switch/AP).</li>
+      <li><strong>Switching / Bridging</strong> — forwarding based on MAC address.</li>
+      <li><strong>Wireless Transmission</strong> — AP transmits frame over the air to wireless node.</li>
+      <li><strong>ACK / Retransmission</strong> — if enabled, the wireless node sends an ACK.</li>
+    </ol>
+
+    <div class="diagram">
+      <pre>
+      NetSim DES — Packet Flow Wired → Wireless (Level 2):
+
+      ╔══════════════╗     ╔══════════════╗     ╔══════════════╗
+      ║ Wired Node   ║     ║   Switch/AP  ║     ║ Wireless     ║
+      ║ (Source)     ║     ║  (Intermediate)║    ║ Node (Dest)  ║
+      ╚══════════════╝     ╚══════════════╝     ╚══════════════╝
+             │                     │                      │
+      t=0    │  Event: Generate    │                      │
+             │  Packet (1500 B)    │                      │
+      t=0.1  │─── Ethernet Frame ─►│                      │
+             │  Event: TX_Start    │                      │
+      t=0.2  │  Event: TX_Complete │  Event: RX_Complete  │
+             │                     │─── Wi-Fi Frame ──────►│
+      t=0.5  │                     │  Event: TX_Start     │
+             │                     │  (CSMA/CA backoff)   │
+      t=0.7  │                     │  Event: TX_Complete  │
+             │                     │                      │  Event: RX_Complete
+      t=0.8  │◄──── ACK (Wi-Fi) ──│◄──── ACK (if any) ───│
+             │                     │                      │
+
+      Key Events: GENERATE → TX_START → TX_COMPLETE → RX_START → RX_COMPLETE
+    </pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">2</span> Procedure in NetSim</h2>
+    <ol>
+      <li>Launch <strong>NetSim</strong> and create a new workspace.</li>
+      <li>Add a <strong>Wired Node</strong> (source) and a <strong>Wireless Node</strong> (destination).</li>
+      <li>Add a <strong>Switch</strong> and a <strong>Wireless Access Point</strong>.</li>
+      <li>Connect wired node to switch via Ethernet (copper/fiber).</li>
+      <li>Connect switch to AP via Ethernet.</li>
+      <li>Associate the wireless node with the AP (Wi-Fi, e.g., 802.11ac).</li>
+      <li>Configure traffic: source = wired node, destination = wireless node, packet size = 1500 bytes, application = FTP/CBR.</li>
+      <li>Enable <strong>Plots</strong> and <strong>Events</strong> logging.</li>
+      <li>Run the simulation for a short duration (e.g., 1 second).</li>
+      <li>Analyze the event log to trace the packet flow step-by-step.</li>
+    </ol>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">3</span> DES Event Log (Simulated)</h2>
+    <table>
+      <tr><th>Time (ms)</th><th>Event ID</th><th>Node</th><th>Event Name</th><th>Description</th></tr>
+      <tr><td>0.000</td><td>E01</td><td>Wired_Node</td><td>APP_GENERATE</td><td>Application layer creates 1500 B packet</td></tr>
+      <tr><td>0.002</td><td>E02</td><td>Wired_Node</td><td>MAC_ENQUEUE</td><td>Packet queued in MAC buffer (L2 framing)</td></tr>
+      <tr><td>0.010</td><td>E03</td><td>Wired_Node</td><td>TX_START</td><td>Start transmission on Ethernet link (10 µs)</td></tr>
+      <tr><td>0.022</td><td>E04</td><td>Wired_Node</td><td>TX_COMPLETE</td><td>Packet fully transmitted to Switch</td></tr>
+      <tr><td>0.025</td><td>E05</td><td>Switch</td><td>RX_COMPLETE</td><td>Switch receives frame completely</td></tr>
+      <tr><td>0.030</td><td>E06</td><td>Switch</td><td>MAC_FORWARD</td><td>Switch learns MAC &amp; forwards to AP port</td></tr>
+      <tr><td>0.035</td><td>E07</td><td>AP</td><td>RX_COMPLETE</td><td>AP receives frame from switch</td></tr>
+      <tr><td>0.040</td><td>E08</td><td>AP</td><td>WIFI_BACKOFF</td><td>CSMA/CA backoff: random delay before TX</td></tr>
+      <tr><td>0.123</td><td>E09</td><td>AP</td><td>WIFI_TX_START</td><td>AP starts Wi-Fi transmission (802.11ac, 54 Mbps)</td></tr>
+      <tr><td>0.345</td><td>E10</td><td>AP</td><td>WIFI_TX_COMPLETE</td><td>Wi-Fi frame transmitted over the air</td></tr>
+      <tr><td>0.350</td><td>E11</td><td>Wireless_Node</td><td>WIFI_RX_COMPLETE</td><td>Wireless node receives frame</td></tr>
+      <tr><td>0.351</td><td>E12</td><td>Wireless_Node</td><td>WIFI_SEND_ACK</td><td>Wireless node sends ACK to AP</td></tr>
+      <tr><td>0.360</td><td>E13</td><td>AP</td><td>WIFI_ACK_RX</td><td>AP receives ACK → success</td></tr>
+      <tr><td>0.365</td><td>E14</td><td>Wireless_Node</td><td>APP_DELIVER</td><td>Application layer receives data</td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">4</span> Observations Table</h2>
+    <table>
+      <tr><th>Parameter</th><th>Value</th></tr>
+      <tr><td><strong>Source Node</strong></td><td>Wired Node (Ethernet)</td></tr>
+      <tr><td><strong>Destination Node</strong></td><td>Wireless Node (Wi-Fi)</td></tr>
+      <tr><td><strong>Intermediate Devices</strong></td><td>Switch + Access Point</td></tr>
+      <tr><td><strong>Packet Size</strong></td><td>1500 bytes</td></tr>
+      <tr><td><strong>Wired Link Speed</strong></td><td>100 Mbps</td></tr>
+      <tr><td><strong>Wireless Standard</strong></td><td>IEEE 802.11ac (Wi-Fi 5)</td></tr>
+      <tr><td><strong>Wireless Data Rate</strong></td><td>54 Mbps (typical)</td></tr>
+      <tr><td><strong>Total Transmission Time</strong></td><td>~0.365 ms</td></tr>
+      <tr><td><strong>Number of DES Events</strong></td><td>14</td></tr>
+      <tr><td><strong>CSMA/CA Backoff Time</strong></td><td>~0.083 ms (random)</td></tr>
+      <tr><td><strong>ACK Required?</strong></td><td>Yes (Wi-Fi MAC)</td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">5</span> Result</h2>
+    <div class="example">
+      Successfully simulated the flow of a single packet from a wired node to a wireless node using NetSim DES. The simulation traced 14 discrete events including packet generation, Ethernet transmission, switching, Wi-Fi CSMA/CA backoff, wireless transmission, ACK reception, and application delivery.
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">6</span> Conclusion</h2>
+    <div class="highlight">
+      DES in NetSim provides a detailed event-level view of packet traversal across heterogeneous networks (wired → wireless). Each event — from MAC framing and CSMA/CA backoff to ACKs and forwarding — can be inspected individually. Level 2 (MAC layer) simulation is critical for understanding the real-world behavior of Ethernet switching and Wi-Fi medium access.
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">?</span> Viva Questions &amp; Answers</h2>
+    <div class="qa"><strong>Q1.</strong> <span class="q">What is Discrete Event Simulation (DES)?</span><br><span class="a">DES models a system as a sequence of events at specific times. The simulator jumps between events (rather than simulating every time unit) — making it efficient for network simulation.</span></div>
+    <div class="qa"><strong>Q2.</strong> <span class="q">What is an event in NetSim?</span><br><span class="a">An event is an action that occurs at a specific simulation time, such as TX_START, TX_COMPLETE, RX_COMPLETE, or BACKOFF. Each event has a timestamp, node ID, and type.</span></div>
+    <div class="qa"><strong>Q3.</strong> <span class="q">What is Level 2 simulation in NetSim?</span><br><span class="a">Level 2 focuses on the Data Link Layer (MAC addressing, framing, medium access control, switching, and bridging). It models Ethernet, Wi-Fi MAC, ARP, and VLANs.</span></div>
+    <div class="qa"><strong>Q4.</strong> <span class="q">What is the difference between wired and wireless MAC in NetSim?</span><br><span class="a">Wired uses CSMA/CD (collision detection). Wireless uses CSMA/CA (collision avoidance) with RTS/CTS and random backoff — because wireless cannot detect collisions easily.</span></div>
+    <div class="qa"><strong>Q5.</strong> <span class="q">What is CSMA/CA backoff?</span><br><span class="a">Before transmitting, a wireless node waits for a random time (backoff) to reduce collision probability. The backoff window increases after each collision.</span></div>
+    <div class="qa"><strong>Q6.</strong> <span class="q">Why does the Switch need to forward the frame?</span><br><span class="a">The switch uses MAC address learning to forward frames only to the correct port (where the destination or AP is connected), rather than broadcasting to all ports.</span></div>
+    <div class="qa"><strong>Q7.</strong> <span class="q">What is the purpose of the ACK in Wi-Fi?</span><br><span class="a">The Wi-Fi ACK confirms successful reception. If the sender does not receive an ACK, it assumes the frame was lost and retransmits after backoff.</span></div>
+    <div class="qa"><strong>Q8.</strong> <span class="q">How does NetSim handle packet transmission delay?</span><br><span class="a">It calculates transmission delay = packet size / link bandwidth and schedules an TX_COMPLETE event at time = current + delay.</span></div>
+    <div class="qa"><strong>Q9.</strong> <span class="q">What is the event queue in DES?</span><br><span class="a">A priority queue (min-heap) that stores all future events sorted by timestamp. The simulator pops the earliest event, processes it, and may schedule new events.</span></div>
+    <div class="qa"><strong>Q10.</strong> <span class="q">How is wireless propagation delay modeled?</span><br><span class="a">Often negligible in local scenarios (~0.3 µs for 100m). NetSim can model free-space path loss and signal propagation based on distance and frequency.</span></div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">⚡</span> Tricks to Remember</h2>
+    <div class="trick-box">
+      <strong>Mnemonic — "G E T R A" for DES packet flow:</strong>
+      <ul><li><strong>G</strong> — Generate packet (APP layer)</li><li><strong>E</strong> — Enqueue in MAC buffer</li><li><strong>T</strong> — Transmit (TX_START → TX_COMPLETE)</li><li><strong>R</strong> — Receive (RX_COMPLETE)</li><li><strong>A</strong> — Acknowledge (ACK if needed)</li></ul>
+    </div>
+    <div class="trick-box">
+      <strong>Wired vs Wireless MAC:</strong>
+      <ul>
+        <li>Wired: <strong>CSMA/CD</strong> — "Collision Detection" (listen while talking)</li>
+        <li>Wireless: <strong>CSMA/CA</strong> — "Collision Avoidance" (listen before talking + random backoff)</li>
+      </ul>
+    </div>
+    <div class="trick-box">
+      <strong>DES Efficiency — Why it's fast:</strong>
+      <ul><li>Skips idle time between events</li><li>Only processes "interesting" moments (state changes)</li><li>No need to simulate each nanosecond — jumps to next event</li></ul>
+    </div>
+  </div>
+
+  <div class="section" style="background:linear-gradient(135deg,#0f172a,#1e1b4b);border-color:#4338ca;">
+    <h2><span class="num">★</span> Quick Recap</h2>
+    <table>
+      <tr><th>Event Phase</th><th>Component</th><th>Layer</th></tr>
+      <tr><td><strong>Generation</strong></td><td>Application creates data</td><td>L7 (App)</td></tr>
+      <tr><td><strong>Framing</strong></td><td>Add MAC headers, FCS</td><td>L2 (MAC)</td></tr>
+      <tr><td><strong>Ethernet TX</strong></td><td>Transmission over wired link</td><td>L1/L2</td></tr>
+      <tr><td><strong>Switching</strong></td><td>MAC forwarding table lookup</td><td>L2 (Switch)</td></tr>
+      <tr><td><strong>Wi-Fi Backoff</strong></td><td>CSMA/CA random wait</td><td>L2 (MAC)</td></tr>
+      <tr><td><strong>Wireless TX</strong></td><td>Over-the-air transmission</td><td>L1/L2</td></tr>
+      <tr><td><strong>ACK</strong></td><td>Wi-Fi MAC acknowledgment</td><td>L2 (MAC)</td></tr>
+      <tr><td><strong>Delivery</strong></td><td>App receives data</td><td>L7 (App)</td></tr>
+    </table>
+  </div>
+
+  <div style="text-align:center;padding:20px;color:#475569;font-size:13px;">End of Experiment 11</div>
+</div>
+</body>
+</html>

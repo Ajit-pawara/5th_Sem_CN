@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 1 — Computer Networks Introduction</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #e2e8f0; line-height: 1.7; min-height: 100vh;
+  }
+  .container { max-width: 1000px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  .header {
+    text-align: center; padding: 48px 0 32px;
+    border-bottom: 1px solid #334155; margin-bottom: 40px;
+  }
+  .header h1 {
+    font-size: 32px; font-weight: 800;
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .header p { color: #94a3b8; margin-top: 8px; }
+  .header .badge {
+    display: inline-block; background: #1e40af; color: #93c5fd;
+    padding: 4px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-top: 12px;
+  }
+
+  .section {
+    background: #1e293b; border: 1px solid #334155;
+    border-radius: 16px; padding: 32px; margin-bottom: 28px;
+    transition: box-shadow 0.2s;
+  }
+  .section:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+  .section h2 {
+    font-size: 22px; font-weight: 700; color: #60a5fa;
+    margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+  }
+  .section h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; background: #1e40af; border-radius: 8px;
+    font-size: 14px; color: #fff; flex-shrink: 0;
+  }
+  .section h3 {
+    font-size: 17px; font-weight: 600; color: #c7d2fe;
+    margin: 20px 0 10px;
+  }
+  .section h4 { font-size: 15px; font-weight: 600; color: #a5b4fc; margin: 14px 0 6px; }
+  .section p { color: #cbd5e1; margin-bottom: 10px; }
+  .section ul, .section ol { color: #cbd5e1; margin: 8px 0 12px 20px; }
+  .section li { margin: 4px 0; }
+
+  table {
+    width: 100%; border-collapse: collapse; margin: 14px 0;
+    border-radius: 10px; overflow: hidden; font-size: 14px;
+  }
+  th { background: #1e40af; color: #bfdbfe; font-weight: 600; padding: 10px 14px; text-align: left; }
+  td { padding: 9px 14px; border-bottom: 1px solid #334155; color: #cbd5e1; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #1a2a42; }
+  tr:nth-child(even) td { background: #1a2538; }
+
+  .example {
+    background: linear-gradient(135deg, #0f2e1a, #0a1f12);
+    border-left: 4px solid #22c55e; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .example strong { color: #86efac; }
+  .highlight {
+    background: linear-gradient(135deg, #2e1f0a, #1f1508);
+    border-left: 4px solid #f59e0b; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .highlight strong { color: #fcd34d; }
+  .hack {
+    background: linear-gradient(135deg, #2a0f0f, #1a0808);
+    border-left: 4px solid #ef4444; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .hack strong { color: #fca5a5; }
+  .hack a { color: #f87171; text-decoration: underline; }
+  .video-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #312e81; color: #a5b4fc; padding: 6px 14px;
+    border-radius: 8px; font-size: 13px; font-weight: 600;
+    text-decoration: none; margin: 4px 4px 4px 0; transition: background 0.2s;
+  }
+  .video-link:hover { background: #4338ca; color: #e0e7ff; }
+  .video-link.hindi { background: #7c3aed; color: #ddd6fe; }
+  .video-link.hindi:hover { background: #6d28d9; }
+
+  .qa {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-left: 4px solid #818cf8; padding: 14px 18px;
+    border-radius: 0 10px 10px 0; margin: 10px 0;
+  }
+  .qa strong { color: #a5b4fc; }
+  .qa .q { color: #fbbf24; font-weight: 600; }
+  .qa .a { color: #86efac; }
+
+  .summary-box {
+    background: linear-gradient(135deg, #1e1b4b, #172554);
+    border: 1px solid #4338ca; padding: 16px 20px;
+    border-radius: 10px; margin: 14px 0;
+  }
+  .summary-box strong { color: #a5b4fc; }
+  .summary-box ul { margin: 6px 0 0 16px; }
+  .summary-box li { color: #c7d2fe; }
+
+  .trick-box {
+    background: linear-gradient(135deg, #2e1f0a, #1f1508);
+    border: 1px solid #f59e0b; padding: 16px 20px;
+    border-radius: 10px; margin: 14px 0;
+  }
+  .trick-box strong { color: #fcd34d; }
+  .trick-box ul { margin: 6px 0 0 16px; }
+  .trick-box li { color: #c7d2fe; }
+
+  .diagram { text-align: center; margin: 16px 0; }
+  .diagram img, .diagram svg { max-width: 100%; height: auto; border-radius: 10px; }
+  .diagram img { border: 1px solid #334155; box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
+  .diagram .caption { color: #94a3b8; font-size: 13px; margin-top: 8px; font-style: italic; }
+  .img-row { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin: 16px 0; }
+  .img-row .diagram { flex: 1; min-width: 250px; }
+
+  @media (max-width: 600px) {
+    .container { padding: 16px; }
+    .section { padding: 20px; }
+    table { font-size: 12px; }
+    th, td { padding: 6px 8px; }
+    .diagram img, .diagram svg { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>Unit 1: Introduction to Computer Networks</h1>
+    <p>Components of Data Communication · Data Flow · Network Types · Topologies · Protocols · OSI/TCP-IP · Transmission Media · Networking Components</p>
+    <span class="badge">&#x1F4DA; B.Tech / BCA / MCA — Complete Notes</span>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 1 -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">1</span> Components of Data Communication</h2>
+
+    <p>Data communication = exchange of data between two devices via a transmission medium. <strong>5 essential components</strong> must exist:</p>
+
+    <div class="diagram">
+      <svg viewBox="0 0 650 120" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="10" width="90" height="40" rx="6" fill="#1e40af" stroke="#60a5fa" stroke-width="1.5"/>
+        <text x="55" y="35" text-anchor="middle" fill="#bfdbfe" font-size="13" font-weight="600">SENDER</text>
+        <text x="55" y="100" text-anchor="middle" fill="#94a3b8" font-size="11">Phone</text>
+
+        <line x1="100" y1="30" x2="170" y2="30" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow)"/>
+        <text x="135" y="58" text-anchor="middle" fill="#fcd34d" font-size="11">Message</text>
+
+        <rect x="170" y="10" width="140" height="40" rx="6" fill="#1e3a5f" stroke="#34d399" stroke-width="1.5"/>
+        <text x="240" y="35" text-anchor="middle" fill="#86efac" font-size="13" font-weight="600">MEDIUM</text>
+        <text x="240" y="100" text-anchor="middle" fill="#94a3b8" font-size="11">Wi-Fi / Cable / Fiber</text>
+
+        <line x1="310" y1="30" x2="380" y2="30" stroke="#60a5fa" stroke-width="2"/>
+        <text x="345" y="58" text-anchor="middle" fill="#fcd34d" font-size="11">Message</text>
+
+        <rect x="380" y="10" width="90" height="40" rx="6" fill="#1e40af" stroke="#60a5fa" stroke-width="1.5"/>
+        <text x="425" y="35" text-anchor="middle" fill="#bfdbfe" font-size="13" font-weight="600">RECEIVER</text>
+        <text x="425" y="100" text-anchor="middle" fill="#94a3b8" font-size="11">Friend's Phone</text>
+
+        <rect x="510" y="10" width="130" height="40" rx="6" fill="#2e1f0a" stroke="#f59e0b" stroke-width="1.5"/>
+        <text x="575" y="28" text-anchor="middle" fill="#fcd34d" font-size="13" font-weight="600">PROTOCOL</text>
+        <text x="575" y="44" text-anchor="middle" fill="#d1d5db" font-size="10">Rules / Language</text>
+
+        <line x1="470" y1="30" x2="510" y2="30" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <text x="490" y="58" text-anchor="middle" fill="#fcd34d" font-size="10">uses</text>
+        <text x="575" y="100" text-anchor="middle" fill="#94a3b8" font-size="11">TCP/IP, HTTP, etc.</text>
+
+        <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10" fill="#60a5fa"/></marker></defs>
+      </svg>
+      <div class="caption">Fig 1: Five Components of Data Communication</div>
+    </div>
+
+    <table>
+      <tr><th>Component</th><th>Simple Meaning</th><th>Real Example</th></tr>
+      <tr><td><strong>Message</strong></td><td>The actual data / information</td><td>"Hey, what's for lunch?"</td></tr>
+      <tr><td><strong>Sender</strong></td><td>Device that starts communication</td><td>Your smartphone</td></tr>
+      <tr><td><strong>Receiver</strong></td><td>Device that gets the data</td><td>Your friend's phone</td></tr>
+      <tr><td><strong>Medium</strong></td><td>Path data travels on</td><td>Wi-Fi, Ethernet cable, light in fiber</td></tr>
+      <tr><td><strong>Protocol</strong></td><td>Rules both sides agree on</td><td>TCP/IP — like "speak English"</td></tr>
+    </table>
+
+    <div class="example">
+      <strong>Everyday example:</strong> You send "Hi" on WhatsApp. Your phone (sender) → WhatsApp server (medium) → friend's phone (receiver). All done using TCP/IP + HTTP (protocol).
+    </div>
+
+    <div class="hack">
+      <strong>Hacker's View:</strong> In an <strong>MITM attack</strong>, the hacker sits between sender &amp; receiver. They intercept the message on the medium. Tools: Bettercap, Ettercap, Wi-Fi Pineapple. If the protocol is HTTP (not HTTPS), they read everything in plaintext. <strong>Defense:</strong> Always use HTTPS / TLS encryption.
+    </div>
+
+    <div class="qa">
+      <strong>Q1.</strong> <span class="q">What are the 5 components of data communication?</span><br>
+      <span class="a">Message, Sender, Receiver, Medium, Protocol.</span>
+    </div>
+    <div class="qa">
+      <strong>Q2.</strong> <span class="q">Why is a protocol needed? What happens without one?</span><br>
+      <span class="a">Protocol is the language/rules. Without it, devices can't understand each other — like a Hindi speaker talking to a Spanish speaker with no translator.</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/aPw0pltPrY4" target="_blank">&#9654; Data Comm Components (English)</a>
+    <a class="video-link hindi" href="https://youtu.be/q3Z3Qa1UNBA?t=140" target="_blank">&#9654; Components in Hindi (KnowledgeGATE)</a>
+    <a class="video-link" href="https://youtu.be/xrK6KA9yzQE" target="_blank">&#9654; MITM Attack Demo</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> 5 components: Sender → Message → Medium → Receiver, all governed by Protocol.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 2 -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">2</span> Data Flow (Transmission Modes)</h2>
+
+    <p>How data moves between sender &amp; receiver — <strong>3 modes:</strong></p>
+
+    <div class="diagram">
+      <svg viewBox="0 0 650 130" xmlns="http://www.w3.org/2000/svg">
+        <!-- Simplex -->
+        <text x="10" y="20" fill="#60a5fa" font-size="14" font-weight="700">Simplex:</text>
+        <rect x="10" y="28" width="70" height="28" rx="4" fill="#1e40af"/>
+        <text x="45" y="46" text-anchor="middle" fill="#bfdbfe" font-size="11">Sender</text>
+        <line x1="80" y1="42" x2="170" y2="42" stroke="#22c55e" stroke-width="2"/>
+        <polygon points="170,36 180,42 170,48" fill="#22c55e"/>
+        <rect x="180" y="28" width="70" height="28" rx="4" fill="#1e3a5f"/>
+        <text x="215" y="46" text-anchor="middle" fill="#94a3b8" font-size="11">Receiver</text>
+        <text x="130" y="65" text-anchor="middle" fill="#6b7280" font-size="10">&#x2192; one way only</text>
+
+        <!-- Half-Duplex -->
+        <text x="10" y="92" fill="#f59e0b" font-size="14" font-weight="700">Half-Duplex:</text>
+        <rect x="10" y="100" width="70" height="28" rx="4" fill="#1e40af"/>
+        <text x="45" y="118" text-anchor="middle" fill="#bfdbfe" font-size="11">A</text>
+        <line x1="80" y1="114" x2="170" y2="114" stroke="#f59e0b" stroke-width="2"/>
+        <polygon points="170,108 180,114 170,120" fill="#f59e0b"/>
+        <rect x="180" y="100" width="70" height="28" rx="4" fill="#1e40af"/>
+        <text x="215" y="118" text-anchor="middle" fill="#bfdbfe" font-size="11">B</text>
+        <line x1="180" y1="114" x2="130" y2="128" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <polygon points="140,124 130,128 138,132" fill="#f59e0b"/>
+        <text x="130" y="140" text-anchor="middle" fill="#6b7280" font-size="10">&#x2194; one at a time</text>
+
+        <!-- Full-Duplex -->
+        <text x="280" y="92" fill="#22c55e" font-size="14" font-weight="700">Full-Duplex:</text>
+        <rect x="280" y="100" width="70" height="28" rx="4" fill="#1e40af"/>
+        <text x="315" y="118" text-anchor="middle" fill="#bfdbfe" font-size="11">A</text>
+        <line x1="350" y1="108" x2="450" y2="108" stroke="#22c55e" stroke-width="2"/>
+        <line x1="450" y1="120" x2="350" y2="120" stroke="#22c55e" stroke-width="2"/>
+        <polygon points="450,102 460,108 450,114" fill="#22c55e"/>
+        <polygon points="350,114 340,120 350,126" fill="#22c55e"/>
+        <rect x="450" y="100" width="70" height="28" rx="4" fill="#1e40af"/>
+        <text x="485" y="118" text-anchor="middle" fill="#bfdbfe" font-size="11">B</text>
+        <text x="400" y="140" text-anchor="middle" fill="#6b7280" font-size="10">&#x2194; both at same time</text>
+      </svg>
+      <div class="caption">Fig 2: Three Data Flow Modes</div>
+    </div>
+
+    <table>
+      <tr><th>Mode</th><th>Direction</th><th>Real Example</th><th>Both at once?</th></tr>
+      <tr><td><strong>Simplex</strong></td><td>One way only</td><td>TV broadcast, radio, keyboard</td><td>No</td></tr>
+      <tr><td><strong>Half-Duplex</strong></td><td>Both ways, one at a time</td><td>Walkie-talkie</td><td>No (take turns)</td></tr>
+      <tr><td><strong>Full-Duplex</strong></td><td>Both ways simultaneously</td><td>Phone call, Zoom</td><td>Yes</td></tr>
+    </table>
+
+    <div class="hack">
+      <strong>Hacker's View:</strong> Full-duplex is default in modern networks. Simplex channels are used in <strong>C2 (Command &amp; Control)</strong> — bots receive one-way commands without replying. Analyzing traffic direction helps detect <strong>data exfiltration</strong> (unusual one-way outbound flows).
+    </div>
+
+    <div class="qa">
+      <strong>Q3.</strong> <span class="q">Give one real example of each mode.</span><br>
+      <span class="a">Simplex: TV. Half-Duplex: Walkie-talkie. Full-Duplex: Phone call.</span>
+    </div>
+    <div class="qa">
+      <strong>Q4.</strong> <span class="q">Why is Full-Duplex preferred today?</span><br>
+      <span class="a">It doubles throughput by allowing simultaneous send/receive, essential for real-time apps like video calls and online gaming.</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/Q1pA1TgRDF0" target="_blank">&#9654; Data Flow Modes (English)</a>
+    <a class="video-link hindi" href="https://youtu.be/q3Z3Qa1UNBA?t=200" target="_blank">&#9654; Transmission Modes in Hindi</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> Simplex (one-way) → Half-Duplex (one at a time) → Full-Duplex (both ways). Full-Duplex is the modern standard.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 3 -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">3</span> Computer Networks — Definition &amp; Applications</h2>
+
+    <p><strong>Definition:</strong> A computer network is an interconnection of two or more autonomous devices to share resources and exchange data.</p>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/1/12/Sample-network-diagram.png" alt="Sample computer network diagram showing PCs, printer, server, and router connected via switch" loading="lazy">
+      <div class="caption">Fig 3: Sample Computer Network — PCs, Printer, Server, Router connected via Switch (Source: Wikimedia Commons)</div>
+    </div>
+
+    <h3>Real Applications You Use Daily</h3>
+    <table>
+      <tr><th>App</th><th>What it does</th><th>Protocol</th></tr>
+      <tr><td>Web browsing</td><td>Fetch pages from servers</td><td>HTTP/HTTPS</td></tr>
+      <tr><td>Email</td><td>Send/receive messages</td><td>SMTP, IMAP</td></tr>
+      <tr><td>Video calls</td><td>Real-time audio/video</td><td>RTP, UDP</td></tr>
+      <tr><td>File sharing</td><td>Upload/download files</td><td>FTP, BitTorrent</td></tr>
+      <tr><td>Cloud storage</td><td>Remote file access</td><td>HTTPS, WebDAV</td></tr>
+      <tr><td>Online gaming</td><td>Multiplayer low-latency</td><td>UDP</td></tr>
+      <tr><td>IoT (smart home)</td><td>Device automation</td><td>MQTT, CoAP</td></tr>
+    </table>
+
+    <div class="hack">
+      <strong>Hacker's View:</strong> Every application = <strong>attack surface</strong>. Hackers use <strong>Nmap</strong> to discover services, <strong>Burp Suite</strong> to intercept HTTP, <strong>Metasploit</strong> to exploit service versions. First step in any pentest: <strong>enumeration</strong> — find what's running.
+    </div>
+
+    <div class="qa">
+      <strong>Q5.</strong> <span class="q">What is a computer network in simple words?</span><br>
+      <span class="a">Two or more devices connected to share data and resources (files, internet, printer).</span>
+    </div>
+    <div class="qa">
+      <strong>Q6.</strong> <span class="q">Name 3 network applications and their protocols.</span><br>
+      <span class="a">Web → HTTP/HTTPS. Email → SMTP. Video call → RTP/UDP.</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/VwN91x5i25g" target="_blank">&#9654; Intro to Networks (Neso Academy)</a>
+    <a class="video-link hindi" href="https://youtu.be/q3Z3Qa1UNBA?t=140" target="_blank">&#9654; Full Intro in Hindi</a>
+    <a class="video-link" href="https://youtu.be/Mn2RB1V-kS4" target="_blank">&#9654; Nmap Service Discovery</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> Network = devices + links + protocols. Used for web, email, voice, video, storage, IoT, gaming.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 4 -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">4</span> Network Hardware — Types by Size (PAN, LAN, MAN, WAN)</h2>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6e/Data_Networks_classification_by_spatial_scope.svg" alt="Data networks classification by spatial scope — PAN, LAN, CAN, MAN, WAN" loading="lazy">
+      <div class="caption">Fig 4: Network Types by Geographic Range — PAN &lt; LAN &lt; CAN &lt; MAN &lt; WAN (Source: Wikimedia Commons)</div>
+    </div>
+
+    <table>
+      <tr><th>Type</th><th>Range</th><th>Owner</th><th>Example</th><th>Speed</th></tr>
+      <tr><td><strong>PAN</strong></td><td>~10 m</td><td>Personal</td><td>Bluetooth earbuds ↔ phone</td><td>1-24 Mbps</td></tr>
+      <tr><td><strong>LAN</strong></td><td>Building / office</td><td>Organization</td><td>Home Wi-Fi, school lab</td><td>100-10 Gbps</td></tr>
+      <tr><td><strong>MAN</strong></td><td>City</td><td>ISP / City corp</td><td>City-wide Wi-Fi, cable TV</td><td>100 Mbps-10 Gbps</td></tr>
+      <tr><td><strong>WAN</strong></td><td>Countries / globe</td><td>Multiple orgs</td><td>The Internet</td><td>Varies</td></tr>
+    </table>
+
+    <div class="example">
+      <strong>Your day:</strong> Phone → home Wi-Fi (LAN) → ISP network (MAN) → Internet (WAN) → Google's data center (LAN). Bluetooth watch (PAN).
+    </div>
+
+    <div class="hack">
+      <strong>Hacker's View:</strong> LANs are easiest to attack (ARP spoofing, rogue APs). WAN attacks require more skill (BGP hijacking, DNS poisoning). PAN (Bluetooth) attacks use tools like <strong>BlueHydra</strong>, <strong>BlueBorne</strong> exploit.
+    </div>
+
+    <div class="qa">
+      <strong>Q7.</strong> <span class="q">What is the difference between LAN and WAN?</span><br>
+      <span class="a">LAN covers a small area (home/office). WAN covers large geographic areas (countries). The Internet is the biggest WAN.</span>
+    </div>
+    <div class="qa">
+      <strong>Q8.</strong> <span class="q">Give an example of each type from daily life.</span><br>
+      <span class="a">PAN: Bluetooth headphones. LAN: Home Wi-Fi. MAN: Airtel/Jio city network. WAN: Internet.</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/3QhU9jd03a0" target="_blank">&#9654; LAN MAN WAN (CrashCourse)</a>
+    <a class="video-link hindi" href="https://youtu.be/4D55Cmj2t-A" target="_blank">&#9654; Network Types in Hindi (Gate Smashers)</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> PAN (personal) → LAN (building) → MAN (city) → WAN (world). Each bigger in range, more complex to manage.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 5 -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">5</span> Network Topologies</h2>
+
+    <p>Topology = how devices are <strong>physically arranged</strong> in a network.</p>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/96/NetworkTopologies.png" alt="Network topologies — Star, Bus, Ring, Mesh" loading="lazy">
+      <div class="caption">Fig 5: Common Network Topologies — Star, Bus, Ring, Mesh (Source: Wikimedia Commons)</div>
+    </div>
+
+    <table>
+      <tr><th>Topology</th><th>Structure</th><th>Pros</th><th>Cons</th><th>Real Analogy</th></tr>
+      <tr><td><strong>Star</strong></td><td>All to central hub</td><td>Easy to manage</td><td>Hub fails → all down</td><td>Home router</td></tr>
+      <tr><td><strong>Bus</strong></td><td>Single backbone cable</td><td>Cheap, simple</td><td>Cable break kills all</td><td>Old Ethernet</td></tr>
+      <tr><td><strong>Ring</strong></td><td>Each to next in loop</td><td>Fair access</td><td>One break stops all</td><td>Token Ring</td></tr>
+      <tr><td><strong>Mesh</strong></td><td>All to all</td><td>Highly reliable</td><td>Very expensive wiring</td><td>Internet backbone</td></tr>
+      <tr><td><strong>Tree</strong></td><td>Star + Bus hybrid</td><td>Scalable</td><td>Backbone fault = branch down</td><td>College campus</td></tr>
+      <tr><td><strong>Hybrid</strong></td><td>Mix of above</td><td>Flexible</td><td>Complex design</td><td>Enterprise</td></tr>
+    </table>
+
+    <div class="hack">
+      <strong>Hacker's View:</strong> Star → attack the central switch (ARP spoofing with Bettercap). Bus → any device can sniff all traffic (Wireshark). Mesh → hard to map but rogue devices blend in. Wireless topologies → <strong>Evil Twin AP</strong>, <strong>Deauth attack</strong> (aircrack-ng).
+    </div>
+
+    <div class="qa">
+      <strong>Q9.</strong> <span class="q">Which topology is used in your home? Why?</span><br>
+      <span class="a">Star — all devices connect to the Wi-Fi router. Easy to add/remove devices.</span>
+    </div>
+    <div class="qa">
+      <strong>Q10.</strong> <span class="q">Which topology is most fault-tolerant?</span><br>
+      <span class="a">Mesh — every device has multiple paths. If one fails, data uses another route.</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/zbqrNg4C98U" target="_blank">&#9654; Topologies (PowerCert)</a>
+    <a class="video-link hindi" href="https://youtu.be/waUjNhZwCS4" target="_blank">&#9654; Topologies in Hindi</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> Star (home), Bus (legacy), Ring (rare), Mesh (backbone), Tree (campus), Hybrid (enterprise). Star is most common.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 6 -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">6</span> Network Software — Protocol Hierarchy</h2>
+
+    <h3>What is a Protocol?</h3>
+    <p>An agreed set of rules that defines <strong>how</strong> two devices communicate.</p>
+
+    <div class="example">
+      <strong>Analogy — Sending a letter:</strong><br>
+      <strong>Top:</strong> You write "Dear Mom..." (data)<br>
+      <strong>Middle:</strong> Envelope with address (addressing/routing)<br>
+      <strong>Bottom:</strong> Postman delivers it (physical transmission)
+    </div>
+
+    <h3>Design Issues at Each Layer</h3>
+    <ul>
+      <li><strong>Addressing</strong> — Who is the sender/receiver?</li>
+      <li><strong>Error control</strong> — What if data corrupts? (checksum, retransmission)</li>
+      <li><strong>Flow control</strong> — What if sender is faster than receiver? (TCP sliding window)</li>
+      <li><strong>Multiplexing</strong> — Multiple conversations on one wire (ports)</li>
+      <li><strong>Routing</strong> — Which path does data take? (OSPF, BGP)</li>
+      <li><strong>Framing</strong> — Where does one packet end and the next begin?</li>
+    </ul>
+
+    <h3>Types of Services</h3>
+    <table>
+      <tr><th>Service</th><th>Meaning</th><th>Example</th></tr>
+      <tr><td><strong>Connection-oriented</strong></td><td>Connect → send → disconnect (like phone call)</td><td>TCP</td></tr>
+      <tr><td><strong>Connectionless</strong></td><td>Just send, no setup (like postcard)</td><td>UDP</td></tr>
+      <tr><td><strong>Reliable</strong></td><td>Confirms delivery, resends if lost</td><td>TCP</td></tr>
+      <tr><td><strong>Unreliable</strong></td><td>Best-effort, no confirmation</td><td>UDP</td></tr>
+    </table>
+
+    <div class="hack">
+      <strong>Hacker's View:</strong> Weak protocols = goldmine. HTTP (plaintext), FTP (creds in clear), Telnet (no encryption). Use <strong>Wireshark</strong> to analyze protocols. <strong>Scapy</strong> to craft custom packets. <strong>nmap -sV</strong> to detect protocol versions. Protocol fuzzing finds zero-days.
+    </div>
+
+    <div class="qa">
+      <strong>Q11.</strong> <span class="q">What is connection-oriented vs connectionless?</span><br>
+      <span class="a">Connection-oriented (TCP): establish link first → send → release (phone call). Connectionless (UDP): just send (postcard).</span>
+    </div>
+    <div class="qa">
+      <strong>Q12.</strong> <span class="q">Name 3 design issues in networking.</span><br>
+      <span class="a">Addressing (who to send to), error control (corruption), flow control (speed mismatch).</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/0P6j7U4S_k0" target="_blank">&#9654; Wireshark Protocol Analysis</a>
+    <a class="video-link hindi" href="https://youtu.be/4D55Cmj2t-A" target="_blank">&#9654; Protocol Hierarchy in Hindi</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> Protocol = rules. Layers solve addressing, error, flow, multiplexing, routing, framing. Services = connection-oriented/reliable (TCP) vs connectionless/unreliable (UDP).
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 7 -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">7</span> OSI Model vs TCP/IP Model</h2>
+
+    <div class="img-row">
+      <div class="diagram">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/47/Osi-model-jb.svg" alt="OSI Model — 7 layers: Application, Presentation, Session, Transport, Network, Data Link, Physical" loading="lazy">
+        <div class="caption">Fig 6a: OSI Model — 7 Layers (Theoretical Standard)</div>
+      </div>
+      <div class="diagram">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/TCP-IP_Model_-_en.png" alt="TCP/IP Model — 4 layers: Application, Transport, Internet, Network Access" loading="lazy">
+        <div class="caption">Fig 6b: TCP/IP Model — 4 Layers (What the Internet Actually Uses)</div>
+      </div>
+    </div>
+
+    <h3>OSI Model Detailed</h3>
+    <table>
+      <tr><th>Layer</th><th>Name</th><th>Function</th><th>Example</th></tr>
+      <tr><td>7</td><td><strong>Application</strong></td><td>User-facing services</td><td>HTTP, FTP, DNS</td></tr>
+      <tr><td>6</td><td><strong>Presentation</strong></td><td>Encryption, compression, translation</td><td>TLS, JPEG</td></tr>
+      <tr><td>5</td><td><strong>Session</strong></td><td>Dialog management (start/stop)</td><td>NetBIOS</td></tr>
+      <tr><td>4</td><td><strong>Transport</strong></td><td>End-to-end delivery, error recovery</td><td>TCP, UDP</td></tr>
+      <tr><td>3</td><td><strong>Network</strong></td><td>Routing, logical addressing</td><td>IP, ICMP</td></tr>
+      <tr><td>2</td><td><strong>Data Link</strong></td><td>Framing, MAC addressing</td><td>Ethernet</td></tr>
+      <tr><td>1</td><td><strong>Physical</strong></td><td>Raw bits over medium</td><td>Cable, fiber</td></tr>
+    </table>
+
+    <h3>TCP/IP Model (Real Internet Model)</h3>
+    <table>
+      <tr><th>Layer</th><th>OSI Equivalent</th><th>Protocols</th></tr>
+      <tr><td><strong>Application</strong></td><td>5 + 6 + 7</td><td>HTTP, SMTP, DNS, FTP</td></tr>
+      <tr><td><strong>Transport</strong></td><td>4</td><td>TCP, UDP</td></tr>
+      <tr><td><strong>Internet</strong></td><td>3</td><td>IP, ICMP, ARP</td></tr>
+      <tr><td><strong>Network Access</strong></td><td>1 + 2</td><td>Ethernet, Wi-Fi</td></tr>
+    </table>
+
+    <div class="highlight">
+      <strong>Key:</strong> OSI = teaching model (theory). TCP/IP = what the Internet actually runs on (practice).
+    </div>
+
+    <div class="hack">
+      <strong>Hacker's View — Layer-specific attacks:</strong><br>
+      <strong>L7:</strong> SQL injection, XSS, DNS poisoning.<br>
+      <strong>L4:</strong> SYN flood, UDP flood.<br>
+      <strong>L3:</strong> IP spoofing, Smurf attack.<br>
+      <strong>L2:</strong> ARP spoofing, MAC flooding (macof).<br>
+      <strong>L1:</strong> Cable tapping.<br>
+      Knowing layers = knowing which tool fits which attack.
+    </div>
+
+    <div class="qa">
+      <strong>Q13.</strong> <span class="q">How many layers in OSI? Name them.</span><br>
+      <span class="a">7: Physical, Data Link, Network, Transport, Session, Presentation, Application. (Mnemonic: Please Do Not Throw Sausage Pizza Away)</span>
+    </div>
+    <div class="qa">
+      <strong>Q14.</strong> <span class="q">What's the difference between OSI and TCP/IP?</span><br>
+      <span class="a">OSI = 7 layers (theoretical standard). TCP/IP = 4 layers (what the Internet actually uses).</span>
+    </div>
+    <div class="qa">
+      <strong>Q15.</strong> <span class="q">Which layers does IP and HTTP belong to?</span><br>
+      <span class="a">IP → Network (L3). HTTP → Application (L7 OSI / L4 TCP/IP).</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/qBXmbJZQ5rY" target="_blank">&#9654; OSI Model (Neso Academy)</a>
+    <a class="video-link hindi" href="https://youtu.be/4D55Cmj2t-A" target="_blank">&#9654; OSI Model in Hindi (Gate Smashers)</a>
+    <a class="video-link" href="https://youtu.be/xrK6KA9yzQE" target="_blank">&#9654; ARP Spoofing — L2 Attack</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> OSI = 7 layers (theory). TCP/IP = 4 layers (Internet). Data flows down (encapsulation) at sender, up (decapsulation) at receiver. Each layer has specific attacks.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 8 -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">8</span> Transmission Media</h2>
+
+    <p>The physical path data travels on — <strong>two categories:</strong></p>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/f/f4/Coaxial_cable_cutaway.svg" alt="Coaxial cable cutaway — example of guided transmission media" loading="lazy">
+      <div class="caption">Fig 7a: Coaxial Cable — Guided (Wired) Transmission Medium (Source: Wikimedia Commons)</div>
+    </div>
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/ad/Home_LAN_local_area_network_example_diagram.png" alt="Home LAN example showing wireless and wired connections" loading="lazy">
+      <div class="caption">Fig 7b: Home LAN Example — Mix of Guided (Ethernet) &amp; Unguided (Wi-Fi) Media (Source: Wikimedia Commons)</div>
+    </div>
+
+    <h3>Guided (Wired)</h3>
+    <table>
+      <tr><th>Medium</th><th>Speed</th><th>Distance</th><th>Used For</th></tr>
+      <tr><td><strong>Twisted Pair</strong></td><td>Up to 10 Gbps</td><td>~100 m</td><td>Ethernet (Cat5e, Cat6), phone</td></tr>
+      <tr><td><strong>Coaxial</strong></td><td>Up to 10 Gbps</td><td>~500 m</td><td>Cable TV, broadband</td></tr>
+      <tr><td><strong>Fiber Optic</strong></td><td>Up to Tbps</td><td>~40+ km</td><td>Internet backbone, long-haul</td></tr>
+    </table>
+
+    <h3>Unguided (Wireless)</h3>
+    <table>
+      <tr><th>Type</th><th>Freq Range</th><th>Example</th></tr>
+      <tr><td><strong>Radio Waves</strong></td><td>3 kHz – 1 GHz</td><td>Wi-Fi, Bluetooth, FM</td></tr>
+      <tr><td><strong>Microwaves</strong></td><td>1 – 300 GHz</td><td>Satellite, 5G, radar</td></tr>
+      <tr><td><strong>Infrared</strong></td><td>300 GHz – 400 THz</td><td>TV remote</td></tr>
+    </table>
+
+    <div class="hack">
+      <strong>Hacker's View:</strong> Wireless is <strong>easiest to attack</strong>. Tools: <strong>aircrack-ng</strong> (capture WPA handshake, deauth attack), <strong>Bettercap</strong> (evil twin AP). Wired requires physical access — fiber tapping needs an OTDR to detect (hard), copper can be clamped inductively (easier).
+    </div>
+
+    <div class="qa">
+      <strong>Q16.</strong> <span class="q">Which is fastest and most secure medium?</span><br>
+      <span class="a">Fiber optic — speed of light, immune to EMI, hard to tap.</span>
+    </div>
+    <div class="qa">
+      <strong>Q17.</strong> <span class="q">Name a wireless attack and tool.</span><br>
+      <span class="a">Deauth attack using aircrack-ng — disconnects client to capture WPA handshake.</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/fQbBPa0ADvs" target="_blank">&#9654; Transmission Media (freeCodeCamp)</a>
+    <a class="video-link hindi" href="https://youtu.be/o6igPtfvr8A" target="_blank">&#9654; Transmission Media in Hindi</a>
+    <a class="video-link" href="https://youtu.be/2wMS_V_tgQE" target="_blank">&#9654; Wi-Fi Hacking with aircrack-ng</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> Guided (wired — fiber is fastest) vs Unguided (wireless — convenient but vulnerable). Fiber = backbone, Wi-Fi = access.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 9 -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">9</span> Networking Components (Hardware)</h2>
+
+    <div class="img-row">
+      <div class="diagram">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5c/Router_1.jpg" alt="Internet wireless router — actual networking hardware" loading="lazy">
+        <div class="caption">Fig 8a: Wireless Router Photo (Source: Wikimedia Commons)</div>
+      </div>
+      <div class="diagram">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/1/1c/Network_switch_%28standard_notation%29.png" alt="Network switch icon" loading="lazy">
+        <div class="caption">Fig 8b: Network Switch (Source: Wikimedia Commons)</div>
+      </div>
+    </div>
+
+    <table>
+      <tr><th>Component</th><th>What it does</th><th>Layer</th><th>Analogy</th></tr>
+      <tr><td><strong>NIC</strong></td><td>Physical connector to network</td><td>1+2</td><td>Phone's Wi-Fi chip</td></tr>
+      <tr><td><strong>Repeater</strong></td><td>Boosts signal to extend range</td><td>1</td><td>Wi-Fi extender</td></tr>
+      <tr><td><strong>Hub</strong></td><td>Broadcasts to all ports (dumb)</td><td>1</td><td>Loudspeaker</td></tr>
+      <tr><td><strong>Switch</strong></td><td>Sends only to destination (smart)</td><td>2</td><td>Smart postal worker</td></tr>
+      <tr><td><strong>Router</strong></td><td>Routes between networks by IP</td><td>3</td><td>Post office sorting</td></tr>
+      <tr><td><strong>Gateway</strong></td><td>Translates between protocol families</td><td>3+</td><td>Language interpreter</td></tr>
+      <tr><td><strong>Modem</strong></td><td>Modulates digital ↔ analog</td><td>1</td><td>Cable/fiber box</td></tr>
+      <tr><td><strong>Access Point</strong></td><td>Wireless to wired bridge</td><td>2</td><td>Home Wi-Fi router</td></tr>
+      <tr><td><strong>Bridge</strong></td><td>Connects two similar segments</td><td>2</td><td>Hallway connector</td></tr>
+      <tr><td><strong>Firewall</strong></td><td>Filters traffic by security rules</td><td>3+4</td><td>Building security guard</td></tr>
+    </table>
+
+    <div class="hack">
+      <strong>Hacker's View:</strong> Routers exploited via default creds (Mirai botnet). Switches via CAM table flooding (macof). Firewalls bypassed via tunneling (SSH/DNS tunnel). Nmap detects open ports through firewalls. SNMP on devices leaks info.
+    </div>
+
+    <div class="qa">
+      <strong>Q18.</strong> <span class="q">Hub vs Switch — difference?</span><br>
+      <span class="a">Hub broadcasts to all ports (dumb). Switch sends only to MAC destination (intelligent).</span>
+    </div>
+    <div class="qa">
+      <strong>Q19.</strong> <span class="q">How is a router exploited?</span><br>
+      <span class="a">Default passwords, outdated firmware, open SNMP — Mirai botnet exploited IoT routers this way.</span>
+    </div>
+    <div class="qa">
+      <strong>Q20.</strong> <span class="q">What does a firewall do?</span><br>
+      <span class="a">Filters traffic by rules (allow/deny based on IP, port, protocol).</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/1z0ULvg_pW8" target="_blank">&#9654; Hub, Switch, Router (PowerCert)</a>
+    <a class="video-link hindi" href="https://youtu.be/q3Z3Qa1UNBA?t=500" target="_blank">&#9654; Network Devices in Hindi</a>
+    <a class="video-link" href="https://youtu.be/IPoTa0ReDtQ" target="_blank">&#9654; Mirai Botnet Router Exploitation</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> Hub (dumb broadcast) → Switch (smart forwarding) → Router (inter-network routing) → Firewall (security filter). Each operates at different layers.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- ADVANCED QUESTIONS -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">&#9889;</span> Advanced Questions (For Teachers / Interviews)</h2>
+
+    <div class="qa">
+      <strong>A1.</strong> <span class="q">"If a hacker performs ARP spoofing on a Star-topology LAN, what exactly changes in the switch's MAC table, and how can the victim detect it?"</span><br>
+      <span class="a">The switch's MAC table gets poisoned — maps the router's IP to the attacker's MAC. Detect by checking ARP table (<code>arp -a</code>) for duplicate IPs with different MACs, or use <strong>arpwatch</strong> / <strong>Wireshark</strong> (look for duplicate ARP replies).</span>
+    </div>
+
+    <div class="qa">
+      <strong>A2.</strong> <span class="q">"In the OSI model, which layers are most commonly targeted in a DDoS attack and why?"</span><br>
+      <span class="a"><strong>L3 (Network):</strong> ICMP/Smurf flood — overwhelm bandwidth.<br>
+      <strong>L4 (Transport):</strong> SYN/UDP flood — exhaust connection tables.<br>
+      <strong>L7 (Application):</strong> HTTP flood, Slowloris — exhaust app resources. L7 is hardest to mitigate because traffic looks legitimate.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A3.</strong> <span class="q">"How would you exfiltrate data using DNS tunneling? Which OSI layer does it abuse?"</span><br>
+      <span class="a">Encode stolen data in DNS query subdomains (e.g., <code>base64data.evil.com</code>). DNS server decodes it. Abuses <strong>L7 (Application)</strong> — DNS is usually allowed outbound. Tools: <strong>dnscat2</strong>, <strong>iodine</strong>.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A4.</strong> <span class="q">"How could a hacker inside a MAN pivot into a corporate LAN?"</span><br>
+      <span class="a">Compromise the MAN-level router/gateway (default creds / unpatched firmware). Scan for VPN endpoints or MPLS leaks into target LAN. Once inside, ARP spoof on LAN switch to sniff traffic. Chain: <strong>ISP router → VPN concentrator → LAN switch → end device</strong>.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A5.</strong> <span class="q">"Explain how a rogue hub between a switch and PC compromises security."</span><br>
+      <span class="a">The hub duplicates all traffic to every port — attacker sees every packet the PC sends/receives. This converts a switched network into a shared-bus segment. Very hard to detect at L2 because the switch still sends frames to that port (for the PC's MAC), but the hub broadcasts to all ports including attacker's.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A6.</strong> <span class="q">"Circuit switching vs Packet switching — security implications?"</span><br>
+      <span class="a"><strong>Circuit:</strong> Dedicated path (old phone). Secure because no one else uses your path, but wasteful.<br>
+      <strong>Packet:</strong> Data split into packets, each independently routed (Internet). Less secure — packets can be intercepted at any hop, but efficient and fault-tolerant. Packet switching enables MITM, sniffing, and route hijacking.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A7.</strong> <span class="q">"How does TCP three-way handshake relate to SYN flood? What layer?"</span><br>
+      <span class="a">3-way: SYN → SYN-ACK → ACK. SYN flood sends many SYNs without completing handshake. Server allocates memory for each half-open connection → resource exhaustion. Targets <strong>L4 (Transport)</strong>. Mitigation: SYN cookies, rate limiting.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A8.</strong> <span class="q">"How to detect an Evil Twin AP planted by an attacker?"</span><br>
+      <span class="a">Check <strong>BSSID (MAC)</strong> against legitimate APs. Evil twins often have different MAC vendors or slightly different SSIDs. Use <strong>Wireshark</strong> to analyze beacon frames — legitimate APs broadcast supported rates and 802.11 capabilities that are hard to clone. Also check signal strength: evil twin is usually closer.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A9.</strong> <span class="q">"What happens during a BGP route hijack? Real example?"</span><br>
+      <span class="a">An AS announces IP prefixes it doesn't own. Traffic gets rerouted through attacker's AS. <strong>Real example:</strong> 2024 BGP hijack of Amazon DNS — traffic to amazon.com redirected through a Russian AS for ~2 hours, potentially allowing credential theft.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A10.</strong> <span class="q">"Fiber optic tapping — harder or easier than copper? How detected?"</span><br>
+      <span class="a"><strong>Harder</strong> than copper. Fiber tapping requires bending cable to leak light or using a splitter. It introduces signal loss detectable by <strong>OTDR (Optical Time-Domain Reflectometer)</strong>. Copper easier — inductive clamps read signals without breaking wire. Most attackers target higher layers (L2-L7) since physical access is rare.</span>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- FINAL SUMMARY -->
+  <!-- ============================================================ -->
+  <div class="section" style="background: linear-gradient(135deg, #0f172a, #1e1b4b); border-color: #4338ca;">
+    <h2><span class="num">&#9733;</span> Unit 1 — Complete Summary</h2>
+
+    <table>
+      <tr><th>#</th><th>Topic</th><th>Key Takeaway</th></tr>
+      <tr><td>1</td><td><strong>Data Comm Components</strong></td><td>Message, Sender, Receiver, Medium, Protocol — all 5 must exist</td></tr>
+      <tr><td>2</td><td><strong>Data Flow</strong></td><td>Simplex (one-way) → Half-Duplex (one at a time) → Full-Duplex (both ways)</td></tr>
+      <tr><td>3</td><td><strong>Networks Definition</strong></td><td>Devices connected to share resources. Used for web, email, calls, IoT</td></tr>
+      <tr><td>4</td><td><strong>Network Types</strong></td><td>PAN (10m) → LAN (building) → MAN (city) → WAN (globe)</td></tr>
+      <tr><td>5</td><td><strong>Topologies</strong></td><td>Star (home), Bus (legacy), Ring (rare), Mesh (backbone), Tree/Hybrid</td></tr>
+      <tr><td>6</td><td><strong>Protocols &amp; Services</strong></td><td>Connection-oriented/reliable (TCP) vs Connectionless/unreliable (UDP)</td></tr>
+      <tr><td>7</td><td><strong>OSI vs TCP/IP</strong></td><td>OSI = 7 layers (theory). TCP/IP = 4 layers (Internet reality)</td></tr>
+      <tr><td>8</td><td><strong>Transmission Media</strong></td><td>Guided (fiber fastest) vs Unguided (wireless convenient but vulnerable)</td></tr>
+      <tr><td>9</td><td><strong>Networking Components</strong></td><td>NIC → Hub → Switch → Router → Firewall (each at different layers)</td></tr>
+    </table>
+
+    <div class="highlight" style="margin-top:16px;">
+      <strong>Real flow — You open YouTube:</strong> Your phone (sender + NIC) → Wi-Fi (unguided medium) → Access Point → Switch → Router → Internet (WAN) → Google's server. Data is wrapped in TCP (L4) → IP (L3) → Ethernet (L2) → bits (L1). The receiver decapsulates in reverse. All of this happens in <strong>milliseconds</strong>.
+    </div>
+  </div>
+
+  <!-- ============ TRICKS TO REMEMBER ============ -->
+  <div class="section">
+    <h2><span class="num">&#9889;</span> Tricks to Remember</h2>
+
+    <div class="trick-box">
+      <strong>OSI Layers — "Please Do Not Throw Sausage Pizza Away":</strong>
+      <ul>
+        <li><strong>P</strong>hysical (1)</li>
+        <li><strong>D</strong>ata Link (2)</li>
+        <li><strong>N</strong>etwork (3)</li>
+        <li><strong>T</strong>ransport (4)</li>
+        <li><strong>S</strong>ession (5)</li>
+        <li><strong>P</strong>resentation (6)</li>
+        <li><strong>A</strong>pplication (7)</li>
+      </ul>
+    </div>
+
+    <div class="trick-box">
+      <strong>Network Types by Size — "Papa Loves Mom &amp; Wife":</strong>
+      <ul>
+        <li><strong>P</strong>AN (~10m)</li>
+        <li><strong>L</strong>AN (Building)</li>
+        <li><strong>M</strong>AN (City)</li>
+        <li><strong>W</strong>AN (World)</li>
+      </ul>
+    </div>
+
+    <div class="trick-box">
+      <strong>Topology Comparison — "Smart Birds Run Miles":</strong>
+      <ul>
+        <li><strong>S</strong>tar — Hub &amp; spoke (home Wi-Fi)</li>
+        <li><strong>B</strong>us — Single backbone (old Ethernet)</li>
+        <li><strong>R</strong>ing — Loop (rare today)</li>
+        <li><strong>M</strong>esh — All connected (Internet backbone)</li>
+      </ul>
+    </div>
+
+    <div class="trick-box">
+      <strong>Data Flow — "S H F" (increasing order):</strong><br>
+      <strong>S</strong>implex (one-way) → <strong>H</strong>alf-Duplex (one at a time) → <strong>F</strong>ull-Duplex (both ways simultaneously)
+    </div>
+
+    <div class="trick-box">
+      <strong>Transmission Media — "T C F" for Guided (fastest last):</strong><br>
+      <strong>T</strong>wisted Pair (100m, Gbps) → <strong>C</strong>oaxial (500m, Gbps) → <strong>F</strong>iber (40+ km, Tbps)
+    </div>
+
+    <div class="trick-box">
+      <strong>Network Devices by Layer — "N H S R F":</strong>
+      <ul>
+        <li><strong>N</strong>IC (L1+L2)</li>
+        <li><strong>H</strong>ub (L1)</li>
+        <li><strong>S</strong>witch (L2)</li>
+        <li><strong>R</strong>outer (L3)</li>
+        <li><strong>F</strong>irewall (L3+L4)</li>
+      </ul>
+    </div>
+
+    <div class="trick-box">
+      <strong>5 Data Comm Components — "My Sweet Mother Really Prays":</strong>
+      <ul>
+        <li><strong>M</strong>essage</li>
+        <li><strong>S</strong>ender</li>
+        <li><strong>M</strong>edium</li>
+        <li><strong>R</strong>eceiver</li>
+        <li><strong>P</strong>rotocol</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="text-align:center; padding:20px; color:#475569; font-size:13px;">
+    End of Unit 1 — Computer Networks Introduction
+  </div>
+</div>
+
+</body>
+</html>

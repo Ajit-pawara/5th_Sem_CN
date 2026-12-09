@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 6 — Application Layer | Computer Networks</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #e2e8f0; line-height: 1.7; min-height: 100vh;
+  }
+  .container { max-width: 1000px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  .header {
+    text-align: center; padding: 48px 0 32px;
+    border-bottom: 1px solid #334155; margin-bottom: 40px;
+  }
+  .header h1 {
+    font-size: 32px; font-weight: 800;
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .header p { color: #94a3b8; margin-top: 8px; }
+  .header .badge {
+    display: inline-block; background: #1e40af; color: #93c5fd;
+    padding: 4px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-top: 12px;
+  }
+
+  .section {
+    background: #1e293b; border: 1px solid #334155;
+    border-radius: 16px; padding: 32px; margin-bottom: 28px;
+    transition: box-shadow 0.2s;
+  }
+  .section:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+  .section h2 {
+    font-size: 22px; font-weight: 700; color: #60a5fa;
+    margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+  }
+  .section h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; background: #1e40af; border-radius: 8px;
+    font-size: 14px; color: #fff; flex-shrink: 0;
+  }
+  .section h3 {
+    font-size: 17px; font-weight: 600; color: #c7d2fe;
+    margin: 20px 0 10px;
+  }
+  .section h4 { font-size: 15px; font-weight: 600; color: #a5b4fc; margin: 14px 0 6px; }
+  .section p { color: #cbd5e1; margin-bottom: 10px; }
+  .section ul, .section ol { color: #cbd5e1; margin: 8px 0 12px 20px; }
+  .section li { margin: 4px 0; }
+
+  table {
+    width: 100%; border-collapse: collapse; margin: 14px 0;
+    border-radius: 10px; overflow: hidden; font-size: 14px;
+  }
+  th { background: #1e40af; color: #bfdbfe; font-weight: 600; padding: 10px 14px; text-align: left; }
+  td { padding: 9px 14px; border-bottom: 1px solid #334155; color: #cbd5e1; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #1a2a42; }
+  tr:nth-child(even) td { background: #1a2538; }
+
+  .example {
+    background: linear-gradient(135deg, #0f2e1a, #0a1f12);
+    border-left: 4px solid #22c55e; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .example strong { color: #86efac; }
+  .highlight {
+    background: linear-gradient(135deg, #2e1f0a, #1f1508);
+    border-left: 4px solid #f59e0b; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .highlight strong { color: #fcd34d; }
+  .hack {
+    background: linear-gradient(135deg, #2a0f0f, #1a0808);
+    border-left: 4px solid #ef4444; padding: 16px 20px;
+    border-radius: 0 10px 10px 0; margin: 14px 0;
+  }
+  .hack strong { color: #fca5a5; }
+  .hack a { color: #f87171; text-decoration: underline; }
+  .video-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #312e81; color: #a5b4fc; padding: 6px 14px;
+    border-radius: 8px; font-size: 13px; font-weight: 600;
+    text-decoration: none; margin: 4px 4px 4px 0; transition: background 0.2s;
+  }
+  .video-link:hover { background: #4338ca; color: #e0e7ff; }
+  .video-link.hindi { background: #7c3aed; color: #ddd6fe; }
+  .video-link.hindi:hover { background: #6d28d9; }
+
+  .qa {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-left: 4px solid #818cf8; padding: 14px 18px;
+    border-radius: 0 10px 10px 0; margin: 10px 0;
+  }
+  .qa strong { color: #a5b4fc; }
+  .qa .q { color: #fbbf24; font-weight: 600; }
+  .qa .a { color: #86efac; }
+
+  .summary-box {
+    background: linear-gradient(135deg, #1e1b4b, #172554);
+    border: 1px solid #4338ca; padding: 16px 20px;
+    border-radius: 10px; margin: 14px 0;
+  }
+  .summary-box strong { color: #a5b4fc; }
+  .summary-box ul { margin: 6px 0 0 16px; }
+  .summary-box li { color: #c7d2fe; }
+
+  .trick-box {
+    background: linear-gradient(135deg, #2e1f0a, #1f1508);
+    border: 1px solid #f59e0b; padding: 16px 20px;
+    border-radius: 10px; margin: 14px 0;
+  }
+  .trick-box strong { color: #fcd34d; }
+  .trick-box ul { margin: 6px 0 0 16px; }
+  .trick-box li { color: #fde68a; }
+
+  .diagram { text-align: center; margin: 16px 0; }
+  .diagram img, .diagram svg { max-width: 100%; height: auto; border-radius: 10px; }
+  .diagram img { border: 1px solid #334155; box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
+  .diagram .caption { color: #94a3b8; font-size: 13px; margin-top: 8px; font-style: italic; }
+  .img-row { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin: 16px 0; }
+  .img-row .diagram { flex: 1; min-width: 250px; }
+
+  @media (max-width: 600px) {
+    .container { padding: 16px; }
+    .section { padding: 20px; }
+    table { font-size: 12px; }
+    th, td { padding: 6px 8px; }
+    .diagram img, .diagram svg { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>Unit 6: Application Layer</h1>
+    <p>WWW · HTTP/HTTPS · DNS · DHCP · FTP · SMTP · Telnet · SNMP · Emerging Trends</p>
+    <span class="badge">&#x1F4DA; IT3501 — B.Tech IT Semester 5 | Hours: 07 | CO: CO4</span>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 1 — WWW & HTTP -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">1</span> World Wide Web &amp; HTTP/HTTPS</h2>
+
+    <p>The World Wide Web (WWW) is a system of interlinked hypertext documents accessed via the Internet. It is built on the <strong>client-server architecture</strong> where browsers (clients) request web pages from servers using the <strong>HTTP</strong> protocol. <strong>URLs</strong> (Uniform Resource Locators) uniquely identify resources — format: <code>scheme://host:port/path</code>.</p>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/7/7c/Http_request-response.svg" alt="HTTP request-response cycle between client and server" loading="lazy">
+      <div class="caption">Fig 1: HTTP Request-Response Cycle — Client sends request, Server responds (Source: Wikimedia Commons)</div>
+    </div>
+
+    <h3>HTTP Methods &amp; Status Codes</h3>
+    <table>
+      <tr><th>Method</th><th>Purpose</th><th>Idempotent?</th></tr>
+      <tr><td><strong>GET</strong></td><td>Retrieve a resource</td><td>Yes</td></tr>
+      <tr><td><strong>POST</strong></td><td>Submit data to server</td><td>No</td></tr>
+      <tr><td><strong>PUT</strong></td><td>Update/replace a resource</td><td>Yes</td></tr>
+      <tr><td><strong>DELETE</strong></td><td>Remove a resource</td><td>Yes</td></tr>
+      <tr><th>Code</th><th>Meaning</th><th>Example</th></tr>
+      <tr><td>1xx</td><td>Informational</td><td>101 Switching Protocols</td></tr>
+      <tr><td>2xx</td><td>Success</td><td>200 OK, 201 Created</td></tr>
+      <tr><td>3xx</td><td>Redirection</td><td>301 Moved Permanently</td></tr>
+      <tr><td>4xx</td><td>Client Error</td><td>404 Not Found, 403 Forbidden</td></tr>
+      <tr><td>5xx</td><td>Server Error</td><td>500 Internal Server Error</td></tr>
+    </table>
+
+    <h3>HTTPS (HTTP Secure)</h3>
+    <p>HTTPS = HTTP + <strong>TLS/SSL</strong> encryption. Port <strong>443</strong>. It provides <strong>confidentiality</strong> (encryption), <strong>integrity</strong> (no tampering), and <strong>authentication</strong> (server identity via certificates). TLS handshake involves: ClientHello → ServerHello + Certificate → Key Exchange → Secure Connection established.</p>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/56/World_Wide_Web_%28WWW%29.svg" alt="World Wide Web diagram showing interconnected documents" loading="lazy">
+      <div class="caption">Fig 2: World Wide Web — Interlinked Pages Accessed via Hyperlinks (Source: Wikimedia Commons)</div>
+    </div>
+
+    <h3>Web Architecture</h3>
+    <ul>
+      <li><strong>Two-tier:</strong> Browser directly talks to web server</li>
+      <li><strong>Three-tier:</strong> Browser → Web Server → Database Server</li>
+      <li><strong>N-tier / Microservices:</strong> Multiple specialized services (auth, payments, content) communicate</li>
+    </ul>
+
+    <div class="example">
+      <strong>Everyday example — Loading amazon.com:</strong> You type URL → Browser sends DNS query (to resolve amazon.com to IP) → TCP handshake with server at port 443 → TLS handshake (HTTPS) → HTTP GET request → Server returns HTML + CSS + JS → Browser renders the page. <strong>Three protocols in action: DNS + TCP + HTTPS.</strong>
+    </div>
+
+    <div class="hack">
+      <strong>Hacker's View — HTTP Request Smuggling:</strong> Exploits discrepancies in how front-end (load balancer/proxy) and back-end server parse HTTP Content-Length vs Transfer-Encoding headers. Attacker crafts a request that the proxy sees as one request but the back-end sees as two — the second "smuggled" request can hijack another user's session. <strong>Tools:</strong> Burp Suite HTTP Smuggler extension. <strong>Defense:</strong> Keep front-end and back-end parsing consistent; disable HTTP/1.1 downgrade.
+    </div>
+
+    <div class="qa">
+      <strong>Q1.</strong> <span class="q">What is the difference between HTTP and HTTPS?</span><br>
+      <span class="a">HTTP (port 80) sends data in plaintext. HTTPS (port 443) adds TLS encryption, ensuring confidentiality, integrity, and authentication.</span>
+    </div>
+    <div class="qa">
+      <strong>Q2.</strong> <span class="q">What are the parts of a URL?</span><br>
+      <span class="a">scheme://host:port/path?query#fragment — e.g., https://example.com:443/page?id=1#section</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/kBXQZMmiA4s" target="_blank">&#9654; HTTP &amp; HTTPS (Neso Academy)</a>
+    <a class="video-link" href="https://youtu.be/hExRDVZH1YY" target="_blank">&#9654; HTTP Request-Response (PowerCert)</a>
+    <a class="video-link hindi" href="https://youtu.be/kBXQZMmiA4s" target="_blank">&#9654; HTTP in Hindi (Gate Smashers)</a>
+    <a class="video-link hindi" href="https://youtu.be/5fJZ1QCHsNk" target="_blank">&#9654; HTTP vs HTTPS in Hindi (KnowledgeGATE)</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> WWW = interlinked documents via HTTP/HTTPS. HTTP (port 80) is stateless, method-based (GET/POST/PUT/DELETE). HTTPS (port 443) adds TLS encryption. URLs identify resources. Three-tier architecture is most common.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 2 — DNS -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">2</span> DNS — Domain Name System</h2>
+
+    <p><strong>DNS</strong> translates human-readable domain names (e.g., <code>google.com</code>) into machine-readable IP addresses. It uses <strong>port 53</strong> (UDP for queries, TCP for zone transfers). DNS is a <strong>hierarchical, distributed database</strong> — no single server holds all mappings.</p>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/DNS_schema.svg" alt="DNS hierarchy — Root, TLD, Authoritative servers" loading="lazy">
+      <div class="caption">Fig 3: DNS Hierarchy — Root → TLD (.com, .org) → Authoritative Name Servers (Source: Wikimedia Commons)</div>
+    </div>
+
+    <h3>DNS Hierarchy</h3>
+    <ul>
+      <li><strong>Root Servers (13 logical roots):</strong> Top of the hierarchy — know where TLD servers are</li>
+      <li><strong>TLD Servers:</strong> Manage top-level domains (.com, .org, .in, .edu)</li>
+      <li><strong>Authoritative Name Servers:</strong> Hold the actual DNS records for a domain</li>
+      <li><strong>Local/Recursive Resolver:</strong> Your ISP or Google (8.8.8.8) — does the lookup on your behalf</li>
+    </ul>
+
+    <h3>DNS Resolution — Recursive vs Iterative</h3>
+    <table>
+      <tr><th>Type</th><th>Who does the work?</th><th>Analogy</th></tr>
+      <tr><td><strong>Recursive</strong></td><td>Resolver does all queries and returns final answer</td><td>"Find the manager for me and report back"</td></tr>
+      <tr><td><strong>Iterative</strong></td><td>Resolver gets referrals — "ask that server, then that one"</td><td>"Go to floor 1, ask them for floor 2, then floor 3"</td></tr>
+    </table>
+
+    <h3>DNS Record Types</h3>
+    <table>
+      <tr><th>Record</th><th>Meaning</th><th>Example</th></tr>
+      <tr><td><strong>A</strong></td><td>Maps hostname to IPv4 address</td><td>google.com → 142.250.183.78</td></tr>
+      <tr><td><strong>AAAA</strong></td><td>Maps hostname to IPv6 address</td><td>google.com → 2404:6800:4007:80a::200e</td></tr>
+      <tr><td><strong>CNAME</strong></td><td>Alias / canonical name</td><td>www.example.com → example.com</td></tr>
+      <tr><td><strong>MX</strong></td><td>Mail exchange server</td><td>@ → mail.google.com (priority 10)</td></tr>
+      <tr><td><strong>NS</strong></td><td>Name server for the domain</td><td>example.com → ns1.example.com</td></tr>
+      <tr><td><strong>PTR</strong></td><td>Reverse lookup (IP → hostname)</td><td>142.250.183.78 → lhr25s13-in-f14.1e100.net</td></tr>
+      <tr><td><strong>TXT</strong></td><td>Arbitrary text (SPF, DKIM, DMARC)</td><td>v=spf1 include:_spf.google.com ~all</td></tr>
+      <tr><td><strong>SOA</strong></td><td>Start of Authority — admin info</td><td>Primary NS, admin email, serial</td></tr>
+    </table>
+
+    <div class="highlight">
+      <strong>UDP vs TCP for DNS:</strong> DNS <strong>queries</strong> use UDP port 53 (fast, lightweight). If response is &gt; 512 bytes or for <strong>zone transfers</strong> (AXFR/IXFR), TCP port 53 is used (reliable, handles larger data).
+    </div>
+
+    <div class="example">
+      <strong>Everyday example — You type youtube.com:</strong> Browser checks local cache → asks OS resolver → queries ISP's recursive DNS → starts at root server → goes to .com TLD → gets authoritative NS for youtube.com → A record returned → IP address 172.217.167.110. Total time: ~20-50 ms.
+    </div>
+
+    <div class="hack">
+      <strong>Hacker's View — DNS Spoofing / Cache Poisoning:</strong> Attacker injects forged DNS responses into a resolver's cache, redirecting users to malicious sites. <strong>Example:</strong> Poison bank.com's A record to point to attacker's phishing server — user enters credentials thinking it's the real site. <strong>Tools:</strong> ettercap (ARP + DNS spoof), dnsspoof, Bettercap. <strong>Defense:</strong> DNSSEC (digitally signs DNS records), use DoH (DNS over HTTPS) / DoT (DNS over TLS).
+    </div>
+
+    <div class="qa">
+      <strong>Q3.</strong> <span class="q">What is the difference between recursive and iterative DNS query?</span><br>
+      <span class="a">In recursive, the DNS resolver does all the work and returns the final IP. In iterative, the resolver is referred to the next server step by step.</span>
+    </div>
+    <div class="qa">
+      <strong>Q4.</strong> <strong>Q5.</strong> <span class="q">Why does DNS use UDP primarily and TCP occasionally?</span><br>
+      <span class="a">UDP is fast and lightweight for small queries. TCP is used when responses exceed 512 bytes or for zone transfers where reliability is needed.</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/5O4j0VgpouQ" target="_blank">&#9654; DNS Explained (Neso Academy)</a>
+    <a class="video-link" href="https://youtu.be/27r4Bzuj5NQ" target="_blank">&#9654; DNS in Detail (PowerCert)</a>
+    <a class="video-link hindi" href="https://youtu.be/5O4j0VgpouQ" target="_blank">&#9654; DNS in Hindi (Gate Smashers)</a>
+    <a class="video-link hindi" href="https://youtu.be/7_b2K0dsYb0" target="_blank">&#9654; DNS in Hindi (KnowledgeGATE)</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> DNS (port 53) translates domain → IP. Hierarchical: Root → TLD → Authoritative. Record types: A, AAAA, CNAME, MX, NS, PTR, TXT, SOA. UDP for queries, TCP for zone transfers. DNSSEC prevents spoofing.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 3 — DHCP -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">3</span> DHCP — Dynamic Host Configuration Protocol</h2>
+
+    <p><strong>DHCP</strong> automatically assigns IP addresses and network configuration (subnet mask, default gateway, DNS servers) to devices on a network. Ports: <strong>67 (server)</strong>, <strong>68 (client)</strong>. Uses <strong>UDP</strong>. Eliminates manual IP configuration.</p>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/DHCP_session.svg" alt="DHCP DORA process — Discover, Offer, Request, Acknowledge" loading="lazy">
+      <div class="caption">Fig 4: DHCP DORA Process — Four-Step Handshake (Source: Wikimedia Commons)</div>
+    </div>
+
+    <h3>DORA Process (4 Steps)</h3>
+    <table>
+      <tr><th>Step</th><th>Packet</th><th>Sender → Receiver</th><th>Description</th></tr>
+      <tr><td><strong>D</strong></td><td><strong>DHCP Discover</strong></td><td>Client → Broadcast (255.255.255.255)</td><td>"Is there a DHCP server? I need an IP!"</td></tr>
+      <tr><td><strong>O</strong></td><td><strong>DHCP Offer</strong></td><td>Server → Broadcast (or unicast)</td><td>"Here is an IP: 192.168.1.10, lease 24h"</td></tr>
+      <tr><td><strong>R</strong></td><td><strong>DHCP Request</strong></td><td>Client → Broadcast</td><td>"I accept 192.168.1.10"</td></tr>
+      <tr><td><strong>A</strong></td><td><strong>DHCP Acknowledge</strong></td><td>Server → Broadcast (or unicast)</td><td>"Confirmed! Use 192.168.1.10"</td></tr>
+    </table>
+
+    <h3>DHCP Lease &amp; Renewal</h3>
+    <ul>
+      <li>Client gets IP for a <strong>lease period</strong> (e.g., 24 hours)</li>
+      <li>At 50% lease time → client sends unicast DHCP Request to renew</li>
+      <li>At 87.5% → client broadcasts to any DHCP server if renewal fails</li>
+      <li>If lease expires → client must release IP and go through DORA again</li>
+    </ul>
+
+    <div class="example">
+      <strong>Everyday example — You connect to college Wi-Fi:</strong> Phone broadcasts DHCP Discover → College's DHCP server (router/Windows Server) offers 10.0.0.25 → Phone requests it → Server acknowledges. Your phone gets IP, subnet mask 255.255.255.0, gateway 10.0.0.1, DNS 8.8.8.8 — all automatically in under 1 second.
+    </div>
+
+    <div class="hack">
+      <strong>Hacker's View — DHCP Starvation:</strong> Attacker floods the network with DHCP Discover packets using fake MAC addresses (yersinia, dhcpstarv). The DHCP server's IP pool is exhausted — legitimate users get no IP (DoS). <strong>Rogue DHCP Server:</strong> Attacker sets up a fake DHCP server that responds faster than the real one, assigning a malicious gateway for MITM. <strong>Defense:</strong> DHCP snooping on switches (trusted/untrusted ports), port security (limit MACs per port).
+    </div>
+
+    <div class="qa">
+      <strong>Q5.</strong> <span class="q">What does DORA stand for in DHCP?</span><br>
+      <span class="a">Discover, Offer, Request, Acknowledge — the four-step process for IP assignment.</span>
+    </div>
+    <div class="qa">
+      <strong>Q6.</strong> <span class="q">What happens when a DHCP lease expires?</span><br>
+      <span class="a">The client must release the IP and go through DORA again. If no server responds, it uses APIPA (169.254.x.x) on Windows.</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/e9v2NPS1qo4" target="_blank">&#9654; DHCP Explained (Neso Academy)</a>
+    <a class="video-link" href="https://youtu.be/e9v2NPS1qo4" target="_blank">&#9654; DHCP DORA (PowerCert)</a>
+    <a class="video-link hindi" href="https://youtu.be/3R0jPRh7xWg" target="_blank">&#9654; DHCP in Hindi (Gate Smashers)</a>
+    <a class="video-link hindi" href="https://youtu.be/6oV7sKEGiVA" target="_blank">&#9654; DHCP in Hindi (KnowledgeGATE)</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> DHCP (UDP 67/68) auto-assigns IPs via DORA (Discover → Offer → Request → Acknowledge). Uses UDP broadcast. Leases auto-renew. Attacks: DHCP starvation, rogue DHCP server. Defense: DHCP snooping.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 4 — FTP -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">4</span> FTP — File Transfer Protocol</h2>
+
+    <p><strong>FTP</strong> transfers files between client and server over TCP. Uses two connections: <strong>control connection (port 21)</strong> for commands, and <strong>data connection (port 20)</strong> for actual file data. FTP sends credentials and data in <strong>plaintext</strong> (no encryption by default).</p>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/2b/FTP_Active_vs_Passive.svg" alt="FTP Active vs Passive mode comparison" loading="lazy">
+      <div class="caption">Fig 5: FTP Active vs Passive Mode — Data Connection Direction Differs (Source: Wikimedia Commons)</div>
+    </div>
+
+    <h3>Active vs Passive Mode</h3>
+    <table>
+      <tr><th>Feature</th><th>Active Mode</th><th>Passive Mode</th></tr>
+      <tr><td><strong>Data conn setup</strong></td><td>Server connects back to client</td><td>Client connects to server's random port</td></tr>
+      <tr><td><strong>Client firewall</strong></td><td>Problematic — blocks incoming</td><td>Works fine — client initiates both</td></tr>
+      <tr><td><strong>Server command</strong></td><td>PORT command (client tells server its IP:port)</td><td>PASV command (server opens port, tells client)</td></tr>
+      <tr><td><strong>Direction</strong></td><td>Server → Client (data)</td><td>Client → Server (data)</td></tr>
+      <tr><td><strong>Preferred</strong></td><td>Legacy, rarely works today</td><td>Modern default (FileZilla, browsers)</td></tr>
+    </table>
+
+    <h3>Common FTP Commands</h3>
+    <table>
+      <tr><th>Command</th><th>Purpose</th></tr>
+      <tr><td><strong>USER/PASS</strong></td><td>Authentication</td></tr>
+      <tr><td><strong>LIST</strong></td><td>List directory contents</td></tr>
+      <tr><td><strong>RETR</strong></td><td>Download file (RETrieve)</td></tr>
+      <tr><td><strong>STOR</strong></td><td>Upload file (STOre)</td></tr>
+      <tr><td><strong>DELE</strong></td><td>Delete file</td></tr>
+      <tr><td><strong>CWD</strong></td><td>Change working directory</td></tr>
+      <tr><td><strong>PWD</strong></td><td>Print working directory</td></tr>
+      <tr><td><strong>PORT</strong></td><td>Enter active mode</td></tr>
+      <tr><td><strong>PASV</strong></td><td>Enter passive mode</td></tr>
+      <tr><td><strong>QUIT</strong></td><td>Close connection</td></tr>
+    </table>
+
+    <div class="highlight">
+      <strong>HTTP vs FTP:</strong> HTTP (port 80) is for retrieving web pages — stateless, single connection, request-response. FTP (ports 20/21) is for file management — stateful (user stays logged in), separate control+data channels. HTTP is simpler; FTP is more feature-rich for file operations.
+    </div>
+
+    <div class="example">
+      <strong>Everyday example — Uploading files to a web server:</strong> You use FileZilla (FTP client) → Connect to host.example.com port 21 → Enter username/password → Passive mode → Navigate to /public_html → Drag-and-drop index.html (uses STOR command) → File transferred over data channel. Alternatively: <strong>SFTP</strong> (SSH-based) or <strong>FTPS</strong> (FTP + TLS) for encrypted transfers.
+    </div>
+
+    <div class="hack">
+      <strong>Hacker's View — FTP Bounce Attack:</strong> FTP active mode allows the server to connect back to any IP:port specified in the PORT command. An attacker can use a vulnerable FTP server to scan internal networks or send data to arbitrary ports — effectively using the FTP server as a proxy. <strong>Example:</strong> PORT 192.168.1.100:22 → server tries to connect there → attacker learns if SSH is open. <strong>Defense:</strong> Disable PORT command, use passive mode only, restrict FTP server's outbound connections.
+    </div>
+
+    <div class="qa">
+      <strong>Q6.</strong> <span class="q">What is the difference between FTP active and passive mode?</span><br>
+      <span class="a">In active mode, server initiates data connection to client (blocked by NAT/firewall). In passive mode, client initiates both connections — works everywhere.</span>
+    </div>
+    <div class="qa">
+      <strong>Q7.</strong> <span class="q">What ports does FTP use?</span><br>
+      <span class="a">Port 21 (control/commands), Port 20 (data connection in active mode). Both TCP.</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/LXQS5yFQ0qM" target="_blank">&#9654; FTP Explained (Neso Academy)</a>
+    <a class="video-link" href="https://youtu.be/LXQS5yFQ0qM" target="_blank">&#9654; FTP Active vs Passive (PowerCert)</a>
+    <a class="video-link hindi" href="https://youtu.be/7_b2K0dsYb0" target="_blank">&#9654; FTP in Hindi (Gate Smashers)</a>
+    <a class="video-link hindi" href="https://youtu.be/Iq9MOIOoYRM" target="_blank">&#9654; FTP in Hindi (KnowledgeGATE)</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> FTP (TCP 20/21) transfers files. Two modes: active (server connects back — blocked by firewalls) and passive (client connects — modern default). Commands via port 21, data via separate connection. Plaintext — use SFTP/FTPS for security.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 5 — SMTP & EMAIL -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">5</span> SMTP — Simple Mail Transfer Protocol &amp; Email Architecture</h2>
+
+    <p><strong>SMTP</strong> (port 25, TCP) is used to <strong>send</strong> emails from client to server and between mail servers. For <strong>retrieving</strong> emails, <strong>POP3</strong> (port 110) or <strong>IMAP</strong> (port 143) are used. Email is a <strong>store-and-forward</strong> system — messages are stored on servers until retrieved.</p>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/SMTP_transport.svg" alt="SMTP email flow — MUA to MTA to MDA" loading="lazy">
+      <div class="caption">Fig 6: SMTP Email Flow — MUA (client) → MTA (server) → MDA (delivery) → MUA retrieval via POP3/IMAP (Source: Wikimedia Commons)</div>
+    </div>
+
+    <h3>Email Architecture Components</h3>
+    <table>
+      <tr><th>Component</th><th>Full Name</th><th>Role</th></tr>
+      <tr><td><strong>MUA</strong></td><td>Mail User Agent</td><td>Email client (Outlook, Gmail web, Thunderbird)</td></tr>
+      <tr><td><strong>MTA</strong></td><td>Mail Transfer Agent</td><td>Routes emails between servers (Postfix, Sendmail, Exchange)</td></tr>
+      <tr><td><strong>MDA</strong></td><td>Mail Delivery Agent</td><td>Delivers to recipient's mailbox (dovecot, procmail)</td></tr>
+      <tr><td><strong>MSA</strong></td><td>Mail Submission Agent</td><td>Accepts email from MUA (port 587/submission)</td></tr>
+    </table>
+
+    <h3>SMTP Commands</h3>
+    <ul>
+      <li><strong>HELO / EHLO</strong> — Identify client to server</li>
+      <li><strong>MAIL FROM:</strong> — Sender address</li>
+      <li><strong>RCPT TO:</strong> — Recipient address (can be multiple)</li>
+      <li><strong>DATA</strong> — Begin email body (headers + content)</li>
+      <li><strong>QUIT</strong> — End session</li>
+    </ul>
+
+    <h3>MIME — Multipurpose Internet Mail Extensions</h3>
+    <p>SMTP originally only supported 7-bit ASCII text. <strong>MIME</strong> extends SMTP to support: attachments (images, PDFs), non-ASCII text, multi-part messages. It encodes binary data as Base64 or quoted-printable and adds headers like <code>Content-Type: multipart/mixed</code>.</p>
+
+    <h3>POP3 vs IMAP</h3>
+    <table>
+      <tr><th>Feature</th><th>POP3 (Port 110)</th><th>IMAP (Port 143)</th></tr>
+      <tr><td><strong>Storage</strong></td><td>Downloads &amp; deletes from server (by default)</td><td>Keeps emails on server</td></tr>
+      <tr><td><strong>Access</strong></td><td>Single device only</td><td>Multiple devices — syncs state</td></tr>
+      <tr><td><strong>Offline</strong></td><td>Full offline access</td><td>Partial (headers only if configured)</td></tr>
+      <tr><td><strong>Server space</strong></td><td>Minimal — emails deleted after download</td><td>Requires server storage</td></tr>
+      <tr><td><strong>Folders</strong></td><td>Local only</td><td>Server-side folders synced</td></tr>
+      <tr><td><strong>Use case</strong></td><td>Legacy, single-PC</td><td>Modern (Gmail, Outlook, mobile)</td></tr>
+    </table>
+
+    <div class="example">
+      <strong>Everyday example — Sending an email:</strong> You compose in Gmail (MUA) → Click Send → MSA (smtp.gmail.com port 587) → MTA routes to recipient's domain via MX lookup → Recipient's MTA receives → MDA puts in mailbox → Friend checks phone using IMAP (keeps email on server) → Reads it. <strong>Protocols used: SMTP (send), DNS MX lookup, IMAP (retrieve).</strong>
+    </div>
+
+    <div class="hack">
+      <strong>Hacker's View — SMTP Relay / Spam:</strong> An open SMTP relay (misconfigured mail server) allows anyone to send emails through it. Spammers abuse this to send millions of spam emails, making the relay server's IP get blacklisted. <strong>Tools:</strong> telnet to port 25, manually craft HELO/MAIL FROM/RCPT TO/DATA. <strong>Defense:</strong> Close open relay, require authentication (port 587), use SPF/DKIM/DMARC. <strong>Email spoofing:</strong> Attacker sends email with forged MAIL FROM (sender looks like bank@yourbank.com) — SPF check verifies if sending server is authorized.
+    </div>
+
+    <div class="qa">
+      <strong>Q8.</strong> <span class="q">What is the difference between POP3 and IMAP?</span><br>
+      <span class="a">POP3 downloads and removes from server (single device). IMAP keeps emails on server (accessible from multiple devices with sync).</span>
+    </div>
+    <div class="qa">
+      <strong>Q9.</strong> <span class="q">What is MIME and why is it needed?</span><br>
+      <span class="a">MIME extends SMTP to support attachments, non-ASCII text, and multi-part messages. Without it, emails could only contain plain 7-bit ASCII text.</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/CDD9FIHxTSM" target="_blank">&#9654; SMTP Explained (Neso Academy)</a>
+    <a class="video-link" href="https://youtu.be/PJo5h5ZXwI4" target="_blank">&#9654; SMTP POP3 IMAP (PowerCert)</a>
+    <a class="video-link hindi" href="https://youtu.be/7_b2K0dsYb0" target="_blank">&#9654; SMTP in Hindi (Gate Smashers)</a>
+    <a class="video-link hindi" href="https://youtu.be/Iq9MOIOoYRM" target="_blank">&#9654; POP3 vs IMAP in Hindi (KnowledgeGATE)</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> SMTP (TCP 25/587) sends emails. POP3 (TCP 110) downloads. IMAP (TCP 143) syncs across devices. MIME adds attachments. Components: MUA → MSA → MTA → MDA. Defenses: SPF, DKIM, DMARC against spoofing.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 6 — TELNET -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">6</span> Telnet — Remote Login Protocol</h2>
+
+    <p><strong>Telnet</strong> provides bidirectional, interactive text-oriented communication using a virtual terminal connection. It uses <strong>port 23 (TCP)</strong>. Telnet allows remote login to a server but sends <strong>everything in plaintext</strong> — including usernames and passwords. It is largely replaced by <strong>SSH</strong> (port 22) which provides encryption.</p>
+
+    <h3>NVT — Network Virtual Terminal</h3>
+    <p>Telnet uses the concept of <strong>NVT</strong> — a standard, intermediate representation of a terminal. Both client and server map their local terminal characteristics to NVT, enabling heterogeneous systems to communicate. NVT uses <strong>ASCII characters</strong> with special command sequences (IAC — Interpret As Command, prefix byte 255).</p>
+
+    <table>
+      <tr><th>NVT Command</th><th>Code</th><th>Purpose</th></tr>
+      <tr><td><strong>IAC</strong></td><td>255</td><td>Interpret As Command — escape prefix</td></tr>
+      <tr><td><strong>WILL/WONT</strong></td><td>251/252</td><td>Offer to enable/disable option</td></tr>
+      <tr><td><strong>DO/DONT</strong></td><td>253/254</td><td>Request to enable/disable option</td></tr>
+      <tr><td><strong>ECHO</strong></td><td>Option 1</td><td>Toggle local echo</td></tr>
+      <tr><td><strong>Suppress Go-Ahead</strong></td><td>Option 3</td><td>Enable half-duplex mode</td></tr>
+    </table>
+
+    <h3>Telnet vs SSH</h3>
+    <table>
+      <tr><th>Feature</th><th>Telnet (Port 23)</th><th>SSH (Port 22)</th></tr>
+      <tr><td><strong>Encryption</strong></td><td>None — plaintext</td><td>Strong encryption</td></tr>
+      <tr><td><strong>Authentication</strong></td><td>Plaintext password</td><td>Password + public key</td></tr>
+      <tr><td><strong>Port</strong></td><td>23 TCP</td><td>22 TCP</td></tr>
+      <tr><td><strong>Use today</strong></td><td>Legacy/debugging only</td><td>Industry standard</td></tr>
+    </table>
+
+    <div class="example">
+      <strong>Everyday use (debugging):</strong> Network engineers still use Telnet to test if a port is open: <code>telnet smtp.gmail.com 25</code> → If it connects, the SMTP server is reachable. But for <strong>actual remote login</strong>, everyone uses SSH: <code>ssh user@server</code> — encrypts all traffic.
+    </div>
+
+    <div class="hack">
+      <strong>Hacker's View — Telnet Sniffing:</strong> Since Telnet sends everything in plaintext, an attacker on the same network (or with ARP spoofing) can <strong>sniff</strong> the entire session — including login credentials. <strong>Tool:</strong> Wireshark filter <code>telnet</code> or <code>tcp.port==23</code> — shows everything in clear text, including password lines. <strong>Defense:</strong> NEVER use Telnet over untrusted networks; always use SSH. If you must use Telnet locally, use SSH tunneling: <code>ssh -L 2323:target:23 jump-server</code>.
+    </div>
+
+    <div class="qa">
+      <strong>Q10.</strong> <span class="q">What is NVT in Telnet?</span><br>
+      <span class="a">Network Virtual Terminal — a standard terminal representation that allows heterogeneous systems to communicate via Telnet by mapping local terminal features to a common format.</span>
+    </div>
+    <div class="qa">
+      <strong>Q11.</strong> <span class="q">Why is Telnet considered insecure?</span><br>
+      <span class="a">Telnet sends all data — including usernames and passwords — in plaintext over the network, making it trivially sniffable.</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/n4YixKzNh2E" target="_blank">&#9654; Telnet Explained (Neso Academy)</a>
+    <a class="video-link" href="https://youtu.be/n4YixKzNh2E" target="_blank">&#9654; Telnet vs SSH (PowerCert)</a>
+    <a class="video-link hindi" href="https://youtu.be/7_b2K0dsYb0" target="_blank">&#9654; Telnet in Hindi (Gate Smashers)</a>
+    <a class="video-link hindi" href="https://youtu.be/mv_rxOTyA7E" target="_blank">&#9654; Telnet vs SSH in Hindi</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> Telnet (TCP 23) provides remote terminal access via NVT. No encryption — plaintext credentials. Replaced by SSH (TCP 22) which encrypts everything. Telnet is only used today for debugging connectivity to specific ports.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 7 — SNMP -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">7</span> SNMP — Simple Network Management Protocol</h2>
+
+    <p><strong>SNMP</strong> is used to <strong>monitor and manage</strong> network devices (routers, switches, servers, printers). It uses <strong>UDP ports 161 (queries) and 162 (traps)</strong>. SNMP follows a <strong>manager-agent</strong> model and organizes device information in a <strong>MIB (Management Information Base)</strong>.</p>
+
+    <div class="diagram">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a8/SNMP_architecture.svg" alt="SNMP architecture — Manager, Agent, MIB" loading="lazy">
+      <div class="caption">Fig 7: SNMP Architecture — Manager ↔ Agent via SNMP Protocol, MIB stores variables (Source: Wikimedia Commons)</div>
+    </div>
+
+    <h3>Manager-Agent Model</h3>
+    <table>
+      <tr><th>Component</th><th>Role</th></tr>
+      <tr><td><strong>SNMP Manager</strong></td><td>Central system (NMS — Network Management Station) that queries agents. Examples: SolarWinds, PRTG, Nagios, Zabbix.</td></tr>
+      <tr><td><strong>SNMP Agent</strong></td><td>Software running on managed devices (router, switch). Collects and stores device info in MIB.</td></tr>
+      <tr><td><strong>MIB</strong></td><td>Virtual database — hierarchical tree structure (OID-based). Each variable has a unique Object Identifier (OID), e.g., 1.3.6.1.2.1.1.5.0 = sysName.</td></tr>
+    </table>
+
+    <h3>SNMP Operations</h3>
+    <table>
+      <tr><th>Command</th><th>Direction</th><th>Purpose</th></tr>
+      <tr><td><strong>GET</strong></td><td>Manager → Agent</td><td>Read a specific variable value</td></tr>
+      <tr><td><strong>GETNEXT</strong></td><td>Manager → Agent</td><td>Traverse MIB tree (read next variable)</td></tr>
+      <tr><td><strong>GETBULK</strong></td><td>Manager → Agent</td><td>Read large blocks of data (SNMPv2+)</td></tr>
+      <tr><td><strong>SET</strong></td><td>Manager → Agent</td><td>Write/configure a variable</td></tr>
+      <tr><td><strong>TRAP</strong></td><td>Agent → Manager</td><td>Unsolicited alert (e.g., interface down, high CPU)</td></tr>
+      <tr><td><strong>INFORM</strong></td><td>Agent → Manager</td><td>Confirmed trap (acknowledgment required)</td></tr>
+    </table>
+
+    <h3>SNMP Versions</h3>
+    <table>
+      <tr><th>Version</th><th>Security</th><th>Notes</th></tr>
+      <tr><td><strong>SNMPv1</strong></td><td>Community strings in plaintext</td><td>Legacy, never use</td></tr>
+      <tr><td><strong>SNMPv2c</strong></td><td>Community strings in plaintext, GETBULK added</td><td>Widely deployed, still insecure</td></tr>
+      <tr><td><strong>SNMPv3</strong></td><td>Encryption + authentication (USM)</td><td>Secure — must use today</td></tr>
+    </table>
+
+    <div class="example">
+      <strong>Everyday use — Network monitoring:</strong> IT admin uses Zabbix (Manager) → Queries core switch every 5 minutes via SNMP GET → Switch's Agent returns interface stats (bandwidth, errors, uptime) from MIB → If interface goes down, Agent sends TRAP to Manager → Admin gets alert. OID example: 1.3.6.1.2.1.2.2.1.10 = ifInOctets (bytes received on interface).
+    </div>
+
+    <div class="hack">
+      <strong>Hacker's View — SNMP Community String Attacks:</strong> Many devices ship with default community strings <strong>"public"</strong> (read-only) and <strong>"private"</strong> (read-write). An attacker can scan for SNMP (port 161) using <strong>onesixtyone</strong> or <strong>snmpwalk</strong> with common community strings. With read-write access, they can change device configs, create backdoors, or exfiltrate MIB data (network topology, routing tables, passwords). <strong>Defense:</strong> Change defaults, use SNMPv3 with encryption, restrict SNMP to management VLAN only, use ACLs.
+    </div>
+
+    <div class="qa">
+      <strong>Q12.</strong> <span class="q">What is a MIB in SNMP?</span><br>
+      <span class="a">Management Information Base — a hierarchical virtual database that stores device parameters as variables, each identified by a unique OID (Object Identifier).</span>
+    </div>
+    <div class="qa">
+      <strong>Q13.</strong> <span class="q">What is the difference between SNMP GET and TRAP?</span><br>
+      <span class="a">GET is a poll (manager requests data from agent). TRAP is a push (agent sends unsolicited alert to manager without being asked).</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/o3OwOPgZBzs" target="_blank">&#9654; SNMP Explained (Neso Academy)</a>
+    <a class="video-link" href="https://youtu.be/o3OwOPgZBzs" target="_blank">&#9654; SNMP in Detail (PowerCert)</a>
+    <a class="video-link hindi" href="https://youtu.be/7_b2K0dsYb0" target="_blank">&#9654; SNMP in Hindi (Gate Smashers)</a>
+    <a class="video-link hindi" href="https://youtu.be/mv_rxOTyA7E" target="_blank">&#9654; SNMP in Hindi (KnowledgeGATE)</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> SNMP (UDP 161/162) manages network devices via Manager-Agent model. MIB (OID tree) stores device info. Operations: GET, SET, GETNEXT, TRAP. Versions: v1/v2c (insecure — plaintext community strings), v3 (secure with encryption). Default "public"/"private" community strings are a major security risk.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TOPIC 8 — EMERGING TRENDS (Self Study) -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">8</span> Emerging Trends in Networking (Self Study)</h2>
+
+    <p>The networking landscape is evolving rapidly. Here is a quick overview of <strong>five transformative trends</strong> that are shaping the future of computer networks:</p>
+
+    <h3>SDN — Software-Defined Networking</h3>
+    <p>Decouples the <strong>control plane</strong> (decision-making) from the <strong>data plane</strong> (packet forwarding). A central <strong>SDN controller</strong> (e.g., OpenDaylight, ONOS) manages switches via protocols like <strong>OpenFlow</strong>. Benefits: centralized management, programmability, easier policy enforcement.</p>
+
+    <h3>NFV — Network Function Virtualization</h3>
+    <p>Replaces dedicated hardware appliances (firewalls, load balancers, routers) with <strong>virtualized software</strong> running on standard servers. Example: A virtual firewall (pfSense, OPNsense) running on VMware instead of a physical Cisco ASA. Saves cost and enables rapid scaling.</p>
+
+    <h3>IoT — Internet of Things</h3>
+    <p>Billions of connected devices (sensors, smart home, wearables) communicating over IP networks. Uses lightweight protocols: <strong>MQTT</strong> (pub/sub, port 1883), <strong>CoAP</strong> (UDP-based RESTful, port 5683), <strong>LoRaWAN</strong> (long-range, low-power). Challenges: security, scale, interoperability.</p>
+
+    <h3>5G — Fifth Generation Cellular</h3>
+    <p>Offers: <strong>eMBB</strong> (enhanced Mobile Broadband — up to 20 Gbps), <strong>uRLLC</strong> (ultra-Reliable Low-Latency — &lt;1 ms), <strong>mMTC</strong> (massive Machine-Type — 1M devices/km&sup2;). Uses <strong>network slicing</strong> — virtual dedicated networks for different services (e.g., one slice for autonomous cars, another for video streaming).</p>
+
+    <h3>Edge Computing</h3>
+    <p>Processes data <strong>closer to the source</strong> (edge devices) instead of sending everything to the cloud. Reduces latency, saves bandwidth, improves privacy. Example: A self-driving car processes sensor data locally rather than waiting for cloud response. Used with <strong>CDN</strong> (Content Delivery Networks), <strong>Fog Computing</strong>.</p>
+
+    <table>
+      <tr><th>Trend</th><th>Key Idea</th><th>Benefit</th><th>Real Example</th></tr>
+      <tr><td><strong>SDN</strong></td><td>Separate control &amp; data planes</td><td>Centralized, programmable network</td><td>Google B4 WAN</td></tr>
+      <tr><td><strong>NFV</strong></td><td>Virtualize network functions</td><td>Cheaper, scalable, no proprietary HW</td><td>Virtual CPE in ISPs</td></tr>
+      <tr><td><strong>IoT</strong></td><td>Billion connected smart devices</td><td>Automation, data collection</td><td>Smart home, industrial sensors</td></tr>
+      <tr><td><strong>5G</strong></td><td>Ultra-fast, low-latency cellular</td><td>Network slicing, &lt;1 ms latency</td><td>Autonomous driving, AR/VR</td></tr>
+      <tr><td><strong>Edge</strong></td><td>Compute near data source</td><td>Low latency, privacy</td><td>Cloudflare Workers, AWS Wavelength</td></tr>
+    </table>
+
+    <div class="example">
+      <strong>Convergence example — Smart factory:</strong> IoT sensors collect machine data → Edge gateway processes locally (low latency) → 5G network slice provides dedicated bandwidth → SDN controller dynamically routes priority data → NFV firewall runs as virtual instance. All five trends working together.
+    </div>
+
+    <div class="qa">
+      <strong>Q14.</strong> <span class="q">What is the difference between SDN and NFV?</span><br>
+      <span class="a">SDN separates control and data planes for programmable networking. NFV virtualizes network functions (firewall, router) to run on standard servers. SDN = network architecture, NFV = function virtualization. They are complementary.</span>
+    </div>
+    <div class="qa">
+      <strong>Q15.</strong> <span class="q">How does edge computing differ from cloud computing?</span><br>
+      <span class="a">Cloud computing centralizes processing in remote data centers. Edge computing processes data locally (near the device), reducing latency and bandwidth usage. Edge complements cloud — e.g., edge filters data, cloud does deep analytics.</span>
+    </div>
+
+    <a class="video-link" href="https://youtu.be/5BpNjkjhIas" target="_blank">&#9654; SDN Explained</a>
+    <a class="video-link" href="https://youtu.be/5BpNjkjhIas" target="_blank">&#9654; NFV vs SDN</a>
+    <a class="video-link hindi" href="https://youtu.be/4D55Cmj2t-A" target="_blank">&#9654; IoT in Hindi (Gate Smashers)</a>
+    <a class="video-link" href="https://youtu.be/4D55Cmj2t-A" target="_blank">&#9654; 5G Networks Overview</a>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> SDN (programmable networks), NFV (virtual functions), IoT (smart devices), 5G (ultra-fast cellular), Edge (local processing). These trends converge to create intelligent, low-latency, scalable networks for the future.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PROTOCOL PORT REFERENCE TABLE -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">&#9879;</span> Protocol Port Reference Table</h2>
+
+    <p>A quick reference for all application-layer protocols covered in this unit:</p>
+
+    <table>
+      <tr><th>Protocol</th><th>Port(s)</th><th>Transport</th><th>Primary Use</th><th>Security</th></tr>
+      <tr><td><strong>HTTP</strong></td><td>80</td><td>TCP</td><td>Web page transfer (unencrypted)</td><td>None — plaintext</td></tr>
+      <tr><td><strong>HTTPS</strong></td><td>443</td><td>TCP</td><td>Secure web page transfer (TLS)</td><td>Encrypted</td></tr>
+      <tr><td><strong>DNS</strong></td><td>53</td><td>UDP / TCP</td><td>Domain name resolution</td><td>DNSSEC optional</td></tr>
+      <tr><td><strong>DHCP</strong></td><td>67, 68</td><td>UDP</td><td>Automatic IP configuration</td><td>None (DHCP snooping)</td></tr>
+      <tr><td><strong>FTP</strong></td><td>20, 21</td><td>TCP</td><td>File transfer</td><td>Plaintext (use FTPS/SFTP)</td></tr>
+      <tr><td><strong>SMTP</strong></td><td>25, 587</td><td>TCP</td><td>Email sending / submission</td><td>STARTTLS optional</td></tr>
+      <tr><td><strong>POP3</strong></td><td>110</td><td>TCP</td><td>Email retrieval (download &amp; delete)</td><td>STLS optional</td></tr>
+      <tr><td><strong>IMAP</strong></td><td>143</td><td>TCP</td><td>Email retrieval (keep on server)</td><td>STARTTLS optional</td></tr>
+      <tr><td><strong>Telnet</strong></td><td>23</td><td>TCP</td><td>Remote terminal (legacy)</td><td>None — plaintext</td></tr>
+      <tr><td><strong>SSH</strong></td><td>22</td><td>TCP</td><td>Secure remote shell</td><td>Encrypted (replaces Telnet)</td></tr>
+      <tr><td><strong>SNMP</strong></td><td>161, 162</td><td>UDP</td><td>Network management &amp; monitoring</td><td>v1/v2c plaintext, v3 encrypted</td></tr>
+    </table>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- APPLICATIONS SECTION -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">&#9881;</span> Real-World Applications of Each Protocol</h2>
+
+    <table>
+      <tr><th>Protocol</th><th>Where You Use It Daily</th></tr>
+      <tr><td><strong>HTTP/HTTPS</strong></td><td>Every website you visit — Google, YouTube, Amazon, Wikipedia. The backbone of the web.</td></tr>
+      <tr><td><strong>DNS</strong></td><td>Every time you type a domain name — DNS resolves it to an IP in milliseconds. Your ISP or Google (8.8.8.8) runs DNS resolvers.</td></tr>
+      <tr><td><strong>DHCP</strong></td><td>When you join Wi-Fi at home, college, or coffee shop — your device gets an IP automatically. Also used by routers to assign LAN IPs.</td></tr>
+      <tr><td><strong>FTP</strong></td><td>Web developers uploading files to hosting servers (FileZilla). Firmware updates on network devices. Downloading files from public FTP mirrors (e.g., Debian/Ubuntu repos).</td></tr>
+      <tr><td><strong>SMTP</strong></td><td>Sending emails via Gmail, Outlook, Yahoo. Internal mail servers in companies (Postfix, Exchange). Transactional emails (password resets, order confirmations).</td></tr>
+      <tr><td><strong>POP3/IMAP</strong></td><td>Reading emails on your phone (IMAP — keeps emails on server). POP3 is used in legacy/offline email setups.</td></tr>
+      <tr><td><strong>Telnet</strong></td><td>Rarely used directly — but network engineers test port connectivity: <code>telnet smtp.gmail.com 25</code>. Some legacy industrial equipment still uses it.</td></tr>
+      <tr><td><strong>SNMP</strong></td><td>Enterprise network monitoring (SolarWinds, PRTG, Nagios, Zabbix). ISPs monitor customer CPE devices. Data center environmental monitoring (temp, humidity via SNMP).</td></tr>
+    </table>
+
+    <div class="highlight">
+      <strong>Real daily flow — You check Gmail:</strong> Your phone uses <strong>DNS</strong> to resolve gmail.com → <strong>HTTPS</strong> (TLS) loads the web interface → <strong>SMTP</strong> sends outgoing emails → <strong>IMAP</strong> fetches incoming emails. Four application-layer protocols in one action.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TRICKS TO REMEMBER -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">&#129504;</span> Tricks to Remember Port Numbers</h2>
+
+    <div class="trick-box">
+      <strong>Mnemonic Chunking — Group by Pattern:</strong>
+      <ul>
+        <li><strong>Web:</strong> HTTP = <strong>80</strong> (think "8-0" as in "H8-0" = HTTP !), HTTPS = <strong>443</strong> (4-4-3 = safe like a 4-sided lock)</li>
+        <li><strong>Email:</strong> SMTP = <strong>25</strong> (Christmas — sending gifts/emails), POP3 = <strong>110</strong> (emergency — 1-1-0, download and run), IMAP = <strong>143</strong> (I-MAP = 1-4-3 letters)</li>
+        <li><strong>File:</strong> FTP control = <strong>21</strong> (21 = age to get a file?), FTP data = <strong>20</strong> (data double-o)</li>
+        <li><strong>Remote:</strong> Telnet = <strong>23</strong> (T = 20th letter + 3), SSH = <strong>22</strong> (secure = double secure = 2-2)</li>
+        <li><strong>Management:</strong> DNS = <strong>53</strong> (5-3 = "DNS" backwards is "SND" — sounds like 53?), DHCP = <strong>67/68</strong> (67 = server receives offers, 68 = client requests), SNMP = <strong>161/162</strong> (1-6-1 = GET, 1-6-2 = TRAP — trap has 2 letters more)</li>
+      </ul>
+    </div>
+
+    <div class="trick-box">
+      <strong>Number Line (Ports in ascending order):</strong>
+      <br><code>20(FTP-data) → 21(FTP-ctrl) → 22(SSH) → 23(Telnet) → 25(SMTP) → 53(DNS) → 67/68(DHCP) → 80(HTTP) → 110(POP3) → 143(IMAP) → 161/162(SNMP) → 443(HTTPS)</code>
+    </div>
+
+    <div class="trick-box">
+      <strong>UDP vs TCP by Protocol:</strong>
+      <ul>
+        <li><strong>TCP only:</strong> HTTP, HTTPS, FTP, SMTP, POP3, IMAP, Telnet, SSH</li>
+        <li><strong>UDP only:</strong> DHCP, SNMP</li>
+        <li><strong>Both:</strong> DNS (UDP for queries, TCP for zone transfer)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 10 ADVANCED QUESTIONS -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">&#9889;</span> Advanced Questions (A1 — A10)</h2>
+
+    <div class="qa">
+      <strong>A1.</strong> <span class="q">"How does DNS use UDP vs TCP, and when does it switch?"</span><br>
+      <span class="a">DNS uses <strong>UDP port 53</strong> for standard queries (fast, lightweight — 512 bytes max). If the response exceeds 512 bytes (e.g., DNSSEC records, many A records), the server truncates (TC flag set) and the client retries over <strong>TCP port 53</strong>. Zone transfers (AXFR/IXFR) always use TCP for reliability.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A2.</strong> <span class="q">"What is the difference between recursive and iterative DNS query?"</span><br>
+      <span class="a"><strong>Recursive:</strong> The resolver does all work — queries root → TLD → authoritative and returns final answer to client. <strong>Iterative:</strong> The resolver gets referrals — root tells it "ask .com TLD", .com tells "ask ns1.example.com", resolver goes there for the answer. Recursive is common for end users; iterative between servers.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A3.</strong> <span class="q">"How does HTTPS ensure secure communication? Explain the TLS handshake steps."</span><br>
+      <span class="a">HTTPS = HTTP + TLS. <strong>TLS Handshake:</strong> 1) ClientHello (supported ciphers, TLS version) 2) ServerHello (chosen cipher + certificate) 3) Client verifies certificate against CA 4) Key Exchange (Diffie-Hellman or RSA) to create session key 5) Both sides send "Finished" (encrypted). After handshake, all data is encrypted with the <strong>session key</strong> using symmetric encryption (AES). Provides confidentiality, integrity (MAC), and authentication (certificate).</span>
+    </div>
+
+    <div class="qa">
+      <strong>A4.</strong> <span class="q">"Can DHCP work across routers? How is it made to work across subnets?"</span><br>
+      <span class="a">By default, DHCP uses <strong>broadcasts</strong> which don't cross routers. To work across subnets, routers use <strong>DHCP Relay Agent</strong> (ip helper-address on Cisco). The relay intercepts DHCP Discover broadcasts, unicasts them to the DHCP server on another subnet, and forwards the response back. This allows one DHCP server to serve multiple subnets.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A5.</strong> <span class="q">"In FTP, what happens when a client behind NAT uses active mode?"</span><br>
+      <span class="a">The client sends a PORT command with its private IP (e.g., 192.168.1.5:5000). The server tries to connect to 192.168.1.5:5000 — which is unreachable because the NAT router doesn't forward incoming connections. <strong>Solution:</strong> Passive mode (PASV) — the client connects to the server's data port instead. Or use FTP with NAT-aware routers/special FTP ALG (Application Layer Gateway).</span>
+    </div>
+
+    <div class="qa">
+      <strong>A6.</strong> <span class="q">"Explain how an open SMTP relay works and why it is abused by spammers."</span><br>
+      <span class="a">An <strong>open relay</strong> is an SMTP server that accepts and forwards emails from <strong>anyone</strong> without authentication. Spammers connect to port 25, issue HELO/MAIL FROM/RCPT TO/DATA — the relay delivers the spam to the target's inbox. The relay's IP gets blacklisted, causing legitimate email from that domain to be rejected. <strong>Prevention:</strong> Disable relaying (only accept mail for your domain), require authentication (port 587), implement SPF/DKIM/DMARC.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A7.</strong> <span class="q">"How could an attacker exploit SNMP to map an entire corporate network?"</span><br>
+      <span class="a">Using default community string "public" (read-only), attacker runs <code>snmpwalk -v2c -c public 10.0.0.1</code>. The MIB tree reveals: <strong>sysDescr</strong> (device model/OS), <strong>ipRouteTable</strong> (routing table — entire network topology), <strong>ipNetToMediaTable</strong> (ARP cache — IPs and MACs), <strong>ifTable</strong> (interfaces and IPs). With this data, attacker maps every device, OS version, and connection. <strong>Defense:</strong> SNMPv3, change community strings, ACLs restricting SNMP to management IPs only.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A8.</strong> <span class="q">"What is DNS poisoning and how does it differ from DNS spoofing?"</span><br>
+      <span class="a"><strong>DNS spoofing</strong> is real-time forgery — attacker intercepts a query and sends a fake response before the real one arrives (ARP spoofing + dnsspoof). <strong>DNS poisoning (cache poisoning)</strong> is injecting forged records into a DNS resolver's cache — the fake record stays there until TTL expires, poisoning responses for ALL users of that resolver. <strong>Example:</strong> Kaminsky attack (2008) allowed poisoning an entire domain. <strong>Defense:</strong> DNSSEC, randomized source ports, short TTLs.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A9.</strong> <span class="q">"How do SPF, DKIM, and DMARC work together to prevent email spoofing?"</span><br>
+      <span class="a"><strong>SPF</strong> (TXT record) lists authorized sending IPs for a domain — receiver checks if sender IP is in the list. <strong>DKIM</strong> adds a <strong>digital signature</strong> to email headers — receiver verifies it using the sender's public key in DNS. <strong>DMARC</strong> tells receivers what to do if SPF/DKIM fail (quarantine/reject) and where to send reports. Together they prevent attackers from sending fake emails that appear to be from your domain.</span>
+    </div>
+
+    <div class="qa">
+      <strong>A10.</strong> <span class="q">"Compare POP3 and IMAP in terms of protocol state model, server storage requirements, and use cases."</span><br>
+      <span class="a"><strong>POP3</strong> is a <strong>download-and-delete</strong> model — emails are transferred to client and typically removed from server. State: stateless (server doesn't track read/unread). Minimal server storage. Use case: single device, offline access, limited mailbox space. <strong>IMAP</strong> is a <strong>server-based</strong> model — emails stay on server, client caches. Stateful — server tracks read/replied/deleted/folders across devices. Requires server storage. Use case: multiple devices (phone + laptop + desktop), modern email (Gmail, Outlook). IMAP is preferred today.</span>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- FINAL QUICK RECAP -->
+  <!-- ============================================================ -->
+  <div class="section" style="background: linear-gradient(135deg, #0f172a, #1e1b4b); border-color: #4338ca;">
+    <h2><span class="num">&#9733;</span> Unit 6 — Complete Quick Recap</h2>
+
+    <table>
+      <tr><th>#</th><th>Protocol</th><th>Port(s)</th><th>Transport</th><th>Key Idea</th></tr>
+      <tr><td>1</td><td><strong>HTTP/HTTPS</strong></td><td>80 / 443</td><td>TCP</td><td>Web communication — HTTP plaintext, HTTPS encrypted (TLS)</td></tr>
+      <tr><td>2</td><td><strong>DNS</strong></td><td>53</td><td>UDP/TCP</td><td>Domain → IP translation. Hierarchical: Root → TLD → Authoritative</td></tr>
+      <tr><td>3</td><td><strong>DHCP</strong></td><td>67, 68</td><td>UDP</td><td>Auto-IP assignment via DORA. Lease-based. Attacks: starvation, rogue server</td></tr>
+      <tr><td>4</td><td><strong>FTP</strong></td><td>20, 21</td><td>TCP</td><td>File transfer. Active (server connects back) vs Passive (client connects). Plaintext</td></tr>
+      <tr><td>5</td><td><strong>SMTP</strong></td><td>25, 587</td><td>TCP</td><td>Email sending. MIME for attachments. POP3 (download) vs IMAP (sync)</td></tr>
+      <tr><td>6</td><td><strong>Telnet</strong></td><td>23</td><td>TCP</td><td>Remote terminal via NVT. No encryption — replaced by SSH (22)</td></tr>
+      <tr><td>7</td><td><strong>SNMP</strong></td><td>161, 162</td><td>UDP</td><td>Network mgmt. Manager-Agent-MIB. v1/v2c insecure, v3 secure</td></tr>
+      <tr><td>8</td><td><strong>Emerging Trends</strong></td><td>—</td><td>—</td><td>SDN, NFV, IoT, 5G, Edge Computing — the future of networking</td></tr>
+    </table>
+
+    <div class="highlight" style="margin-top:16px;">
+      <strong>Real flow — You open a webpage (all layers):</strong> DNS resolves domain (port 53 UDP) → TCP handshake (port 443) → TLS handshake → HTTP GET request → Server responds with HTML. <strong>Four protocols in sequence: DNS → TCP → TLS → HTTP.</strong> The application layer makes the Internet usable.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PROTOCOL COMPARISON SUMMARY -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <h2><span class="num">&#8644;</span> Protocol Comparisons — Quick Reference</h2>
+
+    <table>
+      <tr><th>Comparison</th><th>Protocol A</th><th>Protocol B</th><th>Key Difference</th></tr>
+      <tr><td><strong>HTTP vs FTP</strong></td><td>HTTP (80) — stateless, one connection</td><td>FTP (20/21) — stateful, control+data channels</td><td>HTTP is web retrieval; FTP is file management</td></tr>
+      <tr><td><strong>TCP vs UDP</strong></td><td>TCP — reliable, ordered, connection-oriented</td><td>UDP — unreliable, unordered, connectionless</td><td>TCP for accuracy (web, email); UDP for speed (DNS, DHCP, SNMP)</td></tr>
+      <tr><td><strong>POP3 vs IMAP</strong></td><td>POP3 (110) — download &amp; delete from server</td><td>IMAP (143) — keep on server, sync across devices</td><td>IMAP is modern multi-device; POP3 is legacy single-device</td></tr>
+      <tr><td><strong>Telnet vs SSH</strong></td><td>Telnet (23) — plaintext, no encryption</td><td>SSH (22) — encrypted, public-key auth</td><td>SSH replaced Telnet for security</td></tr>
+      <tr><td><strong>SMTP vs IMAP</strong></td><td>SMTP (25/587) — send emails</td><td>IMAP (143) — retrieve emails</td><td>SMTP pushes out; IMAP pulls in</td></tr>
+    </table>
+  </div>
+
+  <div style="text-align:center; padding:20px; color:#475569; font-size:13px;">
+    End of Unit 6 — Application Layer | IT3501 Computer Networks | B.Tech IT Semester 5
+  </div>
+</div>
+
+</body>
+</html>

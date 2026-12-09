@@ -1,0 +1,2309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CN Predicted Question Paper — IT3501</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #e2e8f0; line-height: 1.7; min-height: 100vh;
+  }
+  .container { max-width: 1000px; margin: 0 auto; padding: 40px 24px 80px; }
+  .header {
+    text-align: center; padding: 48px 0 32px;
+    border-bottom: 1px solid #334155; margin-bottom: 40px;
+  }
+  .header h1 {
+    font-size: 32px; font-weight: 800;
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .header p { color: #94a3b8; margin-top: 8px; }
+  .header .badge {
+    display: inline-block; background: #1e40af; color: #93c5fd;
+    padding: 4px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-top: 12px;
+  }
+  .section {
+    background: #1e293b; border: 1px solid #334155;
+    border-radius: 16px; padding: 32px; margin-bottom: 28px;
+    transition: box-shadow 0.2s;
+  }
+  .section:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+  .section h2 {
+    font-size: 22px; font-weight: 700; color: #60a5fa;
+    margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+  }
+  .section h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; background: #1e40af; border-radius: 8px;
+    font-size: 14px; color: #fff; flex-shrink: 0;
+  }
+  .section h3 { font-size: 17px; font-weight: 600; color: #c7d2fe; margin: 20px 0 10px; }
+  .section h4 { font-size: 15px; font-weight: 600; color: #a5b4fc; margin: 14px 0 6px; }
+  .section p { color: #cbd5e1; margin-bottom: 10px; }
+  .section ul, .section ol { color: #cbd5e1; margin: 8px 0 12px 20px; }
+  .section li { margin: 4px 0; }
+  table {
+    width: 100%; border-collapse: collapse; margin: 14px 0;
+    border-radius: 10px; overflow: hidden; font-size: 14px;
+  }
+  th { background: #1e40af; color: #bfdbfe; font-weight: 600; padding: 10px 14px; text-align: left; }
+  td { padding: 9px 14px; border-bottom: 1px solid #334155; color: #cbd5e1; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #1a2a42; }
+  tr:nth-child(even) td { background: #1a2538; }
+  .marks { color: #fbbf24; font-weight: 600; font-size: 13px; }
+  .choice { color: #86efac; font-size: 13px; font-weight: 600; margin: 4px 0; }
+  .sub-part { margin-left: 20px; border-left: 2px solid #334155; padding-left: 16px; margin-top: 6px; }
+  .question { margin: 12px 0; padding: 10px 14px; background: #0f172a; border-radius: 8px; border-left: 3px solid #3b82f6; }
+  .question .qno { color: #60a5fa; font-weight: 700; }
+  .question p { margin-bottom: 4px; }
+  .blueprint {
+    background: linear-gradient(135deg, #1e1b4b, #172554);
+    border: 1px solid #4338ca; border-radius: 10px; padding: 16px 20px; margin: 14px 0;
+  }
+  .blueprint h4 { color: #a5b4fc; margin: 0 0 8px 0; }
+  .blueprint th { background: #312e81; }
+  .inline-code { font-family: 'Consolas', monospace; background: #0f172a; padding: 1px 6px; border-radius: 4px; font-size: 13px; color: #f472b6; }
+  .or-divider { text-align: center; color: #64748b; font-weight: 600; margin: 8px 0; font-size: 13px; }
+
+  /* TOGGLE ARROW STYLES */
+  .arrow-toggle {
+    cursor: pointer; display: flex; align-items: center; gap: 8px;
+    padding: 8px 12px; margin-top: 8px; background: #1a2744;
+    border: 1px solid #334155; border-radius: 8px; user-select: none;
+    transition: all 0.2s;
+  }
+  .arrow-toggle:hover { background: #1e3a5f; border-color: #3b82f6; }
+  .arrow-toggle .arrow-icon {
+    font-size: 18px; color: #fbbf24; transition: transform 0.3s;
+    display: inline-block; font-weight: bold;
+  }
+  .arrow-toggle.active .arrow-icon { transform: rotate(90deg); }
+  .arrow-toggle .arrow-label { color: #93c5fd; font-size: 13px; font-weight: 600; }
+  .answer-box {
+    max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s ease;
+    padding: 0 4px;
+  }
+  .answer-box.open { max-height: 50000px; padding: 12px 4px; }
+  .answer-box .a { margin-top: 8px; }
+  .trick-box {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border: 1px solid #eab308; border-radius: 8px;
+    padding: 12px 16px; margin: 12px 0; font-size: 14px;
+  }
+  .trick-box strong { color: #fbbf24; }
+  .diagram { margin: 12px 0; text-align: center; }
+  .diagram svg { max-width: 100%; height: auto; }
+  .diagram-source { font-size: 11px; color: #64748b; text-align: right; margin-top: 4px; }
+  .diagram-source a { color: #60a5fa; text-decoration: none; }
+  .diagram-source a:hover { text-decoration: underline; }
+
+  @media (max-width: 600px) {
+    .container { padding: 16px; }
+    .section { padding: 20px; }
+    table { font-size: 12px; }
+    th, td { padding: 6px 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <h1>CN Predicted Question Paper — IT3501</h1>
+  <p>Computer Networks — Comprehensive Examination Preparation</p>
+  <div class="badge">IT3501 — B.Tech IT Semester V</div>
+</div>
+
+<div class="section">
+  <h2><span class="num">1</span> Examination Scheme</h2>
+  <table>
+    <thead><tr><th>Examination</th><th>Marks</th><th>Duration</th><th>Syllabus Coverage</th></tr></thead>
+    <tbody>
+      <tr><td>MSE (Mid Semester Examination)</td><td>20</td><td>1 Hour</td><td>Units 1 — 3</td></tr>
+      <tr><td>ISE (Internal Semester Examination)</td><td>20</td><td>1 Hour</td><td>Units 4 — 6</td></tr>
+      <tr><td>ESE (End Semester Examination)</td><td>60</td><td>2 Hours 30 Minutes</td><td>Units 1 — 6 (All)</td></tr>
+      <tr><td><strong>Total</strong></td><td><strong>100</strong></td><td>—</td><td>Full Syllabus</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ===== MSE SECTION ===== -->
+<div class="section">
+  <h2><span class="num">2</span> Mid Semester Examination (MSE) — 20 Marks</h2>
+  <p><em>Covers Units 1, 2, 3. Duration: 1 Hour. All questions compulsory in Part A. Answer any 2 out of 3 in Part B.</em></p>
+  <h3>Part A — Compulsory (10 × 1 = 10 Marks)</h3>
+  <div class="question">
+    <p><span class="qno">Q1.</span> Define <strong>protocol</strong>. List any two key elements of a protocol. <span class="marks">[1]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+        <p><strong>Protocol</strong> = set of rules governing data communication between devices.</p>
+        <p><strong>Key elements:</strong></p>
+        <ol>
+          <li><strong>Syntax:</strong> Structure/format of data (field order, sizes, type codes)</li>
+          <li><strong>Semantics:</strong> Meaning of each section — what action to take</li>
+          <li><strong>Timing:</strong> When data is sent and how fast (optional 3rd element)</li>
+        </ol>
+        <div class="trick-box"><strong>Trick:</strong> "SST" = Syntax, Semantics, Timing — "Some Silly Timing rules"</div></div></div>
+  </div>
+  <div class="question">
+    <p><span class="qno">Q2.</span> What is the difference between a <strong>hub</strong> and a <strong>switch</strong>? <span class="marks">[1]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+        <table>
+          <tr><th>Feature</th><th>Hub</th><th>Switch</th></tr>
+          <tr><td>Layer</td><td>Physical (L1)</td><td>Data Link (L2)</td></tr>
+          <tr><td>Broadcast</td><td>Floods to ALL ports</td><td>Forwards to SPECIFIC port (MAC-based)</td></tr>
+          <tr><td>Intelligence</td><td>Non-intelligent</td><td>Learns MAC addresses</td></tr>
+          <tr><td>Collision Domain</td><td>Single collision domain</td><td>Separate per port</td></tr>
+        </table>
+        <div class="trick-box"><strong>Trick:</strong> "Hub = HUrl (broadcasts to all)" vs "Switch = Selects (smart forwarding)"</div></div></div>
+  </div>
+  <div class="question">
+    <p><span class="qno">Q3.</span> Define <strong>framing</strong> in the data link layer. <span class="marks">[1]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+        <p><strong>Framing</strong> = encapsulating network layer packets into frames by adding header (MAC addresses, type) and trailer (CRC/FCS) at the Data Link Layer.</p>
+        <ul>
+          <li>Provides error detection via FCS (Frame Check Sequence)</li>
+          <li>Enables node-to-node delivery</li>
+          <li>Defines frame boundaries using bit stuffing or byte stuffing</li>
+        </ul>
+        <div class="trick-box"><strong>Trick:</strong> "Framing = Wrapping packet in a frame (like putting a letter in an envelope with MAC addresses)"</div></div></div>
+  </div>
+  <div class="question">
+    <p><span class="qno">Q4.</span> What is <strong>CSMA/CD</strong>? When is it used? <span class="marks">[1]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+        <p><strong>CSMA/CD</strong> = Carrier Sense Multiple Access with Collision Detection</p>
+        <ul>
+          <li><strong>Carrier Sense:</strong> Listen before transmitting (check if channel is free)</li>
+          <li><strong>Multiple Access:</strong> Multiple devices share the same medium</li>
+          <li><strong>Collision Detection:</strong> Detect collision during transmission → stop, send jam signal, wait random backoff, retry</li>
+        </ul>
+        <p><strong>Used in:</strong> Classic Ethernet (IEEE 802.3) — half-duplex shared medium networks</p>
+        <div class="trick-box"><strong>Trick:</strong> "CSMA/CD = Listen → Talk → If collision → Stop → Wait → Retry"</div></div></div>
+  </div>
+  <div class="question">
+    <p><span class="qno">Q5.</span> State whether <strong>True or False</strong>: "HDLC is a bit-oriented protocol." <span class="marks">[1]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+        <p><strong>True.</strong> HDLC (High-Level Data Link Control) is a bit-oriented protocol.</p>
+        <ul>
+          <li>Uses flag bytes (01111110) as frame delimiters</li>
+          <li>Uses <strong>bit stuffing</strong> (insert 0 after five consecutive 1s) to prevent flag pattern in data</li>
+        </ul>
+        <div class="trick-box"><strong>Trick:</strong> "HDLC = Bit-oriented (uses bit stuffing)" vs "BSC = Byte-oriented (uses DLE bytes)"</div></div></div>
+  </div>
+  <div class="question">
+    <p><span class="qno">Q6.</span> What is the size of an <strong>IPv4</strong> address in bits? <span class="marks">[1]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+        <p><strong>32 bits</strong> (4 octets). Written in dotted decimal: e.g., 192.168.1.1</p>
+        <ul>
+          <li>Total addresses: 2^32 = ~4.3 billion</li>
+          <li>Each octet: 0 to 255</li>
+          <li>IPv6 = 128 bits (hex colon notation)</li>
+        </ul>
+        <div class="trick-box"><strong>Trick:</strong> "IPv4 = 4 octets × 8 = 32 bits" — "4 in IPv4 → 32 bits"</div></div></div>
+  </div>
+  <div class="question">
+    <p><span class="qno">Q7.</span> Define <strong>ARP</strong>. What is its primary purpose? <span class="marks">[1]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+        <p><strong>ARP</strong> = Address Resolution Protocol</p>
+        <ul>
+          <li><strong>Purpose:</strong> Maps a known IP address to an unknown MAC address</li>
+          <li>Device broadcasts ARP Request: "Who has IP x.x.x.x?"</li>
+          <li>Target replies with ARP Reply with its MAC address</li>
+          <li>Result stored in ARP Cache for future use</li>
+        </ul>
+        <div class="trick-box"><strong>Trick:</strong> "ARP = I know your IP, who are you at MAC level?" (IP → MAC)<br>"RARP = Reverse = I know my MAC, what's my IP?" (replaced by DHCP)</div></div></div>
+  </div>
+  <div class="question">
+    <p><span class="qno">Q8.</span> What is <strong>logical addressing</strong>? Name the layer responsible. <span class="marks">[1]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+        <ul>
+          <li><strong>Logical addressing</strong> = software-based addresses (IP addresses) to identify devices across different networks</li>
+          <li><strong>Network Layer (Layer 3)</strong> is responsible</li>
+          <li>Physical (MAC) addressing is at Data Link Layer (L2)</li>
+          <li>Logical addresses are hierarchical (network + host), enabling routing</li>
+        </ul>
+        <div class="trick-box"><strong>Trick:</strong> "L3 = Logical = IP Address" — "Layer 3 = Like GPS (finds route across networks)"</div></div></div>
+  </div>
+  <div class="question">
+    <p><span class="qno">Q9.</span> List any two <strong>networking topologies</strong>. <span class="marks">[1]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+        <ul>
+          <li><strong>Bus:</strong> All devices share a single cable — simple but single point of failure</li>
+          <li><strong>Star:</strong> All devices connect to central hub/switch — easy to manage</li>
+          <li><strong>Ring:</strong> Devices form circular loop — data travels in one direction</li>
+          <li><strong>Mesh:</strong> Every device connects to every other — high reliability, expensive</li>
+          <li><strong>Tree:</strong> Hierarchical combination of star and bus</li>
+        </ul>
+        <div class="trick-box"><strong>Trick:</strong> "BSRTM" = Bus, Star, Ring, Tree, Mesh — "Big Small Rodents Terrify Me"</div></div></div>
+  </div>
+  <div class="question">
+    <p><span class="qno">Q10.</span> What does <strong>OSPF</strong> stand for? <span class="marks">[1]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+        <p><strong>OSPF</strong> = Open Shortest Path First</p>
+        <ul>
+          <li>Link State routing protocol</li>
+          <li>Uses Dijkstra's algorithm to find shortest path</li>
+          <li>Open standard (not proprietary)</li>
+          <li>Uses cost metric based on bandwidth</li>
+          <li>Fast convergence, no routing loops</li>
+        </ul>
+        <div class="trick-box"><strong>Trick:</strong> "OSPF = Open Standard, Please Fast (convergence)" — builds SPF tree</div></div></div>
+  </div>
+
+  <h3>Part B — Answer any 2 out of 3 (5 × 2 = 10 Marks)</h3>
+
+<!-- ===== MSE PART B ===== -->
+  <div class="question">
+    <p><span class="qno">Q11.</span> Explain the OSI Reference Model with a neat diagram. Describe the function of each of the 7 layers. <span class="marks">[5]</span></p>
+    <div class="choice">(Unit 1 — Introduction)</div>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+      <h4>OSI (Open Systems Interconnection) Reference Model</h4>
+      <p>The OSI model is a conceptual framework developed by ISO that standardizes network communication into <strong>7 distinct layers</strong>. Each layer has specific functions and communicates with the layers directly above and below it.</p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 440 370" xmlns="http://www.w3.org/2000/svg" style="max-width:440px;">
+          <!-- Layer 7 Application -->
+          <rect x="120" y="10" width="200" height="38" rx="4" fill="#ef4444" opacity="0.85"/>
+          <text x="220" y="34" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">Layer 7 — Application</text>
+          <!-- Layer 6 Presentation -->
+          <rect x="120" y="56" width="200" height="38" rx="4" fill="#f97316" opacity="0.85"/>
+          <text x="220" y="80" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">Layer 6 — Presentation</text>
+          <!-- Layer 5 Session -->
+          <rect x="120" y="102" width="200" height="38" rx="4" fill="#eab308" opacity="0.85"/>
+          <text x="220" y="126" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">Layer 5 — Session</text>
+          <!-- Layer 4 Transport -->
+          <rect x="120" y="148" width="200" height="38" rx="4" fill="#22c55e" opacity="0.85"/>
+          <text x="220" y="172" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">Layer 4 — Transport</text>
+          <!-- Layer 3 Network -->
+          <rect x="120" y="194" width="200" height="38" rx="4" fill="#3b82f6" opacity="0.85"/>
+          <text x="220" y="218" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">Layer 3 — Network</text>
+          <!-- Layer 2 Data Link -->
+          <rect x="120" y="240" width="200" height="38" rx="4" fill="#8b5cf6" opacity="0.85"/>
+          <text x="220" y="264" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">Layer 2 — Data Link</text>
+          <!-- Layer 1 Physical -->
+          <rect x="120" y="286" width="200" height="38" rx="4" fill="#ec4899" opacity="0.85"/>
+          <text x="220" y="310" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">Layer 1 — Physical</text>
+          <!-- PDU labels on right -->
+          <text x="340" y="34" text-anchor="start" fill="#94a3b8" font-size="11">Data</text>
+          <text x="340" y="80" text-anchor="start" fill="#94a3b8" font-size="11">Data</text>
+          <text x="340" y="126" text-anchor="start" fill="#94a3b8" font-size="11">Data</text>
+          <text x="340" y="172" text-anchor="start" fill="#94a3b8" font-size="11">Segment</text>
+          <text x="340" y="218" text-anchor="start" fill="#94a3b8" font-size="11">Packet</text>
+          <text x="340" y="264" text-anchor="start" fill="#94a3b8" font-size="11">Frame</text>
+          <text x="340" y="310" text-anchor="start" fill="#94a3b8" font-size="11">Bits</text>
+          <!-- Upper layer label -->
+          <text x="60" y="30" text-anchor="middle" fill="#60a5fa" font-size="12" font-weight="bold">Upper</text>
+          <text x="60" y="46" text-anchor="middle" fill="#60a5fa" font-size="12" font-weight="bold">Layers</text>
+          <line x1="90" y1="28" x2="90" y2="170" stroke="#60a5fa" stroke-width="2" stroke-dasharray="4"/>
+          <polygon points="90,28 86,38 94,38" fill="#60a5fa"/>
+          <polygon points="90,170 86,160 94,160" fill="#60a5fa"/>
+          <!-- Lower layer label -->
+          <text x="60" y="210" text-anchor="middle" fill="#a78bfa" font-size="12" font-weight="bold">Lower</text>
+          <text x="60" y="226" text-anchor="middle" fill="#a78bfa" font-size="12" font-weight="bold">Layers</text>
+          <line x1="90" y1="192" x2="90" y2="330" stroke="#a78bfa" stroke-width="2" stroke-dasharray="4"/>
+          <polygon points="90,192 86,202 94,202" fill="#a78bfa"/>
+          <polygon points="90,330 86,320 94,320" fill="#a78bfa"/>
+          <!-- Mnemonic at bottom -->
+          <text x="220" y="352" text-anchor="middle" fill="#fbbf24" font-size="11" font-style="italic">Mnemonic: "All People Seem To Need Data Processing"</text>
+          <!-- Source -->
+          <text x="430" y="368" text-anchor="end" fill="#475569" font-size="9" font-style="italic">Source: geeksforgeeks.org/osi-model</text>
+        </svg>
+      </div>
+
+      <h4>How Encapsulation Works</h4>
+      <p>When sending data from Application layer to Physical layer, each layer adds its own <strong>header</strong> (and sometimes trailer) to the data unit from the layer above. This is called <strong>encapsulation</strong>. At the receiver side, each layer strips its header — this is <strong>decapsulation</strong>.</p>
+      <table>
+        <thead><tr><th>Sender Side (Encapsulation)</th><th>Receiver Side (Decapsulation)</th></tr></thead>
+        <tbody>
+          <tr><td>Application Layer → <strong>Data</strong></td><td>Data delivered to application</td></tr>
+          <tr><td>Presentation + Session → <strong>Data</strong></td><td>Session/Presentation headers stripped</td></tr>
+          <tr><td>Transport → adds TCP/UDP header → <strong>Segment</strong></td><td>Segment → data extracted</td></tr>
+          <tr><td>Network → adds IP header → <strong>Packet</strong></td><td>Packet → segment extracted</td></tr>
+          <tr><td>Data Link → adds MAC + FCS → <strong>Frame</strong></td><td>Frame → packet extracted</td></tr>
+          <tr><td>Physical → converts to <strong>Bits</strong> → transmitted</td><td>Bits → frame reconstructed</td></tr>
+        </tbody>
+      </table>
+      <div class="trick-box"><strong>Trick:</strong> "Encapsulation = Layer wrapping — like nesting dolls (matryoshka), each layer wraps the previous"</div>
+
+      <h4>Layer-by-Layer Description</h4>
+      <table>
+        <thead>
+          <tr><th>Layer</th><th>Function</th><th>Data Unit</th><th>Protocols / Devices</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>L7 Application</strong></td>
+            <td>User interface to network; provides services like email, file transfer, web browsing</td>
+            <td>Message</td>
+            <td>HTTP, SMTP, FTP, DNS, SNMP</td>
+          </tr>
+          <tr>
+            <td><strong>L6 Presentation</strong></td>
+            <td>Data encryption, decryption, compression, format translation (e.g., ASCII &harr; EBCDIC)</td>
+            <td>Message</td>
+            <td>SSL/TLS, JPEG, MPEG, ASCII</td>
+          </tr>
+          <tr>
+            <td><strong>L5 Session</strong></td>
+            <td>Establishes, manages, and terminates sessions; checkpointing and recovery</td>
+            <td>Message</td>
+            <td>NetBIOS, RPC, PPTP</td>
+          </tr>
+          <tr>
+            <td><strong>L4 Transport</strong></td>
+            <td>End-to-end reliable delivery, segmentation, flow control, error recovery</td>
+            <td>Segment</td>
+            <td>TCP, UDP, SCTP</td>
+          </tr>
+          <tr>
+            <td><strong>L3 Network</strong></td>
+            <td>Routing, logical addressing (IP), packet forwarding across multiple networks</td>
+            <td>Packet</td>
+            <td>IP, ICMP, OSPF, Router</td>
+          </tr>
+          <tr>
+            <td><strong>L2 Data Link</strong></td>
+            <td>Framing, error detection (CRC), MAC addressing, media access control</td>
+            <td>Frame</td>
+            <td>Ethernet, Switch, Bridge</td>
+          </tr>
+          <tr>
+            <td><strong>L1 Physical</strong></td>
+            <td>Bit-level transmission over physical medium; cables, signals, voltage levels</td>
+            <td>Bits</td>
+            <td>Hub, Repeater, RJ45, Cables</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="trick-box">
+        <strong>Trick:</strong> Mnemonic from top to bottom: <strong>"All People Seem To Need Data Processing"</strong> = A(7) &rarr; P(6) &rarr; S(5) &rarr; T(4) &rarr; N(3) &rarr; D(2) &rarr; P(1)<br>
+        Reverse (bottom to top): <strong>"Please Do Not Throw Sausage Pizza Away"</strong> = P(1) &rarr; D(2) &rarr; N(3) &rarr; T(4) &rarr; S(5) &rarr; P(6) &rarr; A(7)<br>
+        Data units: <strong>M-D-D-S-P-F-B</strong> = Message, Data, Data, Segment, Packet, Frame, Bits
+      </div>
+    </div></div>
+  </div>
+
+  <div class="question">
+    <p><span class="qno">Q12.</span> Explain CRC (Cyclic Redundancy Check) error detection with a suitable example. Show step-by-step division. <span class="marks">[5]</span></p>
+    <div class="choice">(Unit 2 — Data Link Layer)</div>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+      <h4>CRC (Cyclic Redundancy Check) — Error Detection</h4>
+      <p>CRC is a powerful error detection technique used at the Data Link Layer. It uses polynomial division over GF(2) where data is treated as a polynomial and divided by a predetermined generator polynomial G(x). The remainder is appended to the data and sent. The receiver performs the same division; if remainder = 0, no error detected.</p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg" style="max-width:520px;">
+          <!-- Sender box -->
+          <rect x="10" y="30" width="120" height="50" rx="8" fill="#3b82f6" opacity="0.85"/>
+          <text x="70" y="52" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">SENDER</text>
+          <text x="70" y="68" text-anchor="middle" fill="#dbeafe" font-size="10">Data + CRC</text>
+          <!-- Arrow sender to channel -->
+          <line x1="130" y1="55" x2="190" y2="55" stroke="#94a3b8" stroke-width="2"/>
+          <polygon points="190,55 182,50 182,60" fill="#94a3b8"/>
+          <!-- Channel -->
+          <rect x="190" y="25" width="140" height="60" rx="8" fill="#334155" stroke="#64748b" stroke-width="1"/>
+          <text x="260" y="48" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="bold">CHANNEL</text>
+          <text x="260" y="65" text-anchor="middle" fill="#64748b" font-size="9">(Noise / Errors)</text>
+          <!-- Arrow channel to receiver -->
+          <line x1="330" y1="55" x2="380" y2="55" stroke="#94a3b8" stroke-width="2"/>
+          <polygon points="380,55 372,50 372,60" fill="#94a3b8"/>
+          <!-- Receiver box -->
+          <rect x="380" y="30" width="130" height="50" rx="8" fill="#22c55e" opacity="0.85"/>
+          <text x="445" y="52" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">RECEIVER</text>
+          <text x="445" y="68" text-anchor="middle" fill="#dcfce7" font-size="10">Divide by G(x) &rarr; R=0?</text>
+          <!-- G(x) label -->
+          <text x="70" y="105" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="bold">G(x) = 1011 (x&#179;+x+1)</text>
+          <text x="260" y="110" text-anchor="middle" fill="#f472b6" font-size="10">Binary XOR Division</text>
+          <text x="445" y="105" text-anchor="middle" fill="#86efac" font-size="10" font-weight="bold">R=0 &rarr; No Error</text>
+          <!-- Sender side label -->
+          <text x="70" y="135" text-anchor="middle" fill="#93c5fd" font-size="9">Append r zeros, divide, append remainder</text>
+          <!-- Source -->
+          <text x="510" y="145" text-anchor="end" fill="#475569" font-size="9" font-style="italic">Source: geeksforgeeks.org/crc-redundancy-check</text>
+        </svg>
+      </div>
+
+      <h4>Worked Example — Step-by-Step</h4>
+      <p><strong>Given:</strong> Data = 1101, Generator polynomial G(x) = x&#179; + x + 1 = 1011 (degree r = 3)</p>
+
+      <h4>Step 1: Append r zeros to data</h4>
+      <p>Append 3 zeros (degree of G(x)) to the data:</p>
+      <p class="inline-code">1101 &rarr; 1101<strong>000</strong></p>
+
+      <h4>Step 2: Binary XOR Division (Sender Side)</h4>
+      <table>
+        <thead><tr><th>Step</th><th>Operation</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Dividend: 1101000, Divisor: 1011</td><td>Take first 4 bits: 1101</td></tr>
+          <tr><td>2</td><td>1101 &oplus; 1011</td><td>= 0110 (MSB 0, shift left)</td></tr>
+          <tr><td>3</td><td>Bring down next bit: 1100 &oplus; 1011</td><td>= 0111</td></tr>
+          <tr><td>4</td><td>Bring down next bit: 1110 &oplus; 1011</td><td>= 0101</td></tr>
+          <tr><td>5</td><td>Bring down last bit: 1010 &oplus; 1011</td><td>= 0001</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Remainder = 101</strong> (last 3 bits)</p>
+
+      <h4>Step 3: Transmitted Data</h4>
+      <p class="inline-code">Original Data + Remainder = 1101 + 101 = <strong>1101101</strong></p>
+
+      <h4>Receiver Side Verification</h4>
+      <p>Received: 1101101. Divide by 1011:</p>
+      <table>
+        <thead><tr><th>Step</th><th>Operation</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>1101 &oplus; 1011 = 0110 &rarr; bring down 1</td><td>1101</td></tr>
+          <tr><td>2</td><td>1101 &oplus; 1011 = 0110 &rarr; bring down 1</td><td>1101</td></tr>
+          <tr><td>3</td><td>1101 &oplus; 1011</td><td>= 0000</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Remainder = 0 &rarr; No error detected! &check;</strong></p>
+
+      <h4>CRC Standards</h4>
+      <table>
+        <thead><tr><th>CRC Type</th><th>Polynomial</th><th>Used In</th></tr></thead>
+        <tbody>
+          <tr><td>CRC-8</td><td>x&#179;+x+1</td><td>Bluetooth</td></tr>
+          <tr><td>CRC-16</td><td>x&#179;&#178;+x&#179;&#185;+x&#178;+1</td><td>HDLC, USB</td></tr>
+          <tr><td>CRC-32</td><td>Various</td><td>Ethernet, ZIP, PNG</td></tr>
+        </tbody>
+      </table>
+
+      <div class="trick-box">
+        <strong>Trick:</strong> "CRC = Divide &amp; Conquer" &mdash; <strong>Append</strong> r zeros (degree of G), <strong>Divide</strong> with XOR, <strong>Append</strong> remainder to original data.<br>
+        Common CRCs: <strong>CRC-32</strong> = Ethernet, <strong>CRC-16</strong> = HDLC, <strong>CRC-8</strong> = Bluetooth<br>
+        Receiver checks: if remainder = 0 &rarr; data OK; if remainder &ne; 0 &rarr; error!
+      </div>
+    </div></div>
+  </div>
+
+  <div class="question">
+    <p><span class="qno">Q13.</span> Compare Distance Vector Routing and Link State Routing. Include Bellman-Ford and Dijkstra, convergence speed, examples. <span class="marks">[5]</span></p>
+    <div class="choice">(Unit 3 — Network Layer)</div>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+      <h4>Distance Vector vs Link State Routing</h4>
+
+      <div class="diagram">
+        <svg viewBox="0 0 500 170" xmlns="http://www.w3.org/2000/svg" style="max-width:500px;">
+          <!-- DV side -->
+          <rect x="10" y="10" width="230" height="150" rx="10" fill="#1e293b" stroke="#f97316" stroke-width="2"/>
+          <text x="125" y="34" text-anchor="middle" fill="#f97316" font-size="14" font-weight="bold">DISTANCE VECTOR</text>
+          <text x="125" y="54" text-anchor="middle" fill="#fdba74" font-size="11">Algorithm: Bellman-Ford</text>
+          <text x="125" y="72" text-anchor="middle" fill="#94a3b8" font-size="10">Knowledge: Neighbors only</text>
+          <text x="125" y="90" text-anchor="middle" fill="#94a3b8" font-size="10">Updates: Full table, periodic</text>
+          <text x="125" y="108" text-anchor="middle" fill="#94a3b8" font-size="10">Metric: Hop count (max 15)</text>
+          <text x="125" y="126" text-anchor="middle" fill="#ef4444" font-size="10">Convergence: Slow</text>
+          <text x="125" y="148" text-anchor="middle" fill="#93c5fd" font-size="11" font-weight="bold">Example: RIP, IGRP</text>
+          <!-- VS -->
+          <text x="250" y="90" text-anchor="middle" fill="#64748b" font-size="16" font-weight="bold">VS</text>
+          <!-- LS side -->
+          <rect x="260" y="10" width="230" height="150" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
+          <text x="375" y="34" text-anchor="middle" fill="#22c55e" font-size="14" font-weight="bold">LINK STATE</text>
+          <text x="375" y="54" text-anchor="middle" fill="#86efac" font-size="11">Algorithm: Dijkstra SPF</text>
+          <text x="375" y="72" text-anchor="middle" fill="#94a3b8" font-size="10">Knowledge: Complete topology</text>
+          <text x="375" y="90" text-anchor="middle" fill="#94a3b8" font-size="10">Updates: Only changes (flooded)</text>
+          <text x="375" y="108" text-anchor="middle" fill="#94a3b8" font-size="10">Metric: Cost (bandwidth)</text>
+          <text x="375" y="126" text-anchor="middle" fill="#22c55e" font-size="10">Convergence: Fast</text>
+          <text x="375" y="148" text-anchor="middle" fill="#93c5fd" font-size="11" font-weight="bold">Example: OSPF, IS-IS</text>
+          <!-- Source -->
+          <text x="490" y="168" text-anchor="end" fill="#475569" font-size="9" font-style="italic">Source: geeksforgeeks.org/routing-protocols</text>
+        </svg>
+      </div>
+
+      <h4>Detailed Comparison Table</h4>
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>Distance Vector (RIP)</th><th>Link State (OSPF)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Algorithm</strong></td>
+            <td>Bellman-Ford equation</td>
+            <td>Dijkstra's Shortest Path First (SPF)</td>
+          </tr>
+          <tr>
+            <td><strong>Knowledge</strong></td>
+            <td>Only knows about neighbors' distances</td>
+            <td>Complete topology map of the network</td>
+          </tr>
+          <tr>
+            <td><strong>Updates</strong></td>
+            <td>Sends full routing table periodically (every 30s for RIP)</td>
+            <td>Floods only changes (LSA) &mdash; triggered updates</td>
+          </tr>
+          <tr>
+            <td><strong>Metric</strong></td>
+            <td>Hop count (max 15 for RIP; 16 = unreachable)</td>
+            <td>Cost based on bandwidth (higher bandwidth = lower cost)</td>
+          </tr>
+          <tr>
+            <td><strong>Convergence</strong></td>
+            <td>Slow &mdash; prone to count-to-infinity problem</td>
+            <td>Fast &mdash; each router computes independently using SPF</td>
+          </tr>
+          <tr>
+            <td><strong>Loop Prevention</strong></td>
+            <td>Split horizon, Poison reverse, Hold-down timer</td>
+            <td>SPF tree is inherently loop-free</td>
+          </tr>
+          <tr>
+            <td><strong>Complexity</strong></td>
+            <td>Simple, low CPU and memory usage</td>
+            <td>Complex, requires more CPU and memory for SPF computation</td>
+          </tr>
+          <tr>
+            <td><strong>Scalability</strong></td>
+            <td>Good for small networks (max 15 hops)</td>
+            <td>Good for large hierarchical networks</td>
+          </tr>
+          <tr>
+            <td><strong>Examples</strong></td>
+            <td>RIP (v1/v2), IGRP, EIGRP (hybrid)</td>
+            <td>OSPF, IS-IS, OSPFv3</td>
+          </tr>
+          <tr>
+            <td><strong>Administrative Distance</strong></td>
+            <td>120 (RIP)</td>
+            <td>110 (OSPF)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>Bellman-Ford Equation (Distance Vector)</h4>
+      <p class="inline-code">D<sub>x</sub>(y) = min<sub>v</sub> { c(x,v) + D<sub>v</sub>(y) } for each neighbor v</p>
+      <p>Where D<sub>x</sub>(y) is the least cost from x to y, c(x,v) is the cost to neighbor v, and D<sub>v</sub>(y) is v's cost to y.</p>
+
+      <h4>Dijkstra's Algorithm (Link State)</h4>
+      <p>Each router builds a complete topology graph and runs Dijkstra's algorithm to find the shortest path tree from itself to all destinations.</p>
+      <ol>
+        <li>Initialize: Set source distance = 0, all others = &infin;</li>
+        <li>Repeat: Select unvisited node with smallest distance</li>
+        <li>Update distances of all neighbors (relaxation)</li>
+        <li>Mark node as visited; continue until all nodes visited</li>
+      </ol>
+
+      <div class="trick-box">
+        <strong>Trick:</strong> <strong>"DV = Gossip"</strong> (routers tell their neighbors what they know) vs <strong>"LS = Broadcast"</strong> (routers flood the entire network with their link info)<br>
+        RIP = max 15 hops (16 = infinity), OSPF = Dijkstra's SPF tree with bandwidth-based cost<br>
+        DV uses <strong>Bellman-Ford</strong> (distributed), LS uses <strong>Dijkstra</strong> (centralized per router)
+      </div>
+    </div></div>
+  </div>
+
+</div> <!-- End MSE section -->
+
+<!-- ===== ISE SECTION ===== -->
+<div class="section">
+  <h2><span class="num">3</span> Internal Semester Examination (ISE) — 20 Marks</h2>
+  <p><em>Covers Units 4, 5, 6. Duration: 1 Hour. All questions compulsory in Part A. Answer any 2 out of 3 in Part B.</em></p>
+  <h3>Part A — Compulsory (10 × 1 = 10 Marks)</h3>
+
+  <div class="question">
+    <p><span class="qno">Q1.</span> What is <strong>internetworking</strong>? <span class="marks">[1]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+      <p><strong>Internetworking</strong> = connecting multiple heterogeneous networks (different technologies, protocols, topologies) to form a larger inter-network using <strong>routers</strong> and <strong>gateways</strong>.</p>
+      <ul>
+        <li>Enables communication across different network types (LAN, WAN, MAN)</li>
+        <li>Uses routers to forward packets between networks</li>
+        <li>Gateways translate between different protocol suites if needed</li>
+      </ul>
+      <div class="trick-box"><strong>Trick:</strong> "Internetworking = Inter + Network = Connecting networks together (like connecting roads between cities)"</div></div></div>
+  </div>
+
+  <div class="question">
+    <p><span class="qno">Q2.</span> What is <strong>tunneling</strong>? <span class="marks">[1]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+      <p><strong>Tunneling</strong> = encapsulating one protocol's packets inside another protocol's payload to traverse an intermediate network.</p>
+      <ul>
+        <li>The original packet is wrapped inside a new header (outer protocol)</li>
+        <li><strong>Uses:</strong> VPN (IPsec tunnel), IPv6 over IPv4 (6to4 tunnel), GRE tunnels</li>
+        <li>Acts like a "tunnel" &mdash; data passes through the intermediate network unchanged</li>
+      </ul>
+      <div class="trick-box"><strong>Trick:</strong> "Tunneling = Putting a letter inside another envelope to send through a different post office" (e.g., IPv6 &rarr; IPv4 tunnel)</div></div></div>
+  </div>
+
+  <div class="question">
+    <p><span class="qno">Q3.</span> Define <strong>NAT</strong>. State one advantage. <span class="marks">[1]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+      <p><strong>NAT</strong> = Network Address Translation (defined in RFC 1631).</p>
+      <ul>
+        <li>Translates private IP addresses (192.168.x.x, 10.x.x.x) to public IP addresses at the router/firewall</li>
+        <li>Enables multiple devices on a private network to share a single public IP</li>
+      </ul>
+      <p><strong>Advantage:</strong> Conserves public IP addresses and adds a layer of security (internal IPs hidden from outside).</p>
+      <div class="trick-box"><strong>Trick:</strong> "NAT = Not Anyone's Threat" &mdash; hides private IPs, conserves public addresses. Types: Static NAT, Dynamic NAT, PAT (Port Address Translation)</div></div></div>
+  </div>
+
+  <div class="question">
+    <p><span class="qno">Q4.</span> Differentiate <strong>TCP</strong> and <strong>UDP</strong>. <span class="marks">[1]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+      <table>
+        <tr><th>Feature</th><th>TCP</th><th>UDP</th></tr>
+        <tr><td>Connection</td><td>Connection-oriented (3-way handshake)</td><td>Connectionless</td></tr>
+        <tr><td>Reliability</td><td>Reliable (ACK, retransmission)</td><td>Unreliable (no ACK)</td></tr>
+        <tr><td>Ordering</td><td>In-order delivery (sequence numbers)</td><td>No ordering guarantee</td></tr>
+        <tr><td>Speed</td><td>Slower (overhead)</td><td>Faster (minimal overhead)</td></tr>
+        <tr><td>Header Size</td><td>20 bytes minimum</td><td>8 bytes</td></tr>
+        <tr><td>Examples</td><td>HTTP, FTP, SSH, Email</td><td>DNS, VoIP, Streaming, Gaming</td></tr>
+      </table>
+      <div class="trick-box"><strong>Trick:</strong> <strong>TCP = Talk Carefully Please</strong> (reliable, ordered) vs <strong>UDP = U Don't care about Protocol</strong> (fast, fire-and-forget)</div></div></div>
+  </div>
+
+  <div class="question">
+    <p><span class="qno">Q5.</span> What is <strong>flow control</strong>? <span class="marks">[1]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+      <p><strong>Flow control</strong> = managing the rate of data transmission to prevent a faster sender from overwhelming a slower receiver.</p>
+      <ul>
+        <li><strong>Stop-and-Wait:</strong> Send one frame, wait for ACK, then send next (simple but slow)</li>
+        <li><strong>Sliding Window:</strong> Send multiple frames within window size before requiring ACK (efficient)</li>
+      </ul>
+      <p>TCP uses sliding window flow control with a receiver-advertised window size (rwnd).</p>
+      <div class="trick-box"><strong>Trick:</strong> "Flow Control = Traffic Control for data" &mdash; Sliding Window = sending packets in batches, not one-by-one</div></div></div>
+  </div>
+
+  <div class="question">
+    <p><span class="qno">Q6.</span> What are the port numbers for <strong>HTTP</strong> and <strong>HTTPS</strong>? <span class="marks">[1]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+      <ul>
+        <li><strong>HTTP</strong> = Port <strong>80</strong> (unencrypted web traffic)</li>
+        <li><strong>HTTPS</strong> = Port <strong>443</strong> (encrypted web traffic using SSL/TLS)</li>
+      </ul>
+      <p>Other common ports: FTP=21, SSH=22, Telnet=23, SMTP=25, DNS=53, POP3=110, IMAP=143</p>
+      <div class="trick-box"><strong>Trick:</strong> "<strong>80</strong> = HTTP (open web)" and "<strong>443</strong> = HTTPS (secure, like a padlock = 4 sides &times; 3 = 443? Not really &mdash; just memorize!)"</div></div></div>
+  </div>
+
+  <div class="question">
+    <p><span class="qno">Q7.</span> What is <strong>SMTP</strong>? State its port number. <span class="marks">[1]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+      <p><strong>SMTP</strong> = Simple Mail Transfer Protocol</p>
+      <ul>
+        <li>Used for <strong>sending</strong> outgoing emails from client to server and between mail servers</li>
+        <li><strong>Port 25</strong> (standard), Port 587 (submission with authentication)</li>
+        <li>Works over TCP (connection-oriented, reliable)</li>
+        <li>Receiving protocols: <strong>POP3</strong> (Port 110) and <strong>IMAP</strong> (Port 143)</li>
+      </ul>
+      <div class="trick-box"><strong>Trick:</strong> "SMTP = Send Mail To People" (sending), "POP3/IMAP = Pick Up Our Mail" (receiving). Port 25 = "25 emails to send"</div></div></div>
+  </div>
+
+  <div class="question">
+    <p><span class="qno">Q8.</span> What is <strong>DNS</strong>? What port does it use? <span class="marks">[1]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+      <p><strong>DNS</strong> = Domain Name System &mdash; the "phonebook" of the internet.</p>
+      <ul>
+        <li>Translates human-readable domain names (e.g., www.google.com) to IP addresses (e.g., 142.250.80.46)</li>
+        <li>Uses <strong>UDP port 53</strong> for queries (fast), <strong>TCP port 53</strong> for zone transfers (large data)</li>
+        <li>Hierarchical distributed database: Root &rarr; TLD (.com, .in) &rarr; Authoritative &rarr; Local DNS</li>
+      </ul>
+      <div class="trick-box"><strong>Trick:</strong> "DNS = Domain Name to IP, UDP 53" &mdash; Think "DNS = Do Name Search (fast, UDP)"</div></div></div>
+  </div>
+
+  <div class="question">
+    <p><span class="qno">Q9.</span> True or False: "A <strong>VPN</strong> creates an encrypted tunnel over a public network." <span class="marks">[1]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+      <p><strong>True.</strong> &check;</p>
+      <ul>
+        <li><strong>VPN</strong> = Virtual Private Network</li>
+        <li>Creates an encrypted tunnel over a public network (the Internet)</li>
+        <li>Ensures confidentiality (encryption), integrity (hashing), and authentication</li>
+        <li>Protocols: IPsec, OpenVPN, WireGuard, L2TP/IPsec, SSL/TLS VPN</li>
+        <li>Use cases: Remote access, site-to-site connectivity, privacy</li>
+      </ul>
+      <div class="trick-box"><strong>Trick:</strong> "VPN = Very Private Network" &mdash; encrypts your data inside a tunnel through the public internet</div></div></div>
+  </div>
+
+  <div class="question">
+    <p><span class="qno">Q10.</span> What is <strong>SNMP</strong>? <span class="marks">[1]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+      <p><strong>SNMP</strong> = Simple Network Management Protocol</p>
+      <ul>
+        <li>Used for <strong>monitoring</strong> and <strong>managing</strong> network devices (routers, switches, servers, printers)</li>
+        <li>Operates over <strong>UDP</strong>: Port 161 (manager &rarr; agent), Port 162 (agent &rarr; manager traps)</li>
+        <li>Components: <strong>NMS</strong> (Network Management Station), <strong>Agents</strong> (on managed devices), <strong>MIB</strong> (Management Information Base)</li>
+        <li>SNMPv1 (community strings), SNMPv3 (authentication + encryption)</li>
+      </ul>
+      <div class="trick-box"><strong>Trick:</strong> "SNMP = See Network Metrics Please" &mdash; UDP 161 (queries), UDP 162 (traps/alerts). Like a security camera for your network!</div></div></div>
+  </div>
+
+  <h3>Part B — Answer any 2 out of 3 (5 × 2 = 10 Marks)</h3>
+
+  <div class="question">
+    <p><span class="qno">Q11.</span> Explain the <strong>DHCP</strong> protocol with the DORA process. Draw a neat sequence diagram. <span class="marks">[5]</span></p>
+    <div class="choice">(Unit 4 — Transport Layer)</div>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+      <h4>DHCP (Dynamic Host Configuration Protocol)</h4>
+      <p>DHCP automatically assigns IP addresses and network configuration to devices on a network. It uses the <strong>DORA</strong> process (4-step client-server exchange) over <strong>UDP</strong> (server port 67, client port 68).</p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 500 260" xmlns="http://www.w3.org/2000/svg" style="max-width:500px;">
+          <!-- Client box -->
+          <rect x="60" y="10" width="120" height="30" rx="6" fill="#3b82f6"/>
+          <text x="120" y="30" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">CLIENT</text>
+          <line x1="120" y1="40" x2="120" y2="240" stroke="#3b82f6" stroke-width="1" stroke-dasharray="4"/>
+          <!-- Server box -->
+          <rect x="320" y="10" width="120" height="30" rx="6" fill="#22c55e"/>
+          <text x="380" y="30" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">DHCP SERVER</text>
+          <line x1="380" y1="40" x2="380" y2="240" stroke="#22c55e" stroke-width="1" stroke-dasharray="4"/>
+
+          <!-- Step 1: DHCP Discover -->
+          <line x1="120" y1="60" x2="380" y2="60" stroke="#ef4444" stroke-width="2"/>
+          <polygon points="380,60 372,55 372,65" fill="#ef4444"/>
+          <text x="250" y="53" text-anchor="middle" fill="#ef4444" font-size="10" font-weight="bold">1. DHCP DISCOVER (Broadcast)</text>
+          <text x="250" y="73" text-anchor="middle" fill="#94a3b8" font-size="9">"Who can give me an IP?" (Src: 0.0.0.0, Dst: 255.255.255.255)</text>
+
+          <!-- Step 2: DHCP Offer -->
+          <line x1="380" y1="100" x2="120" y2="100" stroke="#f97316" stroke-width="2"/>
+          <polygon points="120,100 128,95 128,105" fill="#f97316"/>
+          <text x="250" y="93" text-anchor="middle" fill="#f97316" font-size="10" font-weight="bold">2. DHCP OFFER (Unicast/Broadcast)</text>
+          <text x="250" y="113" text-anchor="middle" fill="#94a3b8" font-size="9">"Here's an IP: 192.168.1.100, Mask: 255.255.255.0, GW: 192.168.1.1"</text>
+
+          <!-- Step 3: DHCP Request -->
+          <line x1="120" y1="140" x2="380" y2="140" stroke="#8b5cf6" stroke-width="2"/>
+          <polygon points="380,140 372,135 372,145" fill="#8b5cf6"/>
+          <text x="250" y="133" text-anchor="middle" fill="#8b5cf6" font-size="10" font-weight="bold">3. DHCP REQUEST (Broadcast)</text>
+          <text x="250" y="153" text-anchor="middle" fill="#94a3b8" font-size="9">"I'll take 192.168.1.100, please!"</text>
+
+          <!-- Step 4: DHCP Acknowledge -->
+          <line x1="380" y1="180" x2="120" y2="180" stroke="#22c55e" stroke-width="2"/>
+          <polygon points="120,180 128,175 128,185" fill="#22c55e"/>
+          <text x="250" y="173" text-anchor="middle" fill="#22c55e" font-size="10" font-weight="bold">4. DHCP ACK (Unicast/Broadcast)</text>
+          <text x="250" y="193" text-anchor="middle" fill="#94a3b8" font-size="9">"Confirmed! Use 192.168.1.100 for 24 hours (lease time)"</text>
+
+          <!-- Lease info -->
+          <rect x="80" y="210" width="340" height="25" rx="5" fill="#1e293b" stroke="#fbbf24" stroke-width="1"/>
+          <text x="250" y="227" text-anchor="middle" fill="#fbbf24" font-size="10">Lease Duration: Configurable (e.g., 8 hours, 24 hours) &mdash; Client must renew before expiry</text>
+
+          <!-- Source -->
+          <text x="490" y="255" text-anchor="end" fill="#475569" font-size="9" font-style="italic">Source: geeksforgeeks.org/dhcp</text>
+        </svg>
+      </div>
+
+      <h4>DORA Process Steps</h4>
+      <table>
+        <thead><tr><th>Step</th><th>Message</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><strong>D</strong></td><td>DHCP Discover</td><td>Broadcast</td><td>Client broadcasts to find DHCP servers (src: 0.0.0.0, dst: 255.255.255.255)</td></tr>
+          <tr><td><strong>O</strong></td><td>DHCP Offer</td><td>Unicast/Broadcast</td><td>Server offers an IP address with configuration (IP, subnet, gateway, DNS, lease time)</td></tr>
+          <tr><td><strong>R</strong></td><td>DHCP Request</td><td>Broadcast</td><td>Client accepts the offered IP (broadcast so all servers know which offer was accepted)</td></tr>
+          <tr><td><strong>A</strong></td><td>DHCP Acknowledge</td><td>Unicast/Broadcast</td><td>Server confirms the lease. Client configures its interface with the received IP and parameters</td></tr>
+        </tbody>
+      </table>
+
+      <h4>DHCP Configuration Parameters</h4>
+      <ul>
+        <li><strong>IP Address:</strong> Assigned from pool (e.g., 192.168.1.100 &ndash; 192.168.1.200)</li>
+        <li><strong>Subnet Mask:</strong> e.g., 255.255.255.0</li>
+        <li><strong>Default Gateway:</strong> Router IP for internet access</li>
+        <li><strong>DNS Server:</strong> e.g., 8.8.8.8 (Google DNS)</li>
+        <li><strong>Lease Time:</strong> Duration for which IP is valid (must renew before expiry)</li>
+      </ul>
+
+      <h4>DHCP Message Types</h4>
+      <table>
+        <thead><tr><th>Type</th><th>Name</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>DHCPDISCOVER</td><td>Client finds servers</td></tr>
+          <tr><td>2</td><td>DHCPOFFER</td><td>Server offers IP</td></tr>
+          <tr><td>3</td><td>DHCPREQUEST</td><td>Client requests IP</td></tr>
+          <tr><td>4</td><td>DHCPACK</td><td>Server acknowledges</td></tr>
+          <tr><td>5</td><td>DHCPNAK</td><td>Server denies request</td></tr>
+          <tr><td>6</td><td>DHCPDECLINE</td><td>Client declines offered IP</td></tr>
+          <tr><td>7</td><td>DHCPRELEASE</td><td>Client releases IP</td></tr>
+        </tbody>
+      </table>
+
+      <div class="trick-box">
+        <strong>Trick:</strong> DORA = <strong>"Discover Offer Request Acknowledge"</strong> &mdash; Think <strong>"Does One Require Approval?"</strong><br>
+        UDP ports: Server = <strong>67</strong>, Client = <strong>68</strong><br>
+        D and R are always <strong>broadcast</strong> (client doesn't have an IP yet!)<br>
+        If DHCPNAK received, client restarts from DORA
+      </div>
+    </div></div>
+  </div>
+
+  <div class="question">
+    <p><span class="qno">Q12.</span> Explain <strong>TCP Congestion Control</strong> algorithms. Draw the congestion window graph. <span class="marks">[5]</span></p>
+    <div class="choice">(Unit 4 — Transport Layer)</div>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+      <h4>TCP Congestion Control</h4>
+      <p>TCP congestion control prevents the sender from overwhelming the network by dynamically adjusting the <strong>Congestion Window (cwnd)</strong>. The sender's effective window = min(cwnd, rwnd), where rwnd is the receiver's advertised window.</p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 520 300" xmlns="http://www.w3.org/2000/svg" style="max-width:520px;">
+          <!-- Axes -->
+          <line x1="60" y1="260" x2="500" y2="260" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="60" y1="260" x2="60" y2="15" stroke="#64748b" stroke-width="1.5"/>
+          <!-- Axis labels -->
+          <text x="280" y="292" text-anchor="middle" fill="#94a3b8" font-size="11">Time &rarr;</text>
+          <text x="20" y="140" text-anchor="middle" fill="#94a3b8" font-size="11" transform="rotate(-90, 20, 140)">CWND (segments)</text>
+
+          <!-- Grid lines -->
+          <line x1="60" y1="220" x2="500" y2="220" stroke="#334155" stroke-width="0.5" stroke-dasharray="3"/>
+          <line x1="60" y1="180" x2="500" y2="180" stroke="#334155" stroke-width="0.5" stroke-dasharray="3"/>
+          <line x1="60" y1="140" x2="500" y2="140" stroke="#334155" stroke-width="0.5" stroke-dasharray="3"/>
+          <line x1="60" y1="100" x2="500" y2="100" stroke="#334155" stroke-width="0.5" stroke-dasharray="3"/>
+          <line x1="60" y1="60" x2="500" y2="60" stroke="#334155" stroke-width="0.5" stroke-dasharray="3"/>
+
+          <!-- Y-axis labels -->
+          <text x="52" y="264" text-anchor="end" fill="#94a3b8" font-size="9">1</text>
+          <text x="52" y="224" text-anchor="end" fill="#94a3b8" font-size="9">4</text>
+          <text x="52" y="184" text-anchor="end" fill="#94a3b8" font-size="9">8</text>
+          <text x="52" y="144" text-anchor="end" fill="#94a3b8" font-size="9">16</text>
+          <text x="52" y="104" text-anchor="end" fill="#94a3b8" font-size="9">32</text>
+          <text x="52" y="64" text-anchor="end" fill="#94a3b8" font-size="9">64</text>
+
+          <!-- Slow Start (exponential, green) -->
+          <polyline points="70,260 90,240 110,220 130,200 150,180 170,140 190,100" fill="none" stroke="#22c55e" stroke-width="2.5"/>
+          <text x="130" y="95" text-anchor="middle" fill="#22c55e" font-size="10" font-weight="bold">Slow Start</text>
+          <text x="130" y="82" text-anchor="middle" fill="#86efac" font-size="8">(exponential: 1,2,4,8,16,32...)</text>
+
+          <!-- Congestion Avoidance (linear, blue) -->
+          <polyline points="190,100 230,90 270,80 310,70 350,60 390,50 420,42" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+          <text x="330" y="38" text-anchor="middle" fill="#3b82f6" font-size="10" font-weight="bold">Congestion Avoidance</text>
+          <text x="330" y="26" text-anchor="middle" fill="#93c5fd" font-size="8">(linear: +1 MSS per RTT)</text>
+
+          <!-- ssthresh line -->
+          <line x1="60" y1="100" x2="420" y2="100" stroke="#fbbf24" stroke-width="1" stroke-dasharray="6,3"/>
+          <text x="430" y="98" fill="#fbbf24" font-size="9" font-weight="bold">ssthresh</text>
+
+          <!-- Timeout loss at peak -->
+          <circle cx="420" cy="42" r="5" fill="#ef4444" stroke="#fff" stroke-width="1"/>
+          <text x="440" y="40" fill="#ef4444" font-size="9" font-weight="bold">TIMEOUT!</text>
+          <text x="440" y="52" fill="#ef4444" font-size="8">Loss detected</text>
+
+          <!-- Drop to ssthresh/2 then slow start again -->
+          <line x1="420" y1="42" x2="430" y2="140" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="3"/>
+          <text x="448" y="142" fill="#ef4444" font-size="8">ssthresh = cwnd/2</text>
+
+          <!-- Fast Recovery region -->
+          <rect x="350" y="120" width="140" height="25" rx="4" fill="#1e293b" stroke="#a78bfa" stroke-width="1"/>
+          <text x="420" y="137" text-anchor="middle" fill="#a78bfa" font-size="9" font-weight="bold">Fast Recovery (3 duplicate ACKs)</text>
+
+          <!-- Source -->
+          <text x="510" y="298" text-anchor="end" fill="#475569" font-size="9" font-style="italic">Source: geeksforgeeks.org/tcp-congestion-control</text>
+        </svg>
+      </div>
+
+      <h4>Congestion Control Phases</h4>
+      <table>
+        <thead><tr><th>Phase</th><th>Algorithm</th><th>Behavior</th><th>cwnd Growth</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Slow Start</strong></td>
+            <td>cwnd starts at 1 MSS, doubles every RTT</td>
+            <td>Exponential growth until ssthresh or loss</td>
+            <td>cwnd = cwnd + 1 MSS per ACK (doubles per RTT)</td>
+          </tr>
+          <tr>
+            <td><strong>Congestion Avoidance</strong></td>
+            <td>When cwnd &ge; ssthresh, switch to additive increase</td>
+            <td>Linear growth &mdash; +1 MSS per RTT</td>
+            <td>cwnd = cwnd + MSS &times; (MSS/cwnd) per ACK</td>
+          </tr>
+          <tr>
+            <td><strong>Fast Retransmit</strong></td>
+            <td>Retransmit after 3 duplicate ACKs (without waiting for timeout)</td>
+            <td>Quick recovery from packet loss</td>
+            <td>Immediate retransmission</td>
+          </tr>
+          <tr>
+            <td><strong>Fast Recovery</strong></td>
+            <td>After 3 dup ACKs: set ssthresh = cwnd/2, cwnd = ssthresh + 3</td>
+            <td>Don't go back to slow start</td>
+            <td>Maintains higher throughput</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>Key Variables</h4>
+      <ul>
+        <li><strong>cwnd</strong> (Congestion Window): Sender-side limit on unacknowledged data</li>
+        <li><strong>rwnd</strong> (Receiver Window): Receiver's advertised buffer capacity</li>
+        <li><strong>ssthresh</strong> (Slow Start Threshold): When cwnd reaches this, switch from slow start to congestion avoidance. Default = 65535 bytes</li>
+        <li><strong>Effective Window</strong> = min(cwnd, rwnd)</li>
+      </ul>
+
+      <h4>Tahoe vs Reno</h4>
+      <table>
+        <thead><tr><th>Feature</th><th>TCP Tahoe</th><th>TCP Reno</th></tr></thead>
+        <tbody>
+          <tr><td>Timeout response</td><td>cwnd=1, slow start</td><td>cwnd=1, slow start</td></tr>
+          <tr><td>3 Dup ACKs</td><td>cwnd=1, slow start (same as timeout)</td><td>cwnd = cwnd/2, fast recovery</td></tr>
+        </tbody>
+      </table>
+
+      <div class="trick-box">
+        <strong>Trick:</strong> <strong>Slow Start</strong> = "Start Slow but Grow Fast" (exponential &mdash; doubles each RTT)<br>
+        <strong>Congestion Avoidance</strong> = "Be Careful Now" (linear &mdash; +1 per RTT)<br>
+        <strong>3 duplicate ACKs</strong> = "Fast Recovery" (Reno), <strong>Timeout</strong> = "Back to Square One" (cwnd=1)<br>
+        <strong>Tahoe</strong> = "Tough luck, start over" vs <strong>Reno</strong> = "Recover smartly at half speed"
+      </div>
+    </div></div>
+  </div>
+
+  <div class="question">
+    <p><span class="qno">Q13.</span> Explain <strong>DNS</strong> with its hierarchy and resolution process. Compare recursive and iterative queries. <span class="marks">[5]</span></p>
+    <div class="choice">(Unit 5 — Application Layer)</div>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+      <h4>DNS (Domain Name System) — Hierarchical Naming</h4>
+      <p>DNS is a distributed, hierarchical naming system that translates human-readable domain names (www.example.com) to IP addresses (93.184.216.34). It uses UDP port 53 for queries and TCP port 53 for zone transfers.</p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 520 260" xmlns="http://www.w3.org/2000/svg" style="max-width:520px;">
+          <!-- Root DNS -->
+          <rect x="210" y="10" width="100" height="30" rx="5" fill="#ef4444" opacity="0.85"/>
+          <text x="260" y="30" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">Root (.)</text>
+          <!-- Lines from Root -->
+          <line x1="235" y1="40" x2="100" y2="70" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="260" y1="40" x2="260" y2="70" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="285" y1="40" x2="420" y2="70" stroke="#64748b" stroke-width="1.5"/>
+
+          <!-- TLD servers -->
+          <rect x="45" y="70" width="110" height="28" rx="5" fill="#f97316" opacity="0.85"/>
+          <text x="100" y="88" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">.com TLD</text>
+          <rect x="205" y="70" width="110" height="28" rx="5" fill="#f97316" opacity="0.85"/>
+          <text x="260" y="88" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">.in TLD</text>
+          <rect x="365" y="70" width="110" height="28" rx="5" fill="#f97316" opacity="0.85"/>
+          <text x="420" y="88" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">.org TLD</text>
+
+          <!-- Lines from .com TLD -->
+          <line x1="75" y1="98" x2="75" y2="130" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="125" y1="98" x2="125" y2="130" stroke="#64748b" stroke-width="1.5"/>
+
+          <!-- Authoritative servers -->
+          <rect x="25" y="130" width="100" height="28" rx="5" fill="#22c55e" opacity="0.85"/>
+          <text x="75" y="148" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">google.com (Auth)</text>
+          <rect x="135" y="130" width="100" height="28" rx="5" fill="#22c55e" opacity="0.85"/>
+          <text x="185" y="148" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">example.com (Auth)</text>
+
+          <!-- Lines from .in TLD -->
+          <line x1="260" y1="98" x2="260" y2="130" stroke="#64748b" stroke-width="1.5"/>
+
+          <!-- Authoritative .in -->
+          <rect x="210" y="130" width="100" height="28" rx="5" fill="#22c55e" opacity="0.85"/>
+          <text x="260" y="148" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">rediff.com (Auth)</text>
+
+          <!-- Local DNS -->
+          <rect x="160" y="190" width="200" height="35" rx="6" fill="#3b82f6" opacity="0.85"/>
+          <text x="260" y="212" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">Local DNS Server (ISP)</text>
+          <line x1="260" y1="158" x2="260" y2="190" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="4"/>
+
+          <!-- Client -->
+          <rect x="180" y="238" width="160" height="25" rx="5" fill="#8b5cf6" opacity="0.85"/>
+          <text x="260" y="255" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Client (Browser)</text>
+          <line x1="260" y1="225" x2="260" y2="238" stroke="#8b5cf6" stroke-width="1.5"/>
+
+          <!-- Source -->
+          <text x="510" y="258" text-anchor="end" fill="#475569" font-size="9" font-style="italic">Source: geeksforgeeks.org/dns</text>
+        </svg>
+      </div>
+
+      <h4>DNS Resolution Process</h4>
+      <ol>
+        <li><strong>Client</strong> queries Local DNS server for www.google.com</li>
+        <li><strong>Local DNS</strong> checks cache &mdash; if miss, contacts <strong>Root (.)</strong> server</li>
+        <li><strong>Root</strong> says: "I don't know google.com, ask the .com TLD server"</li>
+        <li><strong>.com TLD</strong> says: "I don't know www.google.com, ask google.com's authoritative server"</li>
+        <li><strong>Authoritative server</strong> responds with IP: 142.250.80.46</li>
+        <li><strong>Local DNS</strong> caches the result and sends IP back to client</li>
+      </ol>
+
+      <h4>Recursive vs Iterative Queries</h4>
+      <table>
+        <thead><tr><th>Feature</th><th>Recursive Query</th><th>Iterative Query</th></tr></thead>
+        <tbody>
+          <tr><td>Definition</td><td>Client asks server to return the complete answer (server does all the work)</td><td>Server returns the best answer it has, or refers to the next server to ask</td></tr>
+          <tr><td>Workload</td><td>High on DNS server</td><td>Distributed across all servers</td></tr>
+          <tr><td>Used between</td><td>Client &rarr; Local DNS server</td><td>Local DNS &rarr; Root, TLD, Authoritative servers</td></tr>
+          <tr><td>Response</td><td>Final answer (IP address)</td><td>Referral to next server (or final answer)</td></tr>
+          <tr><td>Performance</td><td>Single query, but server负载高</td><td>Multiple queries, but faster overall (caching)</td></tr>
+        </tbody>
+      </table>
+
+      <h4>DNS Record Types</h4>
+      <table>
+        <thead><tr><th>Record</th><th>Name</th><th>Purpose</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td><strong>A</strong></td><td>Address</td><td>Maps domain to IPv4 address</td><td>example.com &rarr; 93.184.216.34</td></tr>
+          <tr><td><strong>AAAA</strong></td><td>IPv6 Address</td><td>Maps domain to IPv6 address</td><td>example.com &rarr; 2606:2800:220:1::248</td></tr>
+          <tr><td><strong>CNAME</strong></td><td>Canonical Name</td><td>Alias pointing to another domain name</td><td>www.example.com &rarr; example.com</td></tr>
+          <tr><td><strong>MX</strong></td><td>Mail Exchange</td><td>Mail server for the domain (with priority)</td><td>example.com &rarr; mail.example.com (pri: 10)</td></tr>
+          <tr><td><strong>NS</strong></td><td>Name Server</td><td>Authoritative name server for the domain</td><td>example.com &rarr; ns1.example.com</td></tr>
+          <tr><td><strong>PTR</strong></td><td>Pointer</td><td>Reverse DNS lookup (IP &rarr; domain name)</td><td>34.216.184.93.in-addr.arpa &rarr; example.com</td></tr>
+          <tr><td><strong>TXT</strong></td><td>Text</td><td>Arbitrary text info (SPF, verification)</td><td>"v=spf1 include:_spf.google.com ~all"</td></tr>
+          <tr><td><strong>SOA</strong></td><td>Start of Authority</td><td>Zone metadata (primary NS, admin email, serial, timers)</td><td>ns1.example.com admin.example.com ...</td></tr>
+        </tbody>
+      </table>
+
+      <h4>DNS Caching &amp; TTL</h4>
+      <ul>
+        <li><strong>TTL (Time To Live):</strong> How long a DNS record is cached (e.g., 3600 seconds = 1 hour)</li>
+        <li>Browser cache &rarr; OS cache &rarr; Router cache &rarr; ISP DNS cache &rarr; Root/TLD/Authoritative</li>
+        <li>Lower TTL = faster propagation of changes but more DNS queries</li>
+      </ul>
+
+      <div class="trick-box">
+        <strong>Trick:</strong> DNS hierarchy: <strong>"Root &rarr; TLD &rarr; Authoritative &rarr; IP"</strong> &mdash; Think <strong>"Really Tasty Apples"</strong><br>
+        Recursive = Client asks Local DNS to "do all the work" &mdash; <strong>"Recursive = Requests completely"</strong><br>
+        Iterative = Local DNS asks servers one by one, gets referrals &mdash; <strong>"Iterative = I Try Everything"</strong><br>
+        Record types: <strong>A</strong> (IPv4), <strong>AAAA</strong> (IPv6 &mdash; 4 A's!), <strong>CNAME</strong> (alias), <strong>MX</strong> (mail), <strong>NS</strong> (nameserver), <strong>PTR</strong> (reverse)
+      </div>
+    </div></div>
+  </div>
+
+</div> <!-- End ISE section -->
+<!-- ============================================================ -->
+<!-- ESE SECTION -->
+<!-- ============================================================ -->
+<div class="section">
+  <h2><span class="num">4</span> End Semester Examination (ESE) &mdash; 60 Marks</h2>
+  <p><em>Covers ALL Units 1-6. Duration: 2H 30M. All compulsory in Part A. Answer any 4 out of 6 in Part B.</em></p>
+  <div class="blueprint">
+    <h4>Question Paper Blueprint</h4>
+    <table>
+      <thead><tr><th>Unit</th><th>Part A</th><th>Part B</th><th>Total</th></tr></thead>
+      <tbody>
+        <tr><td>Unit 1 &mdash; Introduction</td><td>1 mark</td><td>12.5 marks (Q11)</td><td>13.5</td></tr>
+        <tr><td>Unit 2 &mdash; Data Link Layer</td><td>2 marks</td><td>12.5 marks (Q12)</td><td>14.5</td></tr>
+        <tr><td>Unit 3 &mdash; Network Layer</td><td>2 marks</td><td>12.5 marks (Q13)</td><td>14.5</td></tr>
+        <tr><td>Unit 4 &mdash; Internet Layer</td><td>2 marks</td><td>12.5 marks (Q14)</td><td>14.5</td></tr>
+        <tr><td>Unit 5 &mdash; Transport Layer</td><td>2 marks</td><td>12.5 marks (Q15)</td><td>14.5</td></tr>
+        <tr><td>Unit 6 &mdash; Application Layer</td><td>1 mark</td><td>12.5 marks (Q16)</td><td>13.5</td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>10</strong></td><td><strong>50</strong></td><td><strong>60</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Part A &mdash; Compulsory (10 &times; 1 = 10 Marks)</h3>
+
+  <div class="question">
+    <p><span class="qno">Q1.</span> What is guided transmission media? Give one example. <span class="marks">[1]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+      <p><strong>Guided media</strong> (wired/bounded) &mdash; signals travel along a physical path.</p>
+      <p>Examples: <strong>Twisted pair</strong> (UTP/STP), <strong>Coaxial cable</strong>, <strong>Fiber optic</strong>.</p>
+      <p>Unguided media = wireless (Wi-Fi, satellite, infrared).</p>
+      <div class="trick-box"><strong>Trick:</strong> "Guided = Cable (signal guided along wire)" vs "Unguided = Wireless (signal through air)"</div>
+      <p style="text-align:right;color:#64748b;font-size:12px;">Source: geeksforgeeks.org/transmission-media</p>
+    </div></div>
+  </div>
+
+  <div class="question">
+    <p><span class="qno">Q2.</span> Define Bit Stuffing. <span class="marks">[1]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+      <p>Inserting an extra <strong>0</strong> after every <strong>5 consecutive 1s</strong> in the data stream.</p>
+      <p>Prevents the flag pattern <strong>01111110</strong> from appearing in data. Used in <strong>HDLC</strong>. Receiver removes (de-stuffs) the extra 0s.</p>
+      <div class="trick-box"><strong>Trick:</strong> "Bit Stuffing = After 5 ones, insert a zero"</div>
+      <p style="text-align:right;color:#64748b;font-size:12px;">Source: geeksforgeeks.org/bit-stuffing</p>
+    </div></div>
+  </div>
+
+  <div class="question">
+    <p><span class="qno">Q3.</span> What is the purpose of ICMP? <span class="marks">[1]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+      <p><strong>ICMP</strong> = Internet Control Message Protocol. Used for <strong>error reporting and diagnostics</strong>.</p>
+      <p>Used by <strong>ping</strong> and <strong>traceroute</strong>. Reports: Destination unreachable, Time exceeded. Operates at <strong>Layer 3</strong>.</p>
+      <div class="trick-box"><strong>Trick:</strong> "ICMP = I Can't Make it Packets (error reporter)"</div>
+      <p style="text-align:right;color:#64748b;font-size:12px;">Source: geeksforgeeks.org/internet-control-message-protocol</p>
+    </div></div>
+  </div>
+
+  <div class="question">
+    <p><span class="qno">Q4.</span> Expand RARP. How different from ARP? <span class="marks">[1]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+      <p><strong>RARP</strong> = Reverse Address Resolution Protocol.</p>
+      <p><strong>ARP:</strong> IP &rarr; MAC &nbsp;&nbsp;|&nbsp;&nbsp; <strong>RARP:</strong> MAC &rarr; IP.</p>
+      <p>RARP is now <strong>obsolete</strong>, replaced by <strong>DHCP</strong>.</p>
+      <div class="trick-box"><strong>Trick:</strong> "ARP = I know IP, find MAC" vs "RARP = I know MAC, find IP"</div>
+      <p style="text-align:right;color:#64748b;font-size:12px;">Source: geeksforgeeks.org/reverse-address-resolution-protocol</p>
+    </div></div>
+  </div>
+
+  <div class="question">
+    <p><span class="qno">Q5.</span> What is fragmentation in the network layer? <span class="marks">[1]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+      <p>Breaking large IP packets into smaller fragments to fit the <strong>MTU</strong> (Maximum Transmission Unit).</p>
+      <p>MTU of Ethernet = <strong>1500 bytes</strong>. Each fragment has its own header + same Identification field.</p>
+      <p><strong>IPv4:</strong> routers can fragment &nbsp;&nbsp;|&nbsp;&nbsp; <strong>IPv6:</strong> source must fragment.</p>
+      <div class="trick-box"><strong>Trick:</strong> "Fragmentation = Breaking big packet for networks with smaller MTU"</div>
+      <p style="text-align:right;color:#64748b;font-size:12px;">Source: geeksforgeeks.org/ip-fragmentation-in-network-layer</p>
+    </div></div>
+  </div>
+
+  <div class="question">
+    <p><span class="qno">Q6.</span> What is MPLS? <span class="marks">[1]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+      <p><strong>MPLS</strong> = Multi-Protocol Label Switching.</p>
+      <p>Operates between Layer 2 and Layer 3 (<strong>"Layer 2.5"</strong>). Uses <strong>labels</strong> for fast forwarding. Enables traffic engineering, VPNs, and QoS. Faster than traditional IP routing.</p>
+      <div class="trick-box"><strong>Trick:</strong> "MPLS = Multi-Protocol Label Switching = Layer 2.5 shortcut"</div>
+      <p style="text-align:right;color:#64748b;font-size:12px;">Source: geeksforgeeks.org/multi-protocol-label-switching</p>
+    </div></div>
+  </div>
+
+  <div class="question">
+    <p><span class="qno">Q7.</span> True/False: "SCTP is a message-oriented transport protocol." <span class="marks">[1]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+      <p><strong>True.</strong> SCTP preserves message boundaries (unlike TCP which is byte-stream).</p>
+      <p>Supports <strong>multi-streaming</strong>, <strong>multi-homing</strong>, and <strong>4-way handshake</strong>. Used in telecom, VoIP.</p>
+      <div class="trick-box"><strong>Trick:</strong> "SCTP = Message-oriented" vs "TCP = Byte-stream"</div>
+      <p style="text-align:right;color:#64748b;font-size:12px;">Source: geeksforgeeks.org/sctp-stream-control-transmission-protocol</p>
+    </div></div>
+  </div>
+
+  <div class="question">
+    <p><span class="qno">Q8.</span> What is the purpose of three-way handshake in TCP? <span class="marks">[1]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+      <p>To establish a <strong>reliable connection</strong> before data transfer.</p>
+      <p><strong>SYN</strong> &rarr; <strong>SYN-ACK</strong> &rarr; <strong>ACK</strong> &rarr; ESTABLISHED. Exchanges initial sequence numbers.</p>
+      <div class="trick-box"><strong>Trick:</strong> "SYN &rarr; SYN-ACK &rarr; ACK" = "Hello &rarr; Hello back &rarr; Ready!"</div>
+      <p style="text-align:right;color:#64748b;font-size:12px;">Source: geeksforgeeks.org/tcp-3-way-handshake-process</p>
+    </div></div>
+  </div>
+
+  <div class="question">
+    <p><span class="qno">Q9.</span> What is FTP used for? <span class="marks">[1]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+      <p><strong>FTP</strong> = File Transfer Protocol. Transferring files between client and server.</p>
+      <p>Two connections: <strong>Control (port 21)</strong> and <strong>Data (port 20)</strong>. Not secure (plaintext) &rarr; use <strong>SFTP</strong>/<strong>FTPS</strong>.</p>
+      <div class="trick-box"><strong>Trick:</strong> "FTP = 20 (Data) and 21 (Control)"</div>
+      <p style="text-align:right;color:#64748b;font-size:12px;">Source: geeksforgeeks.org/file-transfer-protocol</p>
+    </div></div>
+  </div>
+
+  <div class="question">
+    <p><span class="qno">Q10.</span> Differentiate between WWW and Internet. <span class="marks">[1]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+      <table>
+        <thead><tr><th>Feature</th><th>Internet</th><th>WWW</th></tr></thead>
+        <tbody>
+          <tr><td>Definition</td><td>Global network of networks (infrastructure)</td><td>Information system using HTTP (service on top of Internet)</td></tr>
+          <tr><td>Protocols</td><td>IP, TCP, UDP</td><td>HTTP, HTML</td></tr>
+          <tr><td>Scope</td><td>Includes Email, FTP, SSH, etc.</td><td>Only web pages accessed via browsers</td></tr>
+        </tbody>
+      </table>
+      <div class="trick-box"><strong>Trick:</strong> "Internet = Roads, WWW = Shops on those roads"</div>
+      <p style="text-align:right;color:#64748b;font-size:12px;">Source: geeksforgeeks.org/difference-between-internet-and-www</p>
+    </div></div>
+  </div>
+
+  <h3>Part B &mdash; Answer any 4 out of 6 (4 &times; 12.5 = 50 Marks)</h3>
+
+  <!-- Q11 -->
+  <div class="question">
+    <p><span class="qno">Q11 (Unit 1).</span> <strong>(a)</strong> Explain the TCP/IP model and compare it with the OSI model with a neat diagram. <span class="marks">[6.5 marks]</span></p>
+    <p><strong>(b)</strong> Compare UTP, STP, Coaxial and Fiber optic cables based on bandwidth, distance, cost and application. <span class="marks">[6 marks]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+      <p><strong>(a) TCP/IP vs OSI Model</strong></p>
+      <svg viewBox="0 0 520 260" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:520px;margin:12px 0;background:#0f172a;border-radius:8px;">
+        <!-- OSI Model -->
+        <rect x="10" y="5" width="160" height="24" rx="4" fill="#3b82f6"/>
+        <text x="90" y="22" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">7. Application</text>
+        <rect x="10" y="33" width="160" height="24" rx="4" fill="#6366f1"/>
+        <text x="90" y="50" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">6. Presentation</text>
+        <rect x="10" y="61" width="160" height="24" rx="4" fill="#8b5cf6"/>
+        <text x="90" y="78" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">5. Session</text>
+        <rect x="10" y="89" width="160" height="24" rx="4" fill="#a78bfa"/>
+        <text x="90" y="106" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">4. Transport</text>
+        <rect x="10" y="117" width="160" height="24" rx="4" fill="#c084fc"/>
+        <text x="90" y="134" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">3. Network</text>
+        <rect x="10" y="145" width="160" height="24" rx="4" fill="#d946ef"/>
+        <text x="90" y="162" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">2. Data Link</text>
+        <rect x="10" y="173" width="160" height="24" rx="4" fill="#ec4899"/>
+        <text x="90" y="190" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">1. Physical</text>
+        <text x="90" y="220" fill="#94a3b8" font-size="12" text-anchor="middle" font-weight="bold">OSI Model (7 Layers)</text>
+        <!-- Arrows -->
+        <line x1="175" y1="17" x2="220" y2="37" stroke="#facc15" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <line x1="175" y1="45" x2="220" y2="57" stroke="#facc15" stroke-width="2"/>
+        <line x1="175" y1="73" x2="220" y2="77" stroke="#facc15" stroke-width="2"/>
+        <line x1="175" y1="101" x2="220" y2="97" stroke="#facc15" stroke-width="2"/>
+        <line x1="175" y1="129" x2="220" y2="117" stroke="#facc15" stroke-width="2"/>
+        <line x1="175" y1="157" x2="220" y2="137" stroke="#facc15" stroke-width="2"/>
+        <line x1="175" y1="185" x2="220" y2="157" stroke="#facc15" stroke-width="2"/>
+        <defs><marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#facc15"/></marker></defs>
+        <!-- TCP/IP Model -->
+        <rect x="220" y="17" width="170" height="65" rx="4" fill="#10b981"/>
+        <text x="305" y="55" fill="#fff" font-size="12" text-anchor="middle" font-weight="bold">Application</text>
+        <rect x="220" y="90" width="170" height="30" rx="4" fill="#14b8a6"/>
+        <text x="305" y="110" fill="#fff" font-size="12" text-anchor="middle" font-weight="bold">Transport</text>
+        <rect x="220" y="126" width="170" height="30" rx="4" fill="#06b6d4"/>
+        <text x="305" y="146" fill="#fff" font-size="12" text-anchor="middle" font-weight="bold">Internet</text>
+        <rect x="220" y="162" width="170" height="30" rx="4" fill="#3b82f6"/>
+        <text x="305" y="182" fill="#fff" font-size="12" text-anchor="middle" font-weight="bold">Network Access</text>
+        <text x="305" y="220" fill="#94a3b8" font-size="12" text-anchor="middle" font-weight="bold">TCP/IP Model (4 Layers)</text>
+        <text x="260" y="250" fill="#64748b" font-size="9" text-anchor="middle">Source: geeksforgeeks.org/osi-vs-tcp-ip-model</text>
+      </svg>
+      <table>
+        <thead><tr><th>Feature</th><th>OSI</th><th>TCP/IP</th></tr></thead>
+        <tbody>
+          <tr><td>Layers</td><td>7</td><td>4</td></tr>
+          <tr><td>Approach</td><td>Theoretical (reference model)</td><td>Practical (implementation model)</td></tr>
+          <tr><td>Transport</td><td>Connection-oriented + connectionless</td><td>Connection-oriented only</td></tr>
+          <tr><td>Protocol Dependency</td><td>Generic &mdash; protocol independent</td><td>Tightly coupled to TCP/IP protocols</td></tr>
+          <tr><td>Header Size</td><td>5 bytes (min)</td><td>20 bytes (min)</td></tr>
+          <tr><td>Usage</td><td>Teaching, reference</td><td>Actual Internet communication</td></tr>
+        </tbody>
+      </table>
+
+      <p><strong>(b) Cable Comparison</strong></p>
+      <p>Transmission media is the physical path between transmitter and receiver. <strong>Guided media</strong> (wired) provides a physical conductor for signals, while <strong>unguided media</strong> (wireless) transmits through air/space.</p>
+
+      <h4>Comparison Table</h4>
+      <table>
+        <thead><tr><th>Cable Type</th><th>Bandwidth</th><th>Max Distance</th><th>EMI Resistance</th><th>Cost</th><th>Application</th></tr></thead>
+        <tbody>
+          <tr><td><strong>UTP</strong> (Cat5e/6)</td><td>1 Gbps &ndash; 10 Gbps</td><td>100 m</td><td>Low (no shielding)</td><td>Low</td><td>LAN, Ethernet, telephone</td></tr>
+          <tr><td><strong>STP</strong> (Cat5e/6)</td><td>1 Gbps &ndash; 10 Gbps</td><td>100 m</td><td>High (foil shielding)</td><td>Medium</td><td>Industrial, noisy environments</td></tr>
+          <tr><td><strong>Coaxial</strong></td><td>10 Mbps &ndash; 10 Gbps</td><td>500 m</td><td>High (double shielding)</td><td>Medium</td><td>Cable TV, broadband</td></tr>
+          <tr><td><strong>Fiber Optic (MMF)</strong></td><td>1 Gbps &ndash; 10 Gbps</td><td>2 km</td><td>Excellent (light signals)</td><td>High</td><td>Building backbone, LAN</td></tr>
+          <tr><td><strong>Fiber Optic (SMF)</strong></td><td>10 Gbps &ndash; 100+ Gbps</td><td>40+ km</td><td>Excellent</td><td>Very High</td><td>WAN, long-haul, submarine</td></tr>
+        </tbody>
+      </table>
+
+      <h4>Key Differences &mdash; UTP vs STP</h4>
+      <ul>
+        <li><strong>UTP (Unshielded Twisted Pair):</strong> No additional shielding, relies on twisting to cancel EMI. Cheaper, more flexible, most common in offices/homes.</li>
+        <li><strong>STP (Shielded Twisted Pair):</strong> Has foil/braided shield around each pair. Better EMI resistance, but more expensive, thicker, harder to install.</li>
+      </ul>
+
+      <h4>Fiber Optic &mdash; SMF vs MMF</h4>
+      <table>
+        <thead><tr><th>Feature</th><th>Single Mode Fiber (SMF)</th><th>Multi Mode Fiber (MMF)</th></tr></thead>
+        <tbody>
+          <tr><td>Core diameter</td><td>8&ndash;10 &mu;m</td><td>50&ndash;62.5 &mu;m</td></tr>
+          <tr><td>Light source</td><td>Laser (expensive)</td><td>LED (cheaper)</td></tr>
+          <tr><td>Distance</td><td>Up to 40+ km</td><td>Up to 2 km</td></tr>
+          <tr><td>Bandwidth</td><td>Very high</td><td>Moderate</td></tr>
+          <tr><td>Cost</td><td>Higher</td><td>Lower</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Key properties of fiber:</strong> Immune to EMI, no crosstalk, lightweight, high security (hard to tap), but fragile and expensive to splice.</p>
+
+      <h4>How TCP/IP Layers Map to OSI</h4>
+      <p>TCP/IP <strong>Application layer</strong> combines OSI's Application, Presentation, and Session layers. TCP/IP <strong>Network Access layer</strong> combines OSI's Data Link and Physical layers. TCP/IP was designed for practical implementation; OSI was designed as a theoretical reference model.</p>
+      <div class="trick-box">
+        <strong>Trick:</strong> "UTP = cheap short, Fiber = expensive far, Coax = cable TV, STP = shielded factory"<br>
+        "SMF = Single core, Long distance (laser). MMF = Multi core, Short distance (LED)"<br>
+        "TCP/IP merged OSI top 3 into Application, bottom 2 into Network Access"
+      </div>
+      <p style="text-align:right;color:#64748b;font-size:12px;">Source: geeksforgeeks.org/transmission-media</p>
+    </div></div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="question">
+    <p><span class="qno">Q12 (Unit 2).</span> <strong>(a)</strong> Explain the Sliding Window Protocol. Compare Go-Back-N and Selective Repeat ARQ. <span class="marks">[6.5 marks]</span></p>
+    <p><strong>(b)</strong> Draw the Ethernet frame format (IEEE 802.3). Explain how a switch learns MAC addresses. <span class="marks">[6 marks]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+      <p><strong>(a) Sliding Window Protocol</strong></p>
+      <svg viewBox="0 0 520 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:520px;margin:12px 0;background:#0f172a;border-radius:8px;">
+        <text x="260" y="18" fill="#94a3b8" font-size="11" text-anchor="middle">Sender's Window (size = 4)</text>
+        <rect x="20" y="30" width="50" height="40" rx="4" fill="#22c55e"/>
+        <text x="45" y="55" fill="#fff" font-size="12" text-anchor="middle" font-weight="bold">F0</text>
+        <rect x="76" y="30" width="50" height="40" rx="4" fill="#22c55e"/>
+        <text x="101" y="55" fill="#fff" font-size="12" text-anchor="middle" font-weight="bold">F1</text>
+        <rect x="132" y="30" width="50" height="40" rx="4" fill="#22c55e"/>
+        <text x="157" y="55" fill="#fff" font-size="12" text-anchor="middle" font-weight="bold">F2</text>
+        <rect x="188" y="30" width="50" height="40" rx="4" fill="#3b82f6"/>
+        <text x="213" y="55" fill="#fff" font-size="12" text-anchor="middle" font-weight="bold">F3</text>
+        <rect x="244" y="30" width="50" height="40" rx="4" fill="#6b7280"/>
+        <text x="269" y="55" fill="#9ca3af" font-size="12" text-anchor="middle">F4</text>
+        <rect x="300" y="30" width="50" height="40" rx="4" fill="#6b7280"/>
+        <text x="325" y="55" fill="#9ca3af" font-size="12" text-anchor="middle">F5</text>
+        <rect x="356" y="30" width="50" height="40" rx="4" fill="#6b7280"/>
+        <text x="381" y="55" fill="#9ca3af" font-size="12" text-anchor="middle">F6</text>
+        <rect x="412" y="30" width="50" height="40" rx="4" fill="#6b7280"/>
+        <text x="437" y="55" fill="#9ca3af" font-size="12" text-anchor="middle">F7</text>
+        <text x="45" y="90" fill="#22c55e" font-size="9" text-anchor="middle">Sent, ACK'd</text>
+        <text x="213" y="90" fill="#3b82f6" font-size="9" text-anchor="middle">Sent, unACK'd</text>
+        <text x="381" y="90" fill="#6b7280" font-size="9" text-anchor="middle">Not yet sent</text>
+        <text x="260" y="112" fill="#64748b" font-size="9" text-anchor="middle">Source: geeksforgeeks.org/sliding-window-protocol</text>
+      </svg>
+
+      <p><strong>Sliding Window Protocol</strong> enables efficient data transfer by allowing the sender to transmit multiple frames before receiving ACKs. The sender maintains a <strong>window</strong> of frames it can send without waiting for ACKs. When an ACK arrives, the window "slides" forward.</p>
+
+      <p><strong>Key Concepts:</strong></p>
+      <ul>
+        <li><strong>Window Size (W):</strong> Maximum number of unacknowledged frames the sender can have in transit.</li>
+        <li><strong>Send Window:</strong> Tracks frames sent but not yet ACK'd (Frames 0-3 in diagram above).</li>
+        <li><strong>Sequence Numbers:</strong> Each frame gets a unique number (0 to 2<sup>n</sup>-1). For n bits, sequence numbers cycle.</li>
+        <li><strong>Cumulative ACK:</strong> ACK(n) means "all frames up to n have been received."</li>
+        <li><strong>Utilization:</strong> Without sliding window, sender utilization = T<sub>trans</sub> / (2 &times; T<sub>prop</sub> + T<sub>trans</sub>). With window, much higher throughput.</li>
+      </ul>
+
+      <p><strong>Stop-and-Wait vs Sliding Window:</strong></p>
+      <ul>
+        <li><strong>Stop-and-Wait:</strong> Send 1 frame, wait for ACK. Window size = 1. Very low utilization on high-latency links.</li>
+        <li><strong>Sliding Window:</strong> Send W frames before ACK. Window size = W. Pipelining greatly improves utilization.</li>
+      </ul>
+
+      <h4>Go-Back-N (GBN) vs Selective Repeat (SR)</h4>
+      <table>
+        <thead><tr><th>Feature</th><th>Go-Back-N (GBN)</th><th>Selective Repeat (SR)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Error Handling</strong></td><td>Retransmit ALL frames from the error frame onward (retransmit the entire window)</td><td>Retransmit ONLY the errored/lost frame</td></tr>
+          <tr><td><strong>Sender Window</strong></td><td>W &le; 2<sup>n</sup> - 1</td><td>W &le; 2<sup>n-1</sup></td></tr>
+          <tr><td><strong>Receiver Window</strong></td><td>1 (always expects in-order)</td><td>&gt; 1 (accepts out-of-order, buffers them)</td></tr>
+          <tr><td><strong>Buffering</strong></td><td>Out-of-order frames DISCARDED</td><td>Out-of-order frames BUFFERED until missing frames arrive</td></tr>
+          <tr><td><strong>ACK Type</strong></td><td>Cumulative ACK only</td><td>Cumulative + Individual ACKs</td></tr>
+          <tr><td><strong>Efficiency</strong></td><td>Lower &mdash; redundant retransmissions</td><td>Higher &mdash; selective retransmission</td></tr>
+          <tr><td><strong>Complexity</strong></td><td>Simple sender &amp; receiver</td><td>Complex receiver (requires buffering)</td></tr>
+          <tr><td><strong>Best For</strong></td><td>Simple, low-error networks</td><td>High-error or high-latency networks</td></tr>
+        </tbody>
+      </table>
+
+      <h4>GBN Example</h4>
+      <p>Sender sends frames 0, 1, 2, 3, 4. Frame 2 is lost. Receiver gets 0, 1, &times;, 3, 4. Since receiver expects in-order, it DISCARDS frames 3 and 4. Sender detects timeout for frame 2 and retransmits frames 2, 3, 4 (entire window from error onward).</p>
+
+      <h4>SR Example</h4>
+      <p>Sender sends frames 0, 1, 2, 3, 4. Frame 2 is lost. Receiver gets 0, 1, &times;, 3, 4. Receiver BUFFERS frames 3 and 4, sends individual ACKs for 0, 1, 3, 4. Sender retransmits ONLY frame 2. Receiver delivers all frames in order.</p>
+
+      <p><strong>(b) Ethernet Frame Format (IEEE 802.3)</strong></p>
+      <svg viewBox="0 0 520 75" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:520px;margin:12px 0;background:#0f172a;border-radius:8px;">
+        <rect x="5" y="15" width="70" height="30" rx="3" fill="#3b82f6"/>
+        <text x="40" y="34" fill="#fff" font-size="9" text-anchor="middle" font-weight="bold">Preamble</text>
+        <rect x="80" y="15" width="55" height="30" rx="3" fill="#6366f1"/>
+        <text x="107" y="34" fill="#fff" font-size="9" text-anchor="middle" font-weight="bold">SFD</text>
+        <rect x="140" y="15" width="60" height="30" rx="3" fill="#22c55e"/>
+        <text x="170" y="34" fill="#fff" font-size="9" text-anchor="middle" font-weight="bold">Dest MAC</text>
+        <rect x="205" y="15" width="55" height="30" rx="3" fill="#14b8a6"/>
+        <text x="232" y="34" fill="#fff" font-size="9" text-anchor="middle" font-weight="bold">Src MAC</text>
+        <rect x="265" y="15" width="40" height="30" rx="3" fill="#f59e0b"/>
+        <text x="285" y="34" fill="#000" font-size="9" text-anchor="middle" font-weight="bold">Len</text>
+        <rect x="310" y="15" width="60" height="30" rx="3" fill="#ef4444"/>
+        <text x="340" y="34" fill="#fff" font-size="9" text-anchor="middle" font-weight="bold">Data</text>
+        <rect x="375" y="15" width="40" height="30" rx="3" fill="#8b5cf6"/>
+        <text x="395" y="34" fill="#fff" font-size="9" text-anchor="middle" font-weight="bold">FCS</text>
+        <text x="260" y="65" fill="#64748b" font-size="9" text-anchor="middle">Source: geeksforgeeks.org/ethernet-frame-format</text>
+      </svg>
+
+      <h4>Field Descriptions</h4>
+      <table>
+        <thead><tr><th>Field</th><th>Size</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Preamble</strong></td><td>7 bytes (56 bits)</td><td>Alternating 1s and 0s (101010...) for clock synchronization between sender and receiver</td></tr>
+          <tr><td><strong>SFD</strong> (Start Frame Delimiter)</td><td>1 byte (8 bits)</td><td>Pattern 10101011 &mdash; marks end of preamble and start of actual frame</td></tr>
+          <tr><td><strong>Destination MAC</strong></td><td>6 bytes (48 bits)</td><td>MAC address of receiving device. Broadcast = FF:FF:FF:FF:FF:FF</td></tr>
+          <tr><td><strong>Source MAC</strong></td><td>6 bytes (48 bits)</td><td>MAC address of sending device (always unicast)</td></tr>
+          <tr><td><strong>Type/Length</strong></td><td>2 bytes (16 bits)</td><td>If &ge; 1536: EtherType (e.g., 0x0800 = IPv4, 0x0806 = ARP). If &le; 1500: payload length</td></tr>
+          <tr><td><strong>Data/Payload</strong></td><td>46 &ndash; 1500 bytes</td><td>Actual network layer packet (IPv4/IPv6). Minimum 46 bytes (padded if shorter)</td></tr>
+          <tr><td><strong>FCS</strong> (Frame Check Sequence)</td><td>4 bytes (32 bits)</td><td>CRC-32 checksum for error detection. Receiver recalculates; if mismatch &rarr; frame dropped</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Minimum frame size:</strong> 64 bytes (7+1+6+6+2+46+4 = 72 including preamble/SFD, 64 without). Maximum: 1518 bytes (1514 without preamble/SFD). The minimum size ensures collision detection works in CSMA/CD.</p>
+
+      <h4>Switch Operation — MAC Learning</h4>
+      <p>When a frame arrives at a switch port:</p>
+      <ol>
+        <li><strong>Learn:</strong> Switch reads the <strong>Source MAC</strong> and maps it to the incoming port in its <strong>MAC Address Table</strong> (CAM table). Entry: {MAC:Port, TTL}.</li>
+        <li><strong>Look up:</strong> Switch reads the <strong>Destination MAC</strong> and checks its MAC table.</li>
+        <li><strong>Forward or Flood:</strong>
+          <ul>
+            <li>If destination MAC is in table &rarr; <strong>forward</strong> to the mapped port only</li>
+            <li>If destination MAC is <strong>NOT</strong> in table &rarr; <strong>flood</strong> to all ports except source (<strong>unknown unicast flooding</strong>)</li>
+            <li>If destination = broadcast (FF:FF:FF:FF:FF:FF) &rarr; <strong>flood</strong> to all ports</li>
+          </ul>
+        </li>
+        <li><strong>Aging:</strong> Entries expire after a timeout (default ~300 seconds) to handle device movement.</li>
+      </ol>
+      <p><strong>Switch vs Hub:</strong> Switch creates separate collision domains per port (full-duplex). Hub = shared medium, single collision domain (half-duplex).</p>
+
+      <div class="trick-box">
+        <strong>Trick:</strong> "Switch learns from SOURCE, forwards based on DESTINATION"<br>
+        "Preamble = Clock sync, SFD = Frame start, FCS = Error check"<br>
+        "64 bytes minimum = Collision detection works (round-trip time &times; bandwidth)"
+      </div>
+      <p style="text-align:right;color:#64748b;font-size:12px;">Source: geeksforgeeks.org/ethernet-frame-format</p>
+    </div></div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="question">
+    <p><span class="qno">Q13 (Unit 3).</span> <strong>(a)</strong> Explain the IPv4 header format with a diagram. Compare IPv4 and IPv6. <span class="marks">[6 marks]</span></p>
+    <p><strong>(b)</strong> Explain BGP path vector mechanism. How does BGP differ from OSPF? <span class="marks">[6.5 marks]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+      <p><strong>(a) IPv4 Header Format</strong></p>
+      <svg viewBox="0 0 520 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:520px;margin:12px 0;background:#0f172a;border-radius:8px;">
+        <text x="260" y="14" fill="#94a3b8" font-size="10" text-anchor="middle">IPv4 Header (20 bytes minimum)</text>
+        <!-- Row 1 -->
+        <rect x="5" y="22" width="60" height="22" rx="2" fill="#3b82f6"/>
+        <text x="35" y="37" fill="#fff" font-size="8" text-anchor="middle">Version(4)</text>
+        <rect x="68" y="22" width="60" height="22" rx="2" fill="#6366f1"/>
+        <text x="98" y="37" fill="#fff" font-size="8" text-anchor="middle">IHL(4)</text>
+        <rect x="131" y="22" width="100" height="22" rx="2" fill="#22c55e"/>
+        <text x="181" y="37" fill="#fff" font-size="8" text-anchor="middle">DSCP(6) + ECN(2)</text>
+        <rect x="234" y="22" width="100" height="22" rx="2" fill="#f59e0b"/>
+        <text x="284" y="37" fill="#fff" font-size="8" text-anchor="middle">Total Length(16)</text>
+        <rect x="337" y="22" width="80" height="22" rx="2" fill="#ef4444"/>
+        <text x="377" y="37" fill="#fff" font-size="8" text-anchor="middle">ID(16)</text>
+        <rect x="420" y="22" width="90" height="22" rx="2" fill="#8b5cf6"/>
+        <text x="465" y="37" fill="#fff" font-size="8" text-anchor="middle">Flags(3)+Frag(13)</text>
+        <!-- Row 2 -->
+        <rect x="5" y="48" width="60" height="22" rx="2" fill="#14b8a6"/>
+        <text x="35" y="63" fill="#fff" font-size="8" text-anchor="middle">TTL(8)</text>
+        <rect x="68" y="48" width="60" height="22" rx="2" fill="#ec4899"/>
+        <text x="98" y="63" fill="#fff" font-size="8" text-anchor="middle">Proto(8)</text>
+        <rect x="131" y="48" width="120" height="22" rx="2" fill="#06b6d4"/>
+        <text x="191" y="63" fill="#fff" font-size="8" text-anchor="middle">Header Checksum(16)</text>
+        <rect x="254" y="48" width="130" height="22" rx="2" fill="#a78bfa"/>
+        <text x="319" y="63" fill="#fff" font-size="8" text-anchor="middle">Source IP(32)</text>
+        <rect x="387" y="48" width="125" height="22" rx="2" fill="#d946ef"/>
+        <text x="449" y="63" fill="#fff" font-size="8" text-anchor="middle">Dest IP(32)</text>
+        <text x="260" y="95" fill="#94a3b8" font-size="9" text-anchor="middle">Options (variable, if IHL &gt; 5)</text>
+        <rect x="5" y="75" width="507" height="18" rx="2" fill="#374151" stroke="#4b5563" stroke-dasharray="4"/>
+        <text x="260" y="115" fill="#64748b" font-size="9" text-anchor="middle">Source: geeksforgeeks.org/ipv4-header-format</text>
+      </svg>
+
+      <h4>IPv4 Header Field Descriptions</h4>
+      <table>
+        <thead><tr><th>Field</th><th>Size</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Version</strong></td><td>4 bits</td><td>IP version (4 for IPv4)</td></tr>
+          <tr><td><strong>IHL</strong> (Internet Header Length)</td><td>4 bits</td><td>Header length in 32-bit words (min = 5 = 20 bytes)</td></tr>
+          <tr><td><strong>DSCP + ECN</strong></td><td>8 bits</td><td>Quality of Service: Differentiated Services (priority) + ECN (congestion notification)</td></tr>
+          <tr><td><strong>Total Length</strong></td><td>16 bits</td><td>Total packet size = header + data (max 65,535 bytes)</td></tr>
+          <tr><td><strong>Identification</strong></td><td>16 bits</td><td>Unique ID for each packet; used for reassembly of fragments</td></tr>
+          <tr><td><strong>Flags</strong></td><td>3 bits</td><td>MF (More Fragments), DF (Don't Fragment), Reserved</td></tr>
+          <tr><td><strong>Fragment Offset</strong></td><td>13 bits</td><td>Position of this fragment's data in the original packet (in 8-byte units)</td></tr>
+          <tr><td><strong>TTL</strong></td><td>8 bits</td><td>Decremented by 1 at each router; packet dropped when TTL = 0 (prevents infinite loops)</td></tr>
+          <tr><td><strong>Protocol</strong></td><td>8 bits</td><td>Upper-layer protocol: 6 = TCP, 17 = UDP, 1 = ICMP</td></tr>
+          <tr><td><strong>Header Checksum</strong></td><td>16 bits</td><td>1's complement sum of header; used for error detection (recalculated at each hop)</td></tr>
+          <tr><td><strong>Source IP</strong></td><td>32 bits</td><td>IP address of the sender</td></tr>
+          <tr><td><strong>Destination IP</strong></td><td>32 bits</td><td>IP address of the receiver</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Options (variable):</strong> Record Route, Strict Source Route, Loose Source Route, Timestamp. Rarely used today (increases header size, slow processing).</p>
+
+      <h4>IPv4 vs IPv6</h4>
+      <table>
+        <thead><tr><th>Feature</th><th>IPv4</th><th>IPv6</th></tr></thead>
+        <tbody>
+          <tr><td>Address Size</td><td>32 bits (4 bytes)</td><td>128 bits (16 bytes)</td></tr>
+          <tr><td>Address Space</td><td>&asymp; 4.3 billion</td><td>3.4 &times; 10<sup>38</sup></td></tr>
+          <tr><td>Address Notation</td><td>Dotted decimal (192.168.1.1)</td><td>Hex colon (2001:0db8:85a3::8a2e:0370:7334)</td></tr>
+          <tr><td>Header</td><td>20 bytes + options (variable)</td><td>40 bytes (fixed, no options)</td></tr>
+          <tr><td>Checksum</td><td>Yes (header)</td><td>No (faster processing, upper-layer handles)</td></tr>
+          <tr><td>Fragmentation</td><td>Routers + source can fragment</td><td>Source only (Path MTU Discovery)</td></tr>
+          <tr><td>Configuration</td><td>DHCP / manual / ARP</td><td>SLAAC / DHCPv6 / NDP (replaces ARP)</td></tr>
+          <tr><td>IPSec</td><td>Optional</td><td>Mandatory (built-in security)</td></tr>
+          <tr><td>Broadcast</td><td>Yes (255.255.255.255)</td><td>No (uses multicast/anycast instead)</td></tr>
+          <tr><td>Header fields</td><td>12 fields</td><td>8 fields (simplified)</td></tr>
+        </tbody>
+      </table>
+      <div class="trick-box"><strong>Trick:</strong> "IPv4 = 32-bit, 12 header fields, has checksum + broadcast + fragmentation at routers. IPv6 = 128-bit, 8 header fields, no checksum, no broadcast, no router fragmentation"</div>
+
+      <p><strong>(b) BGP Path Vector Mechanism</strong></p>
+      <p><strong>BGP</strong> (Border Gateway Protocol) is the <strong>de facto inter-domain routing protocol</strong> used between Autonomous Systems (AS) on the Internet backbone. It is a <strong>path vector</strong> protocol &mdash; not distance vector, not link state.</p>
+
+      <p><strong>Autonomous System (AS):</strong> A collection of routers under a single administrative domain (e.g., an ISP, a university). Each AS has a unique AS Number (ASN).</p>
+
+      <h4>How BGP Works</h4>
+      <ol>
+        <li><strong>BGP Peers:</strong> Two routers running BGP establish a <strong>TCP connection</strong> (port 179) called a BGP session.</li>
+        <li><strong>Open Message:</strong> Peers exchange OPEN messages to establish parameters (AS number, hold time, BGP ID).</li>
+        <li><strong>Update Message:</strong> Peers exchange UPDATE messages containing:
+          <ul>
+            <li><strong>AS_PATH:</strong> List of AS numbers the route has traversed (e.g., [AS100, AS200, AS300])</li>
+            <li><strong>NEXT_HOP:</strong> IP address of the next hop router</li>
+            <li><strong>ORIGIN:</strong> How the route was learned (IGP, EGP, Incomplete)</li>
+            <li><strong>LOCAL_PREF:</strong> Preference for exit point within AS (higher = preferred)</li>
+            <li><strong>MED</strong> (Multi-Exit Discriminator): Hint to neighbor AS about preferred entry point (lower = preferred)</li>
+          </ul>
+        </li>
+        <li><strong>Keepalive:</strong> Sent every 60 seconds to maintain the session.</li>
+        <li><strong>Path Selection:</strong> BGP uses a complex best-path algorithm (not just shortest path):
+          <ol>
+            <li>Local Pref (highest) &rarr; AS Path length (shortest) &rarr; Origin type &rarr; MED (lowest) &rarr; eBGP over iBGP &rarr; IGP metric to NEXT_HOP (lowest)</li>
+          </ol>
+        </li>
+      </ol>
+
+      <h4>BGP Loop Prevention</h4>
+      <p>When a BGP router receives an UPDATE with its <strong>own AS number</strong> in the AS_PATH, it <strong>rejects the route</strong>. This is the primary loop prevention mechanism. Unlike DV protocols that rely on split horizon/poison reverse, BGP's AS_PATH provides explicit loop detection.</p>
+
+      <h4>eBGP vs iBGP</h4>
+      <table>
+        <thead><tr><th>Feature</th><th>eBGP (External)</th><th>iBGP (Internal)</th></tr></thead>
+        <tbody>
+          <tr><td>Between</td><td>Different ASes (ISP to ISP)</td><td>Same AS (router to router)</td></tr>
+          <tr><td>TTL</td><td>1 (directly connected)</td><td>255 (can traverse multiple hops)</td></tr>
+          <tr><td>Next Hop</td><td>Changed to self</td><td>Preserved (next-hop must be reachable via IGP)</td></tr>
+          <tr><td>Use</td><td>Internet backbone peering</td><td>Distributing external routes within AS</td></tr>
+        </tbody>
+      </table>
+
+      <h4>BGP vs OSPF</h4>
+      <table>
+        <thead><tr><th>Feature</th><th>BGP</th><th>OSPF</th></tr></thead>
+        <tbody>
+          <tr><td>Type</td><td>Path Vector (exterior gateway)</td><td>Link State (interior gateway)</td></tr>
+          <tr><td>Scope</td><td>Inter-AS (between ISPs, autonomous systems)</td><td>Intra-AS (within an organization)</td></tr>
+          <tr><td>Metric</td><td>Policy-based (AS path, LOCAL_PREF, MED)</td><td>Cost (bandwidth-based)</td></tr>
+          <tr><td>Algorithm</td><td>Best path selection (multi-attribute)</td><td>Dijkstra SPF</td></tr>
+          <tr><td>Transport</td><td>TCP port 179 (reliable)</td><td>IP Protocol 89 (direct, no TCP)</td></tr>
+          <tr><td>Convergence</td><td>Slower (policy-based, incremental)</td><td>Faster (LSA flooding, full topology)</td></tr>
+          <tr><td>Scalability</td><td>Very high (Internet backbone: 900K+ routes)</td><td>Medium (enterprise/ISP, area hierarchy)</td></tr>
+          <tr><td>Loop Prevention</td><td>AS_PATH (reject routes with own ASN)</td><td>SPF tree is inherently loop-free</td></tr>
+        </tbody>
+      </table>
+      <div class="trick-box">
+        <strong>Trick:</strong> "BGP = Between AS (AS path = list of hop ASes, policy-based)" vs "OSPF = Inside AS (link cost metric, Dijkstra SPF)"<br>
+        "eBGP = External (between ISPs, TTL=1)" vs "iBGP = Internal (within AS, TTL=255)"<br>
+        "BGP on TCP 179, OSPF on IP Protocol 89"
+      </div>
+      <p style="text-align:right;color:#64748b;font-size:12px;">Source: geeksforgeeks.org/border-gateway-protocol</p>
+    </div></div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="question">
+    <p><span class="qno">Q14 (Unit 4).</span> <strong>(a)</strong> Explain NAT with its types: Static, Dynamic and PAT. <span class="marks">[6 marks]</span></p>
+    <p><strong>(b)</strong> What are the types of VPNs? Explain IPsec tunneling in detail. <span class="marks">[6.5 marks]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+      <p><strong>(a) Network Address Translation (NAT)</strong></p>
+      <svg viewBox="0 0 500 150" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:500px;margin:12px 0;background:#0f172a;border-radius:8px;">
+        <!-- Private side -->
+        <rect x="5" y="40" width="60" height="30" rx="3" fill="#6366f1"/>
+        <text x="35" y="59" fill="#fff" font-size="8" text-anchor="middle">PC1</text>
+        <rect x="5" y="80" width="60" height="30" rx="3" fill="#6366f1"/>
+        <text x="35" y="99" fill="#fff" font-size="8" text-anchor="middle">PC2</text>
+        <!-- Router/NAT -->
+        <rect x="100" y="30" width="80" height="90" rx="6" fill="#f59e0b"/>
+        <text x="140" y="65" fill="#000" font-size="9" text-anchor="middle" font-weight="bold">NAT</text>
+        <text x="140" y="80" fill="#000" font-size="7" text-anchor="middle">Router</text>
+        <text x="140" y="100" fill="#000" font-size="7" text-anchor="middle">192.168.1.1</text>
+        <!-- Public side -->
+        <rect x="220" y="55" width="80" height="30" rx="3" fill="#22c55e"/>
+        <text x="260" y="74" fill="#fff" font-size="8" text-anchor="middle">203.0.113.1</text>
+        <rect x="330" y="40" width="80" height="60" rx="6" fill="#ef4444"/>
+        <text x="370" y="75" fill="#fff" font-size="10" text-anchor="middle" font-weight="bold">Internet</text>
+        <!-- Arrows -->
+        <line x1="65" y1="55" x2="100" y2="60" stroke="#94a3b8" stroke-width="1.5"/>
+        <line x1="65" y1="95" x2="100" y2="85" stroke="#94a3b8" stroke-width="1.5"/>
+        <line x1="180" y1="70" x2="220" y2="70" stroke="#facc15" stroke-width="1.5"/>
+        <line x1="300" y1="70" x2="330" y2="70" stroke="#94a3b8" stroke-width="1.5"/>
+        <!-- Labels -->
+        <text x="35" y="130" fill="#818cf8" font-size="7" text-anchor="middle">Private IPs</text>
+        <text x="140" y="130" fill="#f59e0b" font-size="7" text-anchor="middle">Translates</text>
+        <text x="260" y="130" fill="#22c55e" font-size="7" text-anchor="middle">Public IP</text>
+        <text x="250" y="145" fill="#64748b" font-size="9" text-anchor="middle">Source: geeksforgeeks.org/network-address-translation</text>
+      </svg>
+
+      <p><strong>NAT</strong> translates private (RFC 1918) IP addresses to public IP addresses at the router. This conserves public IP addresses, provides basic security (hides internal topology), and enables internet access for multiple devices using a single public IP.</p>
+
+      <h4>Private IP Ranges (RFC 1918)</h4>
+      <table>
+        <thead><tr><th>Class</th><th>Range</th><th>CIDR</th><th>Hosts</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td>10.0.0.0 &ndash; 10.255.255.255</td><td>10.0.0.0/8</td><td>16.7 million</td></tr>
+          <tr><td>B</td><td>172.16.0.0 &ndash; 172.31.255.255</td><td>172.16.0.0/12</td><td>1 million</td></tr>
+          <tr><td>C</td><td>192.168.0.0 &ndash; 192.168.255.255</td><td>192.168.0.0/16</td><td>65,536</td></tr>
+        </tbody>
+      </table>
+
+      <h4>NAT Types</h4>
+      <table>
+        <thead><tr><th>Type</th><th>Mapping</th><th>Description</th><th>Use Case</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Static NAT</strong></td><td>1:1 (fixed)</td><td>One private IP permanently mapped to one public IP</td><td>Servers (web, mail) needing public access</td></tr>
+          <tr><td><strong>Dynamic NAT</strong></td><td>1:1 (pool)</td><td>Maps private IPs to a <strong>pool</strong> of public IPs. First available public IP is assigned. No port translation.</td><td>Organization with limited public IPs, devices share pool</td></tr>
+          <tr><td><strong>PAT / NAPT</strong></td><td>N:1</td><td>Many private IPs share <strong>ONE</strong> public IP using different <strong>port numbers</strong>. Maintains NAT translation table with {Private IP:Port &harr; Public IP:Port}.</td><td>Home routers (most common). Supports 65,000+ simultaneous connections.</td></tr>
+        </tbody>
+      </table>
+
+      <h4>PAT Translation Table Example</h4>
+      <table>
+        <thead><tr><th>Private (Inside Local)</th><th>Public (Inside Global)</th></tr></thead>
+        <tbody>
+          <tr><td>192.168.1.10:12345</td><td>203.0.113.1:40001</td></tr>
+          <tr><td>192.168.1.11:54321</td><td>203.0.113.1:40002</td></tr>
+          <tr><td>192.168.1.10:12346</td><td>203.0.113.1:40003</td></tr>
+        </tbody>
+      </table>
+
+      <p><strong>NAT Limitations:</strong> Breaks end-to-end connectivity (problems with P2P, VoIP), complicates debugging, requires stateful tracking, some protocols (FTP active mode) need ALG (Application Layer Gateway).</p>
+
+      <div class="trick-box">
+        <strong>Trick:</strong> "Static = Fixed 1:1, Dynamic = Pool 1:1, PAT = Many:1 with Port numbers"<br>
+        "PAT uses port numbers &mdash; think P for Port, P for PAT"<br>
+        "Private IPs never cross the internet router (RFC 1918)"
+      </div>
+
+      <p><strong>(b) VPN Types and IPsec</strong></p>
+      <p>A <strong>VPN (Virtual Private Network)</strong> creates an encrypted tunnel over a public network (Internet) to provide secure, private communication between remote users or networks.</p>
+
+      <h4>VPN Types</h4>
+      <table>
+        <thead><tr><th>VPN Type</th><th>Description</th><th>Use Case</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Site-to-Site</strong></td><td>Connects two entire networks over the Internet. Both ends use VPN gateways (routers/firewalls).</td><td>Enterprise WAN (branch to HQ)</td><td>Cisco ASA, pfSense</td></tr>
+          <tr><td><strong>Remote Access</strong></td><td>Individual user connects to a private network. Client software installed on user's device.</td><td>Work-from-home employees</td><td>OpenVPN, WireGuard</td></tr>
+        </tbody>
+      </table>
+
+      <h4>VPN Protocols Comparison</h4>
+      <table>
+        <thead><tr><th>Protocol</th><th>Layer</th><th>Encryption</th><th>Speed</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td><strong>IPsec</strong></td><td>Network (L3)</td><td>AES-256</td><td>Fast</td><td>Site-to-site VPN</td></tr>
+          <tr><td><strong>OpenVPN</strong></td><td>Application (L7)</td><td>AES-256</td><td>Moderate</td><td>Remote access VPN</td></tr>
+          <tr><td><strong>WireGuard</strong></td><td>Network (L3)</td><td>ChaCha20</td><td>Very Fast</td><td>Modern VPN</td></tr>
+          <tr><td><strong>L2TP/IPsec</strong></td><td>Data Link (L2)</td><td>IPsec encryption</td><td>Moderate</td><td>Remote access</td></tr>
+        </tbody>
+      </table>
+
+      <h4>IPsec (IP Security) &mdash; In Detail</h4>
+      <p>IPsec is a framework of protocols that provides <strong>encryption</strong>, <strong>authentication</strong>, and <strong>integrity</strong> at the Network Layer. It operates in two modes with two main protocols:</p>
+
+      <h4>IPsec Protocols</h4>
+      <table>
+        <thead><tr><th>Protocol</th><th>Full Name</th><th>Provides</th><th>Encrypts?</th></tr></thead>
+        <tbody>
+          <tr><td><strong>AH</strong></td><td>Authentication Header</td><td>Authentication + Integrity + Anti-replay</td><td><strong>No</strong> (data visible)</td></tr>
+          <tr><td><strong>ESP</strong></td><td>Encapsulating Security Payload</td><td>Authentication + Integrity + <strong>Encryption</strong></td><td><strong>Yes</strong></td></tr>
+        </tbody>
+      </table>
+
+      <h4>IPsec Modes</h4>
+      <table>
+        <thead><tr><th>Mode</th><th>What's Encrypted</th><th>Header Added</th><th>Use Case</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Transport Mode</strong></td><td>Only the <strong>payload</strong> (data); original IP header remains</td><td>IPsec header inserted between IP header and payload</td><td>End-to-end (host-to-host) security</td></tr>
+          <tr><td><strong>Tunnel Mode</strong></td><td><strong>Entire original packet</strong> + new IP header added</td><td>Entire original packet encapsulated inside new IP packet</td><td>VPN gateways (site-to-site, remote access)</td></tr>
+        </tbody>
+      </table>
+
+      <p><strong>IPsec Handshake (IKE - Internet Key Exchange):</strong></p>
+      <ol>
+        <li><strong>IKE Phase 1 (SA Establishment):</strong> Peers negotiate security parameters (encryption algorithm, hash, authentication method), establish a secure channel (ISAKMP SA).</li>
+        <li><strong>IKE Phase 2 (IPsec SA):</strong> Negotiate IPsec SA parameters (protocol AH/ESP, mode, keys). Create IPSec SA for actual data protection.</li>
+        <li><strong>Data Transfer:</strong> Encrypted/authenticated data transfer using ESP or AH.</li>
+        <li><strong>Teardown:</strong> Delete SA when session ends.</li>
+      </ol>
+
+      <h4>AH vs ESP &mdash; Key Difference</h4>
+      <p>AH authenticates the entire packet (including IP header), but <strong>does NOT encrypt</strong>. ESP encrypts the payload and optionally authenticates the entire packet. ESP is more commonly used because it provides confidentiality (encryption). AH is mainly used when only integrity is needed.</p>
+
+      <div class="trick-box">
+        <strong>Trick:</strong> "Tunnel Mode = entire packet wrapped (VPN) &mdash; like putting a sealed letter inside a new envelope"<br>
+        "Transport Mode = only payload encrypted (host-to-host) &mdash; like putting a seal on the letter inside"<br>
+        "AH = Authenticate only (no encryption), ESP = Encrypt + Authenticate"<br>
+        "IPsec works at L3 (Network Layer) &mdash; transparent to applications"
+      </div>
+      <p style="text-align:right;color:#64748b;font-size:12px;">Source: geeksforgeeks.org/ipsec-protocol</p>
+    </div></div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="question">
+    <p><span class="qno">Q15 (Unit 5).</span> <strong>(a)</strong> Explain the TCP segment header format. Describe the three-way handshake with sequence numbers. <span class="marks">[6.5 marks]</span></p>
+    <p><strong>(b)</strong> Compare TCP and SCTP with their features. <span class="marks">[6 marks]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+      <p><strong>(a) TCP Segment Header</strong></p>
+      <svg viewBox="0 0 520 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:520px;margin:12px 0;background:#0f172a;border-radius:8px;">
+        <text x="260" y="14" fill="#94a3b8" font-size="10" text-anchor="middle">TCP Header (20 bytes minimum)</text>
+        <!-- Row 1 -->
+        <rect x="5" y="22" width="125" height="22" rx="2" fill="#3b82f6"/>
+        <text x="67" y="37" fill="#fff" font-size="8" text-anchor="middle">Source Port (16)</text>
+        <rect x="133" y="22" width="125" height="22" rx="2" fill="#6366f1"/>
+        <text x="195" y="37" fill="#fff" font-size="8" text-anchor="middle">Destination Port (16)</text>
+        <rect x="261" y="22" width="125" height="22" rx="2" fill="#22c55e"/>
+        <text x="323" y="37" fill="#fff" font-size="8" text-anchor="middle">Sequence Number (32)</text>
+        <rect x="389" y="22" width="125" height="22" rx="2" fill="#14b8a6"/>
+        <text x="451" y="37" fill="#fff" font-size="8" text-anchor="middle">Ack Number (32)</text>
+        <!-- Row 2 -->
+        <rect x="5" y="48" width="50" height="22" rx="2" fill="#f59e0b"/>
+        <text x="30" y="63" fill="#000" font-size="7" text-anchor="middle" font-weight="bold">Data(4)</text>
+        <rect x="58" y="48" width="30" height="22" rx="2" fill="#ef4444"/>
+        <text x="73" y="63" fill="#fff" font-size="7" text-anchor="middle" font-weight="bold">Res(4)</text>
+        <rect x="91" y="48" width="120" height="22" rx="2" fill="#8b5cf6"/>
+        <text x="151" y="63" fill="#fff" font-size="7" text-anchor="middle" font-weight="bold">Flags(9): SYN ACK FIN RST PSH URG</text>
+        <rect x="214" y="48" width="90" height="22" rx="2" fill="#ec4899"/>
+        <text x="259" y="63" fill="#fff" font-size="7" text-anchor="middle" font-weight="bold">Window Size (16)</text>
+        <rect x="307" y="48" width="90" height="22" rx="2" fill="#06b6d4"/>
+        <text x="352" y="63" fill="#fff" font-size="7" text-anchor="middle" font-weight="bold">Checksum (16)</text>
+        <rect x="400" y="48" width="115" height="22" rx="2" fill="#a78bfa"/>
+        <text x="457" y="63" fill="#fff" font-size="7" text-anchor="middle" font-weight="bold">Urgent Ptr (16)</text>
+        <!-- Row 3 -->
+        <rect x="5" y="74" width="507" height="14" rx="2" fill="#374151" stroke="#4b5563" stroke-dasharray="4"/>
+        <text x="258" y="84" fill="#94a3b8" font-size="7" text-anchor="middle">Options (variable, if Data Offset &gt; 5)</text>
+        <text x="260" y="97" fill="#64748b" font-size="9" text-anchor="middle">Source: geeksforgeeks.org/tcp-header-format</text>
+      </svg>
+      <p><strong>Key fields:</strong></p>
+      <table>
+        <thead><tr><th>Field</th><th>Size</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Source Port</strong></td><td>16 bits</td><td>Port number of the sending application (e.g., 52000)</td></tr>
+          <tr><td><strong>Destination Port</strong></td><td>16 bits</td><td>Port number of the receiving application (e.g., 80 for HTTP)</td></tr>
+          <tr><td><strong>Sequence Number</strong></td><td>32 bits</td><td>Byte offset of the first data byte in this segment. Used for ordering and reassembly.</td></tr>
+          <tr><td><strong>Acknowledgment Number</strong></td><td>32 bits</td><td>Next expected byte from the other side (valid only if ACK flag = 1).</td></tr>
+          <tr><td><strong>Data Offset</strong></td><td>4 bits</td><td>Header length in 32-bit words (min = 5 = 20 bytes).</td></tr>
+          <tr><td><strong>Reserved</strong></td><td>4 bits</td><td>Reserved for future use (must be 0).</td></tr>
+          <tr><td><strong>Flags</strong></td><td>9 bits</td><td>SYN, ACK, FIN, RST, PSH, URG, ECE, CWR, NS.</td></tr>
+          <tr><td><strong>Window Size</strong></td><td>16 bits</td><td>Flow control &mdash; how many bytes the sender can send before waiting for ACK.</td></tr>
+          <tr><td><strong>Checksum</strong></td><td>16 bits</td><td>Covers header + data + pseudo-header. Error detection.</td></tr>
+          <tr><td><strong>Urgent Pointer</strong></td><td>16 bits</td><td>Points to the last byte of urgent data (valid only if URG flag = 1).</td></tr>
+          <tr><td><strong>Options</strong></td><td>Variable</td><td>MSS, Window Scale, SACK, Timestamps (if Data Offset &gt; 5).</td></tr>
+        </tbody>
+      </table>
+
+      <h4>TCP Flags Explained</h4>
+      <table>
+        <thead><tr><th>Flag</th><th>Name</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><strong>SYN</strong></td><td>Synchronize</td><td>Initiate connection (3-way handshake step 1)</td></tr>
+          <tr><td><strong>ACK</strong></td><td>Acknowledgment</td><td>Validates Ack Number field (set in all packets after SYN)</td></tr>
+          <tr><td><strong>FIN</strong></td><td>Finish</td><td>Graceful connection close (4-way termination)</td></tr>
+          <tr><td><strong>RST</strong></td><td>Reset</td><td>Abort connection (error, crash, or rejected)</td></tr>
+          <tr><td><strong>PSH</strong></td><td>Push</td><td>Push data to application immediately (no buffering)</td></tr>
+          <tr><td><strong>URG</strong></td><td>Urgent</td><td>Urgent data present (points to urgent pointer)</td></tr>
+        </tbody>
+      </table>
+
+      <h4>Three-Way Handshake with Sequence Numbers</h4>
+      <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:500px;margin:12px 0;background:#0f172a;border-radius:8px;">
+        <!-- Client -->
+        <rect x="60" y="10" width="80" height="25" rx="4" fill="#3b82f6"/>
+        <text x="100" y="27" fill="#fff" font-size="10" text-anchor="middle" font-weight="bold">CLIENT</text>
+        <line x1="100" y1="35" x2="100" y2="185" stroke="#3b82f6" stroke-width="1" stroke-dasharray="4"/>
+        <!-- Server -->
+        <rect x="360" y="10" width="80" height="25" rx="4" fill="#22c55e"/>
+        <text x="400" y="27" fill="#fff" font-size="10" text-anchor="middle" font-weight="bold">SERVER</text>
+        <line x1="400" y1="35" x2="400" y2="185" stroke="#22c55e" stroke-width="1" stroke-dasharray="4"/>
+        <!-- Step 1: SYN -->
+        <line x1="100" y1="55" x2="400" y2="55" stroke="#f97316" stroke-width="2"/>
+        <polygon points="400,55 392,50 392,60" fill="#f97316"/>
+        <text x="250" y="48" text-anchor="middle" fill="#f97316" font-size="9" font-weight="bold">1. SYN (Seq=x)</text>
+        <text x="250" y="68" text-anchor="middle" fill="#94a3b8" font-size="8">"Let's connect! My starting sequence = x"</text>
+        <!-- Step 2: SYN-ACK -->
+        <line x1="400" y1="95" x2="100" y2="95" stroke="#8b5cf6" stroke-width="2"/>
+        <polygon points="100,95 108,90 108,100" fill="#8b5cf6"/>
+        <text x="250" y="88" text-anchor="middle" fill="#8b5cf6" font-size="9" font-weight="bold">2. SYN-ACK (Seq=y, Ack=x+1)</text>
+        <text x="250" y="108" text-anchor="middle" fill="#94a3b8" font-size="8">"OK! My seq = y, expecting x+1 next"</text>
+        <!-- Step 3: ACK -->
+        <line x1="100" y1="135" x2="400" y2="135" stroke="#22c55e" stroke-width="2"/>
+        <polygon points="400,135 392,130 392,140" fill="#22c55e"/>
+        <text x="250" y="128" text-anchor="middle" fill="#22c55e" font-size="9" font-weight="bold">3. ACK (Seq=x+1, Ack=y+1)</text>
+        <text x="250" y="148" text-anchor="middle" fill="#94a3b8" font-size="8">"Got it! Sending x+1, expecting y+1"</text>
+        <!-- Connection established -->
+        <rect x="150" y="165" width="200" height="22" rx="4" fill="#10b981"/>
+        <text x="250" y="180" fill="#fff" font-size="10" text-anchor="middle" font-weight="bold">CONNECTION ESTABLISHED</text>
+        <!-- Source -->
+        <text x="490" y="198" text-anchor="end" fill="#64748b" font-size="9" font-style="italic">Source: geeksforgeeks.org/tcp-three-way-handshake</text>
+      </svg>
+
+      <p><strong>Four-Way Termination:</strong> FIN (client) &rarr; ACK (server) &rarr; FIN (server) &rarr; ACK (client). Both sides send FIN independently. TIME_WAIT state (2&times;MSL) ensures all packets are received.</p>
+
+      <div class="trick-box">
+        <strong>Trick:</strong> "SYN = Start, SYN-ACK = Start back, ACK = Ready" = "S-S-A = 3-way"<br>
+        "FIN = Finish (graceful), RST = Reset (abrupt)"<br>
+        "Window Size = Flow Control, Sequence Num = Ordering &amp; Reliability"
+      </div>
+
+      <p><strong>(b) TCP vs SCTP</strong></p>
+      <p><strong>SCTP (Stream Control Transmission Protocol)</strong> is a reliable, message-oriented transport protocol designed for telecom signaling (SS7/SigTRAN). It combines the reliability of TCP with the message boundaries of UDP, plus adds multi-homing and multi-streaming.</p>
+
+      <table>
+        <thead><tr><th>Feature</th><th>TCP</th><th>SCTP</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Message Type</strong></td><td>Byte-stream (no message boundaries)</td><td>Message-oriented (preserves message boundaries)</td></tr>
+          <tr><td><strong>Connections</strong></td><td>Point-to-point only (1 IP:port &harr; 1 IP:port)</td><td><strong>Multi-homing</strong> (1 association can use multiple IPs on each end)</td></tr>
+          <tr><td><strong>Streams</strong></td><td>Single stream (all data ordered together)</td><td><strong>Multi-streaming</strong> (independent parallel streams within one association)</td></tr>
+          <tr><td><strong>Handshake</strong></td><td>3-way (SYN &rarr; SYN-ACK &rarr; ACK)</td><td>4-way (INIT &rarr; INIT-ACK &rarr; COOKIE-ECHO &rarr; COOKIE-ACK) with <strong>cookie</strong> for DoS protection</td></tr>
+          <tr><td><strong>Ordering</strong></td><td>Strict global byte ordering</td><td>Per-stream ordering (stream 1 &amp; stream 2 can be ordered independently)</td></tr>
+          <tr><td><strong>Head-of-Line Blocking</strong></td><td>Yes (one lost byte blocks all)</td><td><strong>No</strong> (multi-streaming avoids HOL blocking)</td></tr>
+          <tr><td><strong>Reliability</strong></td><td>Yes (retransmission, ACKs)</td><td>Yes (selective retransmission, cumulative ACKs)</td></tr>
+          <tr><td><strong>Connection Close</strong></td><td>4-way (FIN)</td><td>4-way (SHUTDOWN &rarr; SHUTDOWN-ACK &rarr; SHUTDOWN-COMPLETE &rarr; DONE)</td></tr>
+          <tr><td><strong>Transport Layer Protocol Number</strong></td><td>6</td><td>132</td></tr>
+          <tr><td><strong>Usage</strong></td><td>HTTP, FTP, Email (SMTP), SSH</td><td>VoIP (SS7/SigTRAN), LTE signaling, emergency services (911)</td></tr>
+        </tbody>
+      </table>
+
+      <h4>SCTP 4-Way Handshake (with Cookie)</h4>
+      <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:500px;margin:12px 0;background:#0f172a;border-radius:8px;">
+        <rect x="60" y="10" width="80" height="25" rx="4" fill="#3b82f6"/>
+        <text x="100" y="27" fill="#fff" font-size="10" text-anchor="middle" font-weight="bold">CLIENT</text>
+        <line x1="100" y1="35" x2="100" y2="185" stroke="#3b82f6" stroke-width="1" stroke-dasharray="4"/>
+        <rect x="360" y="10" width="80" height="25" rx="4" fill="#22c55e"/>
+        <text x="400" y="27" fill="#fff" font-size="10" text-anchor="middle" font-weight="bold">SERVER</text>
+        <line x1="400" y1="35" x2="400" y2="185" stroke="#22c55e" stroke-width="1" stroke-dasharray="4"/>
+        <!-- Step 1 -->
+        <line x1="100" y1="55" x2="400" y2="55" stroke="#f97316" stroke-width="2"/>
+        <polygon points="400,55 392,50 392,60" fill="#f97316"/>
+        <text x="250" y="48" text-anchor="middle" fill="#f97316" font-size="9" font-weight="bold">1. INIT</text>
+        <text x="250" y="68" text-anchor="middle" fill="#94a3b8" font-size="8">"Initiate association, my ISN = a"</text>
+        <!-- Step 2 -->
+        <line x1="400" y1="90" x2="100" y2="90" stroke="#8b5cf6" stroke-width="2"/>
+        <polygon points="100,90 108,85 108,95" fill="#8b5cf6"/>
+        <text x="250" y="83" text-anchor="middle" fill="#8b5cf6" font-size="9" font-weight="bold">2. INIT-ACK (Cookie)</text>
+        <text x="250" y="103" text-anchor="middle" fill="#94a3b8" font-size="8">"Here's a cookie (stateless, DoS protection)"</text>
+        <!-- Step 3 -->
+        <line x1="100" y1="125" x2="400" y2="125" stroke="#22c55e" stroke-width="2"/>
+        <polygon points="400,125 392,120 392,130" fill="#22c55e"/>
+        <text x="250" y="118" text-anchor="middle" fill="#22c55e" font-size="9" font-weight="bold">3. COOKIE-ECHO</text>
+        <text x="250" y="138" text-anchor="middle" fill="#94a3b8" font-size="8">"Returning the cookie to prove I'm real"</text>
+        <!-- Step 4 -->
+        <line x1="400" y1="160" x2="100" y2="160" stroke="#ec4899" stroke-width="2"/>
+        <polygon points="100,160 108,155 108,165" fill="#ec4899"/>
+        <text x="250" y="153" text-anchor="middle" fill="#ec4899" font-size="9" font-weight="bold">4. COOKIE-ACK</text>
+        <text x="250" y="173" text-anchor="middle" fill="#94a3b8" font-size="8">"Cookie verified, association established!"</text>
+        <text x="490" y="198" text-anchor="end" fill="#64748b" font-size="9" font-style="italic">Source: geeksforgeeks.org/sctp</text>
+      </svg>
+
+      <h4>SCTP Multi-Homing vs Multi-Streaming</h4>
+      <table>
+        <thead><tr><th>Feature</th><th>What It Does</th><th>Benefit</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Multi-Homing</strong></td><td>Each endpoint has multiple IP addresses. If one path fails, traffic automatically uses alternate path.</td><td><strong>Fault tolerance</strong> &mdash; no single point of failure in the network path</td></tr>
+          <tr><td><strong>Multi-Streaming</strong></td><td>Data divided into independent streams within one association. Loss in one stream doesn't block others.</td><td><strong>Avoids Head-of-Line (HOL) blocking</strong> &mdash; parallel data flows independently</td></tr>
+        </tbody>
+      </table>
+
+      <div class="trick-box"><strong>Trick:</strong> "SCTP = Multi-stream + Multi-home + 4-way + Cookie &mdash; the 'advanced TCP' for telecom"<br>
+        "Cookie in SCTP = DoS protection (server stays stateless until cookie verified)"<br>
+        "No HOL blocking = lost packet in stream 1 doesn't delay stream 2"</div>
+      <p style="text-align:right;color:#64748b;font-size:12px;">Source: geeksforgeeks.org/sctp-stream-control-transmission-protocol</p>
+    </div></div>
+  </div>
+
+  <!-- Q16 -->
+  <div class="question">
+    <p><span class="qno">Q16 (Unit 6).</span> <strong>(a)</strong> Explain HTTP/HTTPS protocol. Describe methods and status codes. <span class="marks">[6.5 marks]</span></p>
+    <p><strong>(b)</strong> Describe the SNMP architecture. What are MIB, SMI and its operations? <span class="marks">[6 marks]</span></p>
+    <div class="arrow-toggle" onclick="toggleAnswer(this)">
+      <span class="arrow-icon">&#9654;</span>
+      <span class="arrow-label">Show Answer</span>
+    </div>
+    <div class="answer-box"><div class="a">
+      <p><strong>(a) HTTP/HTTPS Protocol</strong></p>
+      <svg viewBox="0 0 500 150" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:500px;margin:12px 0;background:#0f172a;border-radius:8px;">
+        <text x="250" y="14" fill="#94a3b8" font-size="10" text-anchor="middle">HTTP Request &amp; Response</text>
+        <!-- Client -->
+        <rect x="15" y="30" width="70" height="50" rx="6" fill="#3b82f6"/>
+        <text x="50" y="50" fill="#fff" font-size="9" text-anchor="middle" font-weight="bold">Client</text>
+        <text x="50" y="65" fill="#93c5fd" font-size="7" text-anchor="middle">Browser</text>
+        <!-- Request arrow -->
+        <rect x="100" y="40" width="100" height="14" rx="3" fill="#22c55e"/>
+        <text x="150" y="51" fill="#fff" font-size="7" text-anchor="middle">GET /index.html</text>
+        <line x1="200" y1="47" x2="230" y2="50" stroke="#22c55e" stroke-width="2"/>
+        <!-- Server -->
+        <rect x="230" y="30" width="70" height="50" rx="6" fill="#ef4444"/>
+        <text x="265" y="50" fill="#fff" font-size="9" text-anchor="middle" font-weight="bold">Server</text>
+        <text x="265" y="65" fill="#fca5a5" font-size="7" text-anchor="middle">Port 80/443</text>
+        <!-- Response arrow -->
+        <rect x="310" y="55" width="110" height="14" rx="3" fill="#f59e0b"/>
+        <text x="365" y="66" fill="#000" font-size="7" text-anchor="middle">HTTP/1.1 200 OK</text>
+        <line x1="230" y1="62" x2="310" y2="62" stroke="#f59e0b" stroke-width="2"/>
+        <!-- HTTPS label -->
+        <rect x="15" y="95" width="130" height="22" rx="4" fill="#22c55e" opacity="0.2" stroke="#22c55e"/>
+        <text x="80" y="110" fill="#22c55e" font-size="8" text-anchor="middle" font-weight="bold">HTTP = Port 80 (plain text)</text>
+        <rect x="160" y="95" width="150" height="22" rx="4" fill="#ef4444" opacity="0.2" stroke="#ef4444"/>
+        <text x="235" y="110" fill="#ef4444" font-size="8" text-anchor="middle" font-weight="bold">HTTPS = Port 443 (TLS/SSL)</text>
+        <text x="250" y="140" fill="#64748b" font-size="9" text-anchor="middle">Source: geeksforgeeks.org/http-request-response</text>
+      </svg>
+
+      <p><strong>HTTP (HyperText Transfer Protocol)</strong> is an application-layer, stateless, request-response protocol for web communication. The client sends a request, and the server returns a response with a status code and data.</p>
+
+      <p><strong>HTTPS (HTTP Secure)</strong> = HTTP + TLS/SSL encryption. It provides confidentiality (encryption), integrity (hashing), and authentication (digital certificates). Uses port 443 instead of 80.</p>
+
+      <h4>HTTP Request &amp; Response Format</h4>
+      <table>
+        <thead><tr><th>Component</th><th>Request</th><th>Response</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Line 1</strong></td><td>Method URI HTTP/Version<br>(e.g., <code>GET /page HTTP/1.1</code>)</td><td>HTTP/Version Status-Code Reason<br>(e.g., <code>HTTP/1.1 200 OK</code>)</td></tr>
+          <tr><td><strong>Headers</strong></td><td>Host, User-Agent, Accept, Cookie, Content-Type...</td><td>Content-Type, Content-Length, Set-Cookie...</td></tr>
+          <tr><td><strong>Body</strong></td><td>POST/PUT data (optional)</td><td>HTML, JSON, images...</td></tr>
+        </tbody>
+      </table>
+
+      <h4>HTTP Methods</h4>
+      <table>
+        <thead><tr><th>Method</th><th>Purpose</th><th>Body?</th><th>Idempotent?</th><th>Safe?</th></tr></thead>
+        <tbody>
+          <tr><td><strong>GET</strong></td><td>Retrieve/read resource</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td><strong>POST</strong></td><td>Create new resource</td><td>Yes</td><td>No</td><td>No</td></tr>
+          <tr><td><strong>PUT</strong></td><td>Replace entire resource (full update)</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+          <tr><td><strong>PATCH</strong></td><td>Partial update of resource</td><td>Yes</td><td>No</td><td>No</td></tr>
+          <tr><td><strong>DELETE</strong></td><td>Remove resource</td><td>No</td><td>Yes</td><td>No</td></tr>
+          <tr><td><strong>HEAD</strong></td><td>Same as GET but no body (headers only)</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td><strong>OPTIONS</strong></td><td>Query allowed methods for a resource (CORS preflight)</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Idempotent</strong> = same request repeated produces same result. <strong>Safe</strong> = doesn't modify the server.</p>
+
+      <h4>HTTP Status Codes</h4>
+      <table>
+        <thead><tr><th>Code</th><th>Category</th><th>Common Examples</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1xx</strong></td><td>Informational</td><td>100 Continue, 101 Switching Protocols</td></tr>
+          <tr><td><strong>2xx</strong></td><td>Success</td><td>200 OK, 201 Created, 204 No Content, 206 Partial Content</td></tr>
+          <tr><td><strong>3xx</strong></td><td>Redirection</td><td>301 Moved Permanently, 302 Found, 304 Not Modified, 307 Temporary Redirect</td></tr>
+          <tr><td><strong>4xx</strong></td><td>Client Error</td><td>400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 405 Method Not Allowed</td></tr>
+          <tr><td><strong>5xx</strong></td><td>Server Error</td><td>500 Internal Server Error, 502 Bad Gateway, 503 Service Unavailable, 504 Gateway Timeout</td></tr>
+        </tbody>
+      </table>
+
+      <h4>HTTP Versions</h4>
+      <table>
+        <thead><tr><th>Version</th><th>Year</th><th>Key Feature</th></tr></thead>
+        <tbody>
+          <tr><td>HTTP/1.0</td><td>1996</td><td>New TCP connection per request</td></tr>
+          <tr><td>HTTP/1.1</td><td>1997</td><td>Persistent connections, pipelining, chunked transfer, Host header</td></tr>
+          <tr><td>HTTP/2</td><td>2015</td><td>Multiplexing, header compression (HPACK), server push, binary framing</td></tr>
+          <tr><td>HTTP/3</td><td>2022</td><td>Uses QUIC (UDP-based), eliminates TCP head-of-line blocking, 0-RTT</td></tr>
+        </tbody>
+      </table>
+
+      <div class="trick-box">
+        <strong>Trick:</strong> "GET/DELETE = no body, POST/PUT/PATCH = has body"<br>
+        "Idempotent = safe to retry (GET, PUT, DELETE) &mdash; "I can press the button again"<br>
+        "2xx = Success, 3xx = Redirect, 4xx = Your fault, 5xx = My fault"<br>
+        "HTTPS = HTTP + TLS (encryption at transport layer via TLS/SSL)"
+      </div>
+
+      <p><strong>(b) SNMP Architecture</strong></p>
+      <p><strong>SNMP (Simple Network Management Protocol)</strong> is an application-layer protocol used to monitor and manage network devices (routers, switches, servers, printers). It follows a manager-agent model over UDP (ports 161/162).</p>
+
+      <svg viewBox="0 0 500 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:500px;margin:12px 0;background:#0f172a;border-radius:8px;">
+        <text x="250" y="14" fill="#94a3b8" font-size="10" text-anchor="middle">SNMP Manager-Agent Architecture</text>
+        <!-- Manager -->
+        <rect x="170" y="25" width="160" height="35" rx="5" fill="#3b82f6"/>
+        <text x="250" y="47" fill="#fff" font-size="10" text-anchor="middle" font-weight="bold">NMS (Manager)</text>
+        <!-- Agents -->
+        <rect x="30" y="120" width="100" height="30" rx="4" fill="#22c55e"/>
+        <text x="80" y="140" fill="#fff" font-size="8" text-anchor="middle">Router (Agent)</text>
+        <rect x="200" y="120" width="100" height="30" rx="4" fill="#f59e0b"/>
+        <text x="250" y="140" fill="#000" font-size="8" text-anchor="middle">Switch (Agent)</text>
+        <rect x="370" y="120" width="100" height="30" rx="4" fill="#ef4444"/>
+        <text x="420" y="140" fill="#fff" font-size="8" text-anchor="middle">Server (Agent)</text>
+        <!-- Get/Set arrows down -->
+        <line x1="220" y1="60" x2="80" y2="120" stroke="#22c55e" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="250" y1="60" x2="250" y2="120" stroke="#f59e0b" stroke-width="1.5"/>
+        <line x1="280" y1="60" x2="420" y2="120" stroke="#ef4444" stroke-width="1.5"/>
+        <text x="140" y="95" fill="#94a3b8" font-size="8">Get/Set</text>
+        <!-- Trap arrows up -->
+        <line x1="420" y1="120" x2="310" y2="60" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="5"/>
+        <text x="375" y="95" fill="#a855f7" font-size="8">Trap (unsolicited)</text>
+        <text x="250" y="175" fill="#64748b" font-size="9" text-anchor="middle">Source: geeksforgeeks.org/snmp</text>
+      </svg>
+
+      <table>
+        <thead><tr><th>Component</th><th>Description</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Manager (NMS)</strong></td><td>Central system that monitors and manages all network devices.</td><td>Sends Get/Set requests (port 161), receives Traps (port 162). Provides GUI dashboard.</td></tr>
+          <tr><td><strong>Agent</strong></td><td>Software running on each managed device (router, switch, server).</td><td>Responds to manager queries, sends Traps (unsolicited alerts) when events occur.</td></tr>
+          <tr><td><strong>MIB</strong></td><td>Management Information Base &mdash; hierarchical tree of managed objects identified by OIDs.</td><td>MIB-II (standard), enterprise MIBs (vendor-specific). OID example: <code>1.3.6.1.2.1.1.1</code> = sysDescr.</td></tr>
+          <tr><td><strong>SMI</strong></td><td>Structure of Management Information &mdash; defines naming rules, data types, and BER encoding.</td><td>Uses ASN.1 notation. Defines Integer, Counter32, Gauge32, TimeTicks, OctetString.</td></tr>
+        </tbody>
+      </table>
+
+      <h4>SNMP Operations (Messages)</h4>
+      <table>
+        <thead><tr><th>Operation</th><th>Direction</th><th>Description</th><th>Port</th></tr></thead>
+        <tbody>
+          <tr><td><strong>GetRequest</strong></td><td>Manager &rarr; Agent</td><td>Request value of a specific OID (e.g., get sysUpTime)</td><td>161</td></tr>
+          <tr><td><strong>GetNextRequest</strong></td><td>Manager &rarr; Agent</td><td>Request the next OID in the MIB tree (for walking the MIB)</td><td>161</td></tr>
+          <tr><td><strong>GetBulkRequest</strong></td><td>Manager &rarr; Agent</td><td>Efficient bulk retrieval of multiple OID values (v2c+)</td><td>161</td></tr>
+          <tr><td><strong>SetRequest</strong></td><td>Manager &rarr; Agent</td><td>Modify a value on the agent (e.g., change community string)</td><td>161</td></tr>
+          <tr><td><strong>Response</strong></td><td>Agent &rarr; Manager</td><td>Reply containing the requested OID value(s)</td><td>161</td></tr>
+          <tr><td><strong>Trap</strong></td><td>Agent &rarr; Manager</td><td>Unsolicited alert (e.g., link down, reboot, threshold exceeded)</td><td>162</td></tr>
+          <tr><td><strong>InformRequest</strong></td><td>Manager &rarr; Manager</td><td>Acknowledged trap (reliable notification between managers, v2c+)</td><td>162</td></tr>
+        </tbody>
+      </table>
+
+      <h4>MIB Tree Structure (Simplified)</h4>
+      <table>
+        <thead><tr><th>OID</th><th>Name</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>1.3.6.1.2.1.1.1</code></td><td>sysDescr</td><td>System description (OS, version)</td></tr>
+          <tr><td><code>1.3.6.1.2.1.1.3</code></td><td>sysUpTime</td><td>Time since last reboot</td></tr>
+          <tr><td><code>1.3.6.1.2.1.2.1</code></td><td>ifNumber</td><td>Number of network interfaces</td></tr>
+          <tr><td><code>1.3.6.1.2.1.2.2.1.10</code></td><td>ifInOctets</td><td>Total bytes received on interface</td></tr>
+          <tr><td><code>1.3.6.1.2.1.2.2.1.16</code></td><td>ifOutOctets</td><td>Total bytes transmitted on interface</td></tr>
+        </tbody>
+      </table>
+
+      <h4>SNMP Versions</h4>
+      <table>
+        <thead><tr><th>Version</th><th>Security</th><th>Features</th></tr></thead>
+        <tbody>
+          <tr><td><strong>v1</strong></td><td>Community strings (plaintext)</td><td>Basic Get/Set/Trap</td></tr>
+          <tr><td><strong>v2c</strong></td><td>Community strings (plaintext)</td><td>64-bit counters, GetBulk, InformRequest</td></tr>
+          <tr><td><strong>v3</strong></td><td><strong>Auth + Encryption</strong> (USM, VACM)</td><td>MD5/SHA authentication, DES/AES encryption, role-based access</td></tr>
+        </tbody>
+      </table>
+
+      <div class="trick-box"><strong>Trick:</strong> "SNMP = Manager asks (Get/Set on port 161), Agent alerts (Trap on port 162)"<br>
+        "MIB = the dictionary (what can be asked), SMI = the grammar (how to name it)"<br>
+        "v1/v2c = community strings (plaintext), v3 = encrypted &amp; authenticated"</div>
+      <p style="text-align:right;color:#64748b;font-size:12px;">Source: geeksforgeeks.org/simple-network-management-protocol</p>
+    </div></div>
+  </div>
+
+</div> <!-- End ESE section -->
+
+<!-- ============================================================ -->
+<!-- IMPORTANT TOPICS -->
+<!-- ============================================================ -->
+<div class="section">
+  <h2><span class="num">5</span> Important Topics &mdash; Focus Areas</h2>
+  <div class="summary-box">
+    <strong>Unit 1 &mdash; Introduction</strong>
+    <ul>
+      <li>OSI &amp; TCP/IP Models &mdash; layers, functions, comparisons</li>
+      <li>Transmission Media &mdash; guided vs unguided, UTP, fiber</li>
+      <li>Network topologies &amp; networking components (hub, switch, router)</li>
+    </ul>
+  </div>
+  <div class="summary-box">
+    <strong>Unit 2 &mdash; Data Link Layer</strong>
+    <ul>
+      <li>CRC error detection &mdash; polynomial division</li>
+      <li>Sliding Window &mdash; Go-Back-N vs Selective Repeat</li>
+      <li>Ethernet &amp; MAC addressing, HDLC frame format</li>
+    </ul>
+  </div>
+  <div class="summary-box">
+    <strong>Unit 3 &mdash; Network Layer</strong>
+    <ul>
+      <li>IPv4 header &amp; IPv6 addressing</li>
+      <li>Distance Vector vs Link State Routing</li>
+      <li>OSPF, BGP, ARP, ICMP</li>
+    </ul>
+  </div>
+  <div class="summary-box">
+    <strong>Unit 4 &mdash; Internet Layer</strong>
+    <ul>
+      <li>NAT &mdash; static, dynamic, PAT</li>
+      <li>VPN &mdash; types, IPsec tunneling</li>
+      <li>DHCP DORA process, Fragmentation</li>
+    </ul>
+  </div>
+  <div class="summary-box">
+    <strong>Unit 5 &mdash; Transport Layer</strong>
+    <ul>
+      <li>TCP header, three-way handshake, flow control</li>
+      <li>Congestion control &mdash; Slow Start, AIMD, Fast Retransmit</li>
+      <li>UDP vs TCP, SCTP features</li>
+    </ul>
+  </div>
+  <div class="summary-box">
+    <strong>Unit 6 &mdash; Application Layer</strong>
+    <ul>
+      <li>HTTP/HTTPS &mdash; methods, status codes, persistent connections</li>
+      <li>DNS &mdash; hierarchy, recursive/iterative, record types</li>
+      <li>FTP, SMTP, SNMP architecture</li>
+    </ul>
+  </div>
+</div>
+
+</div><!-- container end -->
+
+<script>
+function toggleAnswer(btn) {
+  var answerBox = btn.nextElementSibling;
+  var icon = btn.querySelector('.arrow-icon');
+  var label = btn.querySelector('.arrow-label');
+  if (answerBox.classList.contains('open')) {
+    answerBox.classList.remove('open');
+    btn.classList.remove('active');
+    label.textContent = 'Show Answer';
+  } else {
+    answerBox.classList.add('open');
+    btn.classList.add('active');
+    label.textContent = 'Hide Answer';
+  }
+}
+
+function toggleAll() {
+  var boxes = document.querySelectorAll('.answer-box');
+  var anyClosed = false;
+  boxes.forEach(function(box) {
+    if (!box.classList.contains('open')) anyClosed = true;
+  });
+  boxes.forEach(function(box) {
+    var toggle = box.previousElementSibling;
+    var label = toggle ? toggle.querySelector('.arrow-label') : null;
+    if (anyClosed) {
+      box.classList.add('open');
+      if (toggle) toggle.classList.add('active');
+      if (label) label.textContent = 'Hide Answer';
+    } else {
+      box.classList.remove('open');
+      if (toggle) toggle.classList.remove('active');
+      if (label) label.textContent = 'Show Answer';
+    }
+  });
+}
+</script>
+
+<div onclick="toggleAll()" style="position:fixed;bottom:24px;right:24px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;padding:12px 20px;border-radius:50px;cursor:pointer;font-weight:700;font-size:14px;box-shadow:0 4px 20px rgba(0,0,0,0.4);z-index:999;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+  &#128214; Toggle All Answers
+</div>
+
+</body>
+</html>
